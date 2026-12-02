@@ -5,14 +5,15 @@
 [data-model.md](data-model.md), [frontend-контракт](contracts/frontend-contract.md),
 [quickstart.md](quickstart.md), [sources.md](sources.md),
 [конституция 1.0.0](../../.specify/memory/constitution.md).
-**Status**: По отдельным поручениям пользователя завершены T001–T009 (2026-12-02).
+**Status**: По отдельным поручениям пользователя завершены T001–T010 (2026-12-02).
 В T004 проверена уже существовавшая установка без переустановки и изменения lockfile.
 В T005 точечно проверены пять публичных HTML-источников и дополнен sources.md.
 В T006 созданы и проверены общие тесты на синтетических данных без сети.
 В T007 создана общая часть manifest: страницы, источники и планируемые использования.
 В T008 добавлены три новости и профиль; реальный manifest прошёл общие проверки T006.
 В T009 созданы семь SCSS-модулей и проверена компиляция Sass в памяти, без HTML/dist.
-T010–T039 не выполнялись; переход к ним требует отдельного поручения.
+В T010 созданы два JS-модуля навигации; синтаксис и тесты данных проверены без HTML.
+T011–T039 не выполнялись; переход к ним требует отдельного поручения.
 
 **Organization**: Общая подготовка → основа → US1/US2 (P1) → US3/US4 (P2) → общая приёмка.
 Пути в задачах — от корня репозитория. Содержание остаётся в HTML; manifest — эталон
@@ -77,7 +78,7 @@ Setup завершён в пределах этих проверок; стран
 - [X] T007 Создать общую часть `src/content/manifest.json` и записи использования по каноническим определениям [data-model.md: Page.id, Page.path, Page.title, Page.sectionId, Page.sourceIds](data-model.md#page), [data-model.md: SourceRecord.id, SourceRecord.url, SourceRecord.retrievedAt, SourceRecord.verificationMethod, SourceRecord.verificationScope, SourceRecord.status](data-model.md#sourcerecord-и-materialuse), [data-model.md: MaterialUse.sourceId, MaterialUse.pageId, MaterialUse.contentId, MaterialUse.excerpted, MaterialUse.notes](data-model.md#sourcerecord-и-materialuse). Учесть фактические границы проверок T005 и старых записей реестра; contentId должен однозначно находить блок использования. Для базового варианта без изображений задать пустую коллекцию assets; если проверенное изображение включается, его запись и использование реализовать по [data-model.md: Asset.id, Asset.localPath, Asset.sourceId, Asset.alt, Asset.decorative](data-model.md#sourcerecord-и-materialuse), а файл хранить в `src/assets/` без hotlink. Не копировать в эталон полные тексты.
 - [X] T008 Заполнить общие новости и профиль в `src/content/manifest.json` по [data-model.md: NewsItem.id, NewsItem.title, NewsItem.publishedAt, NewsItem.sourceUrl, NewsItem.metadataSourceId, NewsItem.articleSourceId, NewsItem.sourceOrder, NewsItem.internalPageId, NewsItem.excerpted](data-model.md#newsitem) и [data-model.md: InstituteProfile.name, InstituteProfile.affiliation, InstituteProfile.purposeSourceId, InstituteProfile.historySourceId, InstituteProfile.excerpted](data-model.md#instituteprofile); выбрать фрагменты и ссылки происхождения из T005/реестра так, чтобы главная не зависела от реализации US2/US3. Запустить общие проверки T006, не заявляя проверки ещё не созданных страниц.
 - [X] T009 [P] Создать `src/styles/main.scss`, `src/styles/_tokens.scss`, `src/styles/_base.scss`, `src/styles/_layout.scss` и подключаемые модули `src/styles/components/_navigation.scss`, `src/styles/components/_news.scss`, `src/styles/components/_documents.scss` через @use; реализовать общую адаптивную типографику, перенос длинных строк, контейнеры, skip-link, видимый фокус, базовые карточки новостей и отсутствие необязательной анимации по палитре `plan.md`, с системными шрифтами и без фиксированной высоты текстовых блоков. Это предложение оформления, не брендбук.
-- [ ] T010 [P] Создать `src/scripts/navigation.js` и `src/scripts/main.js`: немодальное раскрытие навигации по контракту и таблице состояний `data-model.md`, единый с SCSS порог 48rem, корректные aria-expanded/aria-controls, Escape/Tab/Enter/Space и фокус при смене ширины; сворачивать ссылки только после успешной инициализации, без JS оставлять ссылки видимыми и кнопку скрытой; не хранить состояние и не загружать обязательное содержание через fetch/innerHTML.
+- [X] T010 [P] Создать `src/scripts/navigation.js` и `src/scripts/main.js`: немодальное раскрытие навигации по контракту и таблице состояний `data-model.md`, единый с SCSS порог 48rem, корректные aria-expanded/aria-controls, Escape/Tab/Enter/Space и фокус при смене ширины; сворачивать ссылки только после успешной инициализации, без JS оставлять ссылки видимыми и кнопку скрытой; не хранить состояние и не загружать обязательное содержание через fetch/innerHTML.
 - [ ] T011 [P] Создать общие исходные проверки в `tests/contracts/pages.test.mjs` по «Общему HTML-контракту» и контракту ссылок: ожидаемые документы, семантические маркеры, метаданные, относительные URL/существующие якоря, общая идентичность, маркировка, правильный aria-current и локальные подключения ресурсов. Ограничиться целевыми файловыми/строковыми проверками без собственного универсального HTML-парсера; запрещённые протоколы и фиктивные действия должны отклоняться.
 - [ ] T012 Создать статические оболочки `index.html`, `news/index.html`, `news/kyrgyzstan-courses/index.html`, `about/index.html`, `sveden/index.html` по T007 и общему контракту: идентичность, маркировка, шапка/nav/main/footer, skip-link, уникальные title/h1, относительные общие переходы и подключения SCSS/JS правильной глубины; для статьи задать крошки и возврат, не помечая список текущей страницей. Тематическое содержание пока явно неполное, без фиктивных действий. Запустить общие тесты, build и локально проверить навигацию/no-JS; записать предел промежуточной готовности в `docs/validation/001-create-site-prototype.md`.
 
@@ -125,6 +126,18 @@ Sass 1.108.2 скомпилировал expanded/compressed в памяти бе
 текстовые/фокусные пары токенов >=6,38:1, но фактические состояния интерфейса ещё не проверены.
 Регрессионные тесты данных — 115/115. Manifest, HTML, JS интерфейса и dist не менялись/
 не создавались. T010–T012 и визуальная проверка не выполнялись; checkpoint не достигнут.
+
+**Результат T010 — 2026-12-02**: Созданы src/scripts/navigation.js и main.js. Селекторы
+и data-enhanced согласованы с неизменённым SCSS T009, matchMedia использует min-width:48rem.
+Обработчики устанавливаются до разрешения сворачивания, aria-controls берётся из ID списка;
+клик переключает узкое меню, Escape закрывает его с запросом фокуса на кнопку. При расширении
+фокус с кнопки направляется на первую ссылку; при сужении активная ссылка не скрывается.
+Tab/Enter/Space не перехватываются; нет fetch/innerHTML, URL-операций и браузерного хранения.
+При ошибке установки обработчики снимаются и остаётся fallback с видимыми ссылками.
+Оба node --check прошли, тесты данных — 115/115; одноразовые проверки на API-заглушках
+подтвердили вызовы/состояния, но не реальное DOM/CSS, табуляцию или поведение фокуса.
+HTML и dist отсутствуют, manifest/SCSS не изменены. T011–T012 и браузерная проверка
+не выполнялись; checkpoint общей основы ещё не достигнут.
 
 ## Фаза 3: User Story 1 — Оценить главную страницу и официальный образ (P1) — MVP
 
@@ -339,5 +352,5 @@ T029: src/styles/components/_documents.scss
 ссылками на определения `data-model.md` в задачах реализации, включая необязательные.
 
 Всего 39 задач: Setup 4, Foundational 8, US1 4, US2 6, US3 4, US4 6, Polish 7.
-Отмечены только завершённые T001–T009: 9 из 39; оставшиеся 30 задач открыты.
+Отмечены только завершённые T001–T010: 10 из 39; оставшиеся 29 задач открыты.
 Этот документ не является отчётом о тестировании приложения.
