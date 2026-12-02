@@ -1,0 +1,72 @@
+@use '../tokens' as t;
+
+.site-navigation {
+  border-block: 1px solid t.$color-border;
+  background-color: t.$color-surface;
+}
+
+// Fallback без JS: кнопка скрыта, список ссылок видим на любой ширине.
+.site-navigation__toggle {
+  display: none;
+  min-block-size: 2.75rem;
+  max-inline-size: 100%;
+  padding: t.$space-3 t.$space-4;
+  border: 1px solid t.$color-accent;
+  background-color: t.$color-surface;
+  color: t.$color-accent;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.site-navigation__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: t.$space-1;
+  margin: 0;
+  padding: t.$space-2 0;
+  list-style: none;
+
+  > li {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+}
+
+.site-navigation__link {
+  display: block;
+  padding: t.$space-3 t.$space-4;
+  color: t.$color-accent;
+
+  &[aria-current='page'] {
+    background-color: t.$color-accent;
+    color: t.$color-surface;
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+@media (width < t.$navigation-breakpoint) {
+  .site-navigation__links {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  // T010: data-enhanced=true устанавливается только после успешной инициализации.
+  // Кнопка и список — соседи в одном родителе, кнопка перед списком.
+  .site-navigation[data-enhanced='true'] {
+    .site-navigation__toggle {
+      display: inline-flex;
+      margin-block: t.$space-3;
+    }
+
+    .site-navigation__toggle[aria-expanded='false'] ~ .site-navigation__links {
+      display: none;
+    }
+  }
+}
+
+// От 48rem список видим независимо от aria-expanded; кнопка остаётся display:none.

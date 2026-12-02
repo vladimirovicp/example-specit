@@ -1,0 +1,6 @@
+// Единая точка подключения из будущих HTML через <link rel="stylesheet">.
+@use 'base';
+@use 'layout';
+@use 'components/navigation';
+@use 'components/news';
+@use 'components/documents';

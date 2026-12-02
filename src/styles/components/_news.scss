@@ -1,0 +1,38 @@
+@use '../tokens' as t;
+
+.news-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: t.$space-5;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news-card {
+  min-inline-size: 0;
+  padding: t.$space-5;
+  border-block-start: 2px solid t.$color-accent;
+  background-color: t.$color-surface;
+}
+
+.news-card__date {
+  display: block;
+  margin-block-end: t.$space-2;
+  color: t.$color-muted;
+  font-size: 1rem;
+}
+
+.news-card__title {
+  max-inline-size: t.$text-measure;
+  margin-block: 0;
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+.news-card__source {
+  display: block;
+  margin-block-start: t.$space-3;
+  color: t.$color-muted;
+  font-size: 1rem;
+}

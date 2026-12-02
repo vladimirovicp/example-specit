@@ -1,0 +1,32 @@
+@use '../tokens' as t;
+
+.document-list {
+  margin-block: 0;
+  padding-inline-start: t.$space-5;
+
+  > li + li {
+    margin-block-start: t.$space-4;
+  }
+}
+
+.document-link {
+  font-weight: 600;
+}
+
+.document-meta {
+  display: block;
+  color: t.$color-muted;
+  font-size: 1rem;
+}
+
+.education-block + .education-block {
+  margin-block-start: t.$space-6;
+}
+
+.content-note {
+  max-inline-size: t.$text-measure;
+  margin-block: t.$space-5;
+  padding: t.$space-4;
+  border-inline-start: t.$space-1 solid t.$color-accent;
+  background-color: t.$color-surface;
+}

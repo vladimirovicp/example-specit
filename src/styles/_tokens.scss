@@ -1,0 +1,27 @@
+// Палитра-предложение plan.md, не утверждённый брендбук учреждения.
+$color-page: #F4F6F8;
+$color-surface: #FFFFFF;
+$color-text: #1F2937;
+$color-muted: #4B5563;
+$color-accent: #183B63;
+$color-focus: #9C3B00;
+$color-border: rgba($color-muted, 0.35);
+
+$font-family: system-ui, 'Segoe UI', Arial, sans-serif;
+$font-size-body: 1rem;
+$line-height-body: 1.6;
+$line-height-heading: 1.25;
+
+$space-1: 0.25rem;
+$space-2: 0.5rem;
+$space-3: 0.75rem;
+$space-4: 1rem;
+$space-5: 1.5rem;
+$space-6: 2rem;
+$space-7: 3rem;
+
+$container-max: 72rem;
+$text-measure: 68ch;
+
+// T010: будущая логика навигации должна использовать тот же порог 48rem.
+$navigation-breakpoint: 48rem;
