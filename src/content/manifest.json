@@ -36,6 +36,44 @@
       "sourceIds": ["SRC-001"]
     }
   ],
+  "newsItems": [
+    {
+      "id": "news-kyrgyzstan",
+      "title": "О курсах повышения квалификации в Кыргызской Республике",
+      "publishedAt": "2026-11-11",
+      "sourceUrl": "https://www.microbe.ru/news/261111_1/",
+      "metadataSourceId": "SRC-002",
+      "articleSourceId": "SRC-003",
+      "sourceOrder": 0,
+      "internalPageId": "news-kyrgyzstan",
+      "excerpted": true
+    },
+    {
+      "id": "news-tajikistan",
+      "title": "О курсах повышения квалификации в Республике Таджикистан",
+      "publishedAt": "2026-11-11",
+      "sourceUrl": "https://www.microbe.ru/news/261111_2/",
+      "metadataSourceId": "SRC-002",
+      "articleSourceId": "SRC-007",
+      "sourceOrder": 1
+    },
+    {
+      "id": "news-uzbekistan",
+      "title": "Об участии специалистов института в совместном эпизоотологическом обследовании Кызылкумского пустынного очага чумы в Республике Узбекистан",
+      "publishedAt": "2026-10-12",
+      "sourceUrl": "https://www.microbe.ru/news/20261012/",
+      "metadataSourceId": "SRC-002",
+      "articleSourceId": "SRC-008",
+      "sourceOrder": 2
+    }
+  ],
+  "instituteProfile": {
+    "name": "Федеральное казенное учреждение науки Российский научно-исследовательский противочумный институт «Микроб»",
+    "affiliation": "Федеральная служба по надзору в сфере защиты прав потребителей и благополучия человека",
+    "purposeSourceId": "SRC-001",
+    "historySourceId": "SRC-001",
+    "excerpted": true
+  },
   "sources": [
     {
       "id": "SRC-001",
@@ -150,14 +188,14 @@
       "pageId": "home",
       "contentId": "home-intro",
       "excerpted": true,
-      "notes": "Планируемый HTML id вводного блока HOME-INTRO из T005. При включении нужна видимая пометка «Сокращённое представление; по материалам действующего сайта» и ссылка на источник. HTML пока не создан."
+      "notes": "Планируемый HTML id вводного блока HOME-INTRO из T005. В T008 выбран для краткого представления назначения (характер учреждения) и истории (год основания); purposeSourceId и historySourceId профиля указывают на SRC-001. Подробные функции и история по SRC-004 уточняются в T024. При включении нужна видимая пометка «Сокращённое представление; по материалам действующего сайта» и ссылка на источник. HTML пока не создан."
     },
     {
       "sourceId": "SRC-002",
       "pageId": "home",
       "contentId": "news-kyrgyzstan",
       "excerpted": false,
-      "notes": "Планируемый HTML id карточки первой новости: точные заголовок, дата и адрес из выборки T005; содержание NewsItem добавляется в T008. HTML пока не создан."
+      "notes": "Планируемый HTML id карточки первой новости: точные заголовок, дата и адрес из выборки T005; в T008 связана с NewsItem news-kyrgyzstan. HTML пока не создан."
     },
     {
       "sourceId": "SRC-003",
@@ -171,7 +209,7 @@
       "pageId": "home",
       "contentId": "news-tajikistan",
       "excerpted": false,
-      "notes": "Планируемый HTML id карточки второй новости: точные заголовок, дата и внешний адрес из выборки T005; NewsItem добавляется в T008. HTML пока не создан."
+      "notes": "Планируемый HTML id карточки второй новости: точные заголовок, дата и внешний адрес из выборки T005; в T008 связана с NewsItem news-tajikistan. HTML пока не создан."
     },
     {
       "sourceId": "SRC-007",
@@ -185,7 +223,7 @@
       "pageId": "home",
       "contentId": "news-uzbekistan",
       "excerpted": false,
-      "notes": "Планируемый HTML id карточки третьей новости: точные заголовок, дата и внешний адрес из выборки T005; NewsItem добавляется в T008. HTML пока не создан."
+      "notes": "Планируемый HTML id карточки третьей новости: точные заголовок, дата и внешний адрес из выборки T005; в T008 связана с NewsItem news-uzbekistan. HTML пока не создан."
     },
     {
       "sourceId": "SRC-008",
@@ -199,7 +237,7 @@
       "pageId": "news",
       "contentId": "news-kyrgyzstan",
       "excerpted": false,
-      "notes": "Планируемый HTML id первой новости в списке: точные заголовок, дата и адрес из T005; NewsItem добавляется в T008. HTML пока не создан."
+      "notes": "Планируемый HTML id первой новости в списке: точные заголовок, дата и адрес из T005; в T008 связана с NewsItem news-kyrgyzstan. HTML пока не создан."
     },
     {
       "sourceId": "SRC-003",
@@ -213,7 +251,7 @@
       "pageId": "news",
       "contentId": "news-tajikistan",
       "excerpted": false,
-      "notes": "Планируемый HTML id второй новости в списке: точные заголовок, дата и внешний адрес из T005; NewsItem добавляется в T008. HTML пока не создан."
+      "notes": "Планируемый HTML id второй новости в списке: точные заголовок, дата и внешний адрес из T005; в T008 связана с NewsItem news-tajikistan. HTML пока не создан."
     },
     {
       "sourceId": "SRC-007",
@@ -227,7 +265,7 @@
       "pageId": "news",
       "contentId": "news-uzbekistan",
       "excerpted": false,
-      "notes": "Планируемый HTML id третьей новости в списке: точные заголовок, дата и внешний адрес из T005; NewsItem добавляется в T008. HTML пока не создан."
+      "notes": "Планируемый HTML id третьей новости в списке: точные заголовок, дата и внешний адрес из T005; в T008 связана с NewsItem news-uzbekistan. HTML пока не создан."
     },
     {
       "sourceId": "SRC-008",
@@ -241,7 +279,7 @@
       "pageId": "news-kyrgyzstan",
       "contentId": "article-heading",
       "excerpted": false,
-      "notes": "Планируемый HTML id блока заголовка и даты внутренней статьи: точные метаданные T005, без редакционного сокращения. NewsItem добавляется в T008. HTML пока не создан."
+      "notes": "Планируемый HTML id блока заголовка и даты внутренней статьи: точные метаданные T005, без редакционного сокращения; в T008 связана с NewsItem news-kyrgyzstan. HTML пока не создан."
     },
     {
       "sourceId": "SRC-003",

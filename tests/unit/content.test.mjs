@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 
-// T006: только синтетические данные в памяти, не материалы об институте.
+// T006: синтетические примеры; T008: реальный manifest проверяется теми же правилами.
 // Правила: specs/001-create-site-prototype/data-model.md; пути — frontend-contract.md.
-// Загрузка реального manifest и сравнение с HTML добавляются в последующих задачах.
+// Сравнение с HTML и проверки отдельных сценариев добавляются в последующих задачах.
 const PAGE_CONTRACT = new Map([
   ['home', { path: 'index.html', sectionId: 'home' }],
   ['news', { path: 'news/index.html', sectionId: 'news' }],
@@ -192,6 +193,12 @@ export function validateContent(content) {
     }
   }
 }
+
+test('shared: реальный manifest соответствует общим правилам данных T006', async () => {
+  const url = new URL('../../src/content/manifest.json', import.meta.url);
+  const content = JSON.parse(await readFile(url, 'utf8'));
+  validateContent(content);
+});
 
 function validFixture() {
   const sources = [
