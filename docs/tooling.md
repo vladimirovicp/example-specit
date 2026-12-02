@@ -1,6 +1,6 @@
 # Предварительный набор skills и MCP
 
-Статус: рекомендации для обсуждения. Ничего из перечисленного в ходе этой работы не установлено и не настроено.
+Статус на 2026-12-02: по поручению пользователя установлены два проектных skill — `frontend-design` и `web-design-guidelines`. MCP из рекомендаций ниже не устанавливались. Раздел «Skills на старт» сохраняет результаты первоначального исследования; фактическая установка описана отдельно.
 
 ## Различия
 
@@ -22,7 +22,7 @@
 - <https://skills.sh/anthropics/skills/frontend-design>
 - <https://skills.sh/vercel-labs/agent-skills/web-design-guidelines>
 
-Примеры команд установки **на будущее**, после согласования. CLI может предложить выбор агента и области установки; предпочитаем проектную установку, если она подходит среде:
+Первоначальные примеры команд, предложенные до согласования (для фактической установки использованы закреплённые версии ниже):
 
 ```bash
 npx skills add https://github.com/anthropics/skills --skill frontend-design
@@ -30,6 +30,71 @@ npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-gu
 ```
 
 Специализированный skill React/Next.js или конкретной CMS выбираем только после согласования стека. Не добавляем второй универсальный процесс планирования поверх Spec-Kit без необходимости: он может дублировать или противоречить основному учебному процессу.
+
+## Фактическая установка — 2026-12-02
+
+Пользователь поручил установить необходимые skills и затем подтвердил продолжение.
+Ассистент проверил актуальные инструкции, вспомогательные файлы, источники и лицензии,
+затем установил только два ранее предложенных навыка. Навыки — Markdown-инструкции для
+агента, не зависимости сайта. Согласованный инструментарий приложения не менялся.
+
+| Навык | Задача в проекте | Источник / ревизия | Лицензия |
+| --- | --- | --- | --- |
+| `frontend-design` | Композиция, типографика, качество вёрстки в строгом официальном стиле | `anthropics/skills`, `6e83444ffacecd38b93d1be8381967de84a427f6` | Apache-2.0; LICENSE.txt включён в каталог навыка |
+| `web-design-guidelines` | Проверка семантики, фокуса, взаимодействий и доступности | `vercel-labs/agent-skills`, `5a37a6329fbad3666c3207392a6a7c0110e92efb` | README источника заявляет MIT; отдельного корневого LICENSE в этой ревизии нет. Текст лицензии вложенных правил сохранён в [docs/licenses](licenses/web-interface-guidelines-MIT.txt) |
+
+На момент повторной проверки карточки skills.sh показывали около 1,2 млн и 932 тыс.
+установок соответственно; GitHub API — 203 380 и 35 325 звёзд репозиториев. Счётчики
+динамические, это не гарантия безопасности. Содержимое проверено отдельно от популярности.
+
+Использован официальный CLI `skills@1.10.0` (MIT, Node >=22.20.0) через npx, без
+добавления CLI или других npm-пакетов в проект. Команды выполнялись из корня проекта
+в bash; переменная DO_NOT_TRACK отключала телеметрию и сетевые запросы CLI к аудитам.
+Статусы аудитов в карточках skills.sh и сами инструкции были просмотрены отдельно;
+это не полный аудит безопасности.
+
+```bash
+DO_NOT_TRACK=1 npx --yes skills@1.10.0 add https://github.com/anthropics/skills/tree/6e83444ffacecd38b93d1be8381967de84a427f6/skills/frontend-design --skill frontend-design --agent opencode --copy --yes
+DO_NOT_TRACK=1 npx --yes skills@1.10.0 add https://github.com/vercel-labs/agent-skills/tree/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/web-design-guidelines --skill web-design-guidelines --agent opencode --copy --yes
+DO_NOT_TRACK=1 npx --yes skills@1.10.0 list --json
+```
+
+CLI выбрал универсальное проектное расположение `.agents/skills/`, поддерживаемое
+OpenCode. Глобальная установка `-g` не выполнялась. Эта же проектная папка может
+обнаруживаться другими совместимыми агентами; их конфигурации не менялись.
+
+Установлены четыре файла: `frontend-design/SKILL.md`, `frontend-design/LICENSE.txt`,
+`web-design-guidelines/SKILL.md`, `web-design-guidelines/references/command.md`.
+Файл `skills-lock.json` версии 2 закрепляет источники, commit/ref, режим copy и хеши.
+`skills list --json` подтвердил для обоих scope=project и status=tracked; OpenCode
+сообщил о доступности обоих ID. Перезапуск не потребовался.
+
+Правила Vercel включены локально и закреплены на upstream-коммите
+`434b7f91364665f2f733b310ec54809bf8f37937` с SHA-256
+`d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234`.
+Этот хеш подтверждён после нормализации CRLF → LF: Git на Windows сохранил файл с CRLF.
+Хеши установленных каталогов также проверены по алгоритму CLI с нормализацией переводов строк.
+При проверке читать локальный `references/command.md`, а не автоматически получать latest.
+
+### Границы применения
+
+- Конституция и согласованные spec/plan важнее общих советов skills; их тексты не редактировались.
+- Не добавлять React/Tailwind, внешние шрифты, CDN, формы или изменения URL для меню
+  только потому, что они встречаются в примерах. Не скрывать длинный значимый текст обрезанием.
+- Упоминание клавиатурных обработчиков не требует дублировать нативную активацию кнопки.
+- Статические русские даты и заголовки не нужно превращать в динамические или английские.
+- Навыки не заменяют измерения контраста, браузерный проход и проверку источников.
+- Не обновлять навыки автоматически; обновления — отдельный согласованный шаг с проверкой diff.
+
+Источники установки и проверки:
+
+- <https://opencode.ai/docs/skills>
+- <https://github.com/vercel-labs/skills/blob/main/docs/commands.md>
+- <https://registry.npmjs.org/skills/1.10.0>
+- <https://github.com/anthropics/skills/tree/6e83444ffacecd38b93d1be8381967de84a427f6/skills/frontend-design>
+- <https://github.com/vercel-labs/agent-skills/tree/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/web-design-guidelines>
+- <https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/README.md#license>
+- <https://github.com/vercel-labs/web-interface-guidelines/blob/434b7f91364665f2f733b310ec54809bf8f37937/LICENSE>
 
 ## MCP
 
