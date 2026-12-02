@@ -1,0 +1,255 @@
+{
+  "pages": [
+    {
+      "id": "home",
+      "path": "index.html",
+      "title": "Главная",
+      "sectionId": "home",
+      "sourceIds": ["SRC-001", "SRC-002", "SRC-003", "SRC-007", "SRC-008"]
+    },
+    {
+      "id": "news",
+      "path": "news/index.html",
+      "title": "Новости",
+      "sectionId": "news",
+      "sourceIds": ["SRC-001", "SRC-002", "SRC-003", "SRC-007", "SRC-008"]
+    },
+    {
+      "id": "news-kyrgyzstan",
+      "path": "news/kyrgyzstan-courses/index.html",
+      "title": "О курсах повышения квалификации в Кыргызской Республике",
+      "sectionId": "news",
+      "sourceIds": ["SRC-001", "SRC-003"]
+    },
+    {
+      "id": "about",
+      "path": "about/index.html",
+      "title": "Об институте",
+      "sectionId": "about",
+      "sourceIds": ["SRC-001"]
+    },
+    {
+      "id": "education",
+      "path": "sveden/index.html",
+      "title": "Сведения об образовательной организации",
+      "sectionId": "education",
+      "sourceIds": ["SRC-001"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "SRC-001",
+      "url": "https://www.microbe.ru/",
+      "retrievedAt": "2026-12-02",
+      "verificationMethod": "GET; HTTP 200; строгое декодирование cp1251 и чтение текста без выполнения HTML/JS",
+      "verificationScope": "T005: полное и краткое название учреждения, принадлежность, вводный текст, заголовки, даты и адреса выбранных трёх новостей. Вложения и интерфейс в браузере не проверялись; независимая научная и юридическая актуальность не подтверждается. Подробности и SHA-256 — в specs/001-create-site-prototype/sources.md.",
+      "status": "checked"
+    },
+    {
+      "id": "SRC-002",
+      "url": "https://www.microbe.ru/news/",
+      "retrievedAt": "2026-12-02",
+      "verificationMethod": "GET; HTTP 200; строгое декодирование cp1251 и чтение текста без выполнения HTML/JS",
+      "verificationScope": "T005: заголовки, даты, адреса и порядок трёх выбранных новостей. Архивная пагинация замечена, но не открывалась; полный архив не переносится. Подробности и SHA-256 — в specs/001-create-site-prototype/sources.md.",
+      "status": "checked"
+    },
+    {
+      "id": "SRC-003",
+      "url": "https://www.microbe.ru/news/261111_1/",
+      "retrievedAt": "2026-12-02",
+      "verificationMethod": "GET; HTTP 200; строгое декодирование cp1251 и чтение текста без выполнения HTML/JS",
+      "verificationScope": "T005: заголовок, дата и текст новости для единственного внутреннего примера; выбрано первое предложение как помечаемый фрагмент. Независимая проверка утверждений статьи не проводилась. Подробности и SHA-256 — в specs/001-create-site-prototype/sources.md.",
+      "status": "checked"
+    },
+    {
+      "id": "SRC-004",
+      "url": "https://www.microbe.ru/about/",
+      "retrievedAt": "2026-12-01",
+      "verificationMethod": "Чтение публичной HTML-страницы; сохранённая запись реестра от 2026-12-01",
+      "verificationScope": "Прочитаны название, историческая справка и описание функций. Актуальность показателей и нормативных ссылок отдельно не проверялась. На T005 и T007 источник не перепроверялся; точные тематические фрагменты и их использования уточняются в T024. Основание — specs/001-create-site-prototype/sources.md.",
+      "status": "checked"
+    },
+    {
+      "id": "SRC-005",
+      "url": "https://www.microbe.ru/sveden/",
+      "retrievedAt": "2026-12-01",
+      "verificationMethod": "Чтение публичной HTML-страницы; сохранённая запись реестра от 2026-12-01",
+      "verificationScope": "Прочитаны вступление об образовательной деятельности и ссылки на направления, подразделы и два PDF. Чтение HTML не означает чтение PDF, подтверждение актуальности лицензии или нормативного соответствия. На T005 и T007 источник не перепроверялся; тематические использования уточняются в T028–T030. Основание — specs/001-create-site-prototype/sources.md.",
+      "status": "checked"
+    },
+    {
+      "id": "SRC-006",
+      "url": "https://www.microbe.ru/sveden/document/",
+      "retrievedAt": "2026-12-01",
+      "verificationMethod": "Чтение публичной HTML-страницы; HTTP 200 по сохранённой записи реестра от 2026-12-01",
+      "verificationScope": "Прочитан перечень документов: публичные названия и происхождение ссылок, не полный перенос списка. PDF не прочитаны, редакции документов не сравнивались. На T005 и T007 источник не перепроверялся; открытие выбранного документа относится к T028. Основание — specs/001-create-site-prototype/sources.md.",
+      "status": "checked"
+    },
+    {
+      "id": "SRC-007",
+      "url": "https://www.microbe.ru/news/261111_2/",
+      "retrievedAt": "2026-12-02",
+      "verificationMethod": "GET; HTTP 200; строгое декодирование cp1251 и чтение текста без выполнения HTML/JS",
+      "verificationScope": "T005: внешняя статья фактически открылась; заголовок и дата соответствуют карточке, имеется относящийся к событию текст. Текст статьи в прототип не переносится; независимая проверка её утверждений не проводилась. Перед показом доступность перепроверяется. Подробности и SHA-256 — в specs/001-create-site-prototype/sources.md.",
+      "status": "checked"
+    },
+    {
+      "id": "SRC-008",
+      "url": "https://www.microbe.ru/news/20261012/",
+      "retrievedAt": "2026-12-02",
+      "verificationMethod": "GET; HTTP 200; строгое декодирование cp1251 и чтение текста без выполнения HTML/JS",
+      "verificationScope": "T005: внешняя статья фактически открылась; заголовок и дата соответствуют карточке, имеется относящийся к событию текст. Текст статьи, персоналии, результаты исследований и численные показатели в прототип не переносятся. Перед показом доступность перепроверяется; независимая достоверность утверждений не заявляется. Подробности и SHA-256 — в specs/001-create-site-prototype/sources.md.",
+      "status": "checked"
+    }
+  ],
+  "materialUses": [
+    {
+      "sourceId": "SRC-001",
+      "pageId": "home",
+      "contentId": "institute-identity",
+      "excerpted": false,
+      "notes": "Планируемый HTML id блока общей идентичности: IDENTITY-SHORT и AFFILIATION из T005 без смыслового сокращения. HTML пока не создан; место проверяется после реализации оболочек."
+    },
+    {
+      "sourceId": "SRC-001",
+      "pageId": "news",
+      "contentId": "institute-identity",
+      "excerpted": false,
+      "notes": "Планируемый HTML id повторения общей идентичности: IDENTITY-SHORT и AFFILIATION из T005. HTML пока не создан."
+    },
+    {
+      "sourceId": "SRC-001",
+      "pageId": "news-kyrgyzstan",
+      "contentId": "institute-identity",
+      "excerpted": false,
+      "notes": "Планируемый HTML id повторения общей идентичности: IDENTITY-SHORT и AFFILIATION из T005. HTML пока не создан."
+    },
+    {
+      "sourceId": "SRC-001",
+      "pageId": "about",
+      "contentId": "institute-identity",
+      "excerpted": false,
+      "notes": "Планируемый HTML id повторения общей идентичности: IDENTITY-SHORT и AFFILIATION из T005. Не является использованием тематических фрагментов SRC-004: их уточняет T024. HTML пока не создан."
+    },
+    {
+      "sourceId": "SRC-001",
+      "pageId": "education",
+      "contentId": "institute-identity",
+      "excerpted": false,
+      "notes": "Планируемый HTML id повторения общей идентичности: IDENTITY-SHORT и AFFILIATION из T005. Не является использованием образовательных текстов или PDF: их уточняют T028–T030. HTML пока не создан."
+    },
+    {
+      "sourceId": "SRC-001",
+      "pageId": "home",
+      "contentId": "home-institute-name",
+      "excerpted": false,
+      "notes": "Планируемый HTML id полного названия: IDENTITY-FULL из T005; нормализованы исходные переносы строк, смыслового сокращения нет. HTML пока не создан."
+    },
+    {
+      "sourceId": "SRC-001",
+      "pageId": "home",
+      "contentId": "home-intro",
+      "excerpted": true,
+      "notes": "Планируемый HTML id вводного блока HOME-INTRO из T005. При включении нужна видимая пометка «Сокращённое представление; по материалам действующего сайта» и ссылка на источник. HTML пока не создан."
+    },
+    {
+      "sourceId": "SRC-002",
+      "pageId": "home",
+      "contentId": "news-kyrgyzstan",
+      "excerpted": false,
+      "notes": "Планируемый HTML id карточки первой новости: точные заголовок, дата и адрес из выборки T005; содержание NewsItem добавляется в T008. HTML пока не создан."
+    },
+    {
+      "sourceId": "SRC-003",
+      "pageId": "home",
+      "contentId": "news-kyrgyzstan",
+      "excerpted": false,
+      "notes": "Тот же планируемый блок карточки: соответствие метаданных исходной статье подтверждено T005. Внутренний переход ведёт к единственной странице-примеру; текст статьи здесь не используется. HTML пока не создан."
+    },
+    {
+      "sourceId": "SRC-002",
+      "pageId": "home",
+      "contentId": "news-tajikistan",
+      "excerpted": false,
+      "notes": "Планируемый HTML id карточки второй новости: точные заголовок, дата и внешний адрес из выборки T005; NewsItem добавляется в T008. HTML пока не создан."
+    },
+    {
+      "sourceId": "SRC-007",
+      "pageId": "home",
+      "contentId": "news-tajikistan",
+      "excerpted": false,
+      "notes": "Тот же планируемый блок карточки: внешний адрес, заголовок и дата сверены с открытым оригиналом в T005. Текст статьи не используется; до перехода нужна пометка «на действующем сайте». HTML пока не создан."
+    },
+    {
+      "sourceId": "SRC-002",
+      "pageId": "home",
+      "contentId": "news-uzbekistan",
+      "excerpted": false,
+      "notes": "Планируемый HTML id карточки третьей новости: точные заголовок, дата и внешний адрес из выборки T005; NewsItem добавляется в T008. HTML пока не создан."
+    },
+    {
+      "sourceId": "SRC-008",
+      "pageId": "home",
+      "contentId": "news-uzbekistan",
+      "excerpted": false,
+      "notes": "Тот же планируемый блок карточки: внешний адрес, заголовок и дата сверены с открытым оригиналом в T005. Текст статьи не используется; до перехода нужна пометка «на действующем сайте». HTML пока не создан."
+    },
+    {
+      "sourceId": "SRC-002",
+      "pageId": "news",
+      "contentId": "news-kyrgyzstan",
+      "excerpted": false,
+      "notes": "Планируемый HTML id первой новости в списке: точные заголовок, дата и адрес из T005; NewsItem добавляется в T008. HTML пока не создан."
+    },
+    {
+      "sourceId": "SRC-003",
+      "pageId": "news",
+      "contentId": "news-kyrgyzstan",
+      "excerpted": false,
+      "notes": "Тот же планируемый блок списка: соответствие метаданных исходной статье подтверждено T005; переход к внутреннему примеру. Текст статьи здесь не используется. HTML пока не создан."
+    },
+    {
+      "sourceId": "SRC-002",
+      "pageId": "news",
+      "contentId": "news-tajikistan",
+      "excerpted": false,
+      "notes": "Планируемый HTML id второй новости в списке: точные заголовок, дата и внешний адрес из T005; NewsItem добавляется в T008. HTML пока не создан."
+    },
+    {
+      "sourceId": "SRC-007",
+      "pageId": "news",
+      "contentId": "news-tajikistan",
+      "excerpted": false,
+      "notes": "Тот же планируемый блок списка: внешний оригинал открыт и метаданные сверены в T005. Текст статьи не используется; до перехода нужна пометка «на действующем сайте». HTML пока не создан."
+    },
+    {
+      "sourceId": "SRC-002",
+      "pageId": "news",
+      "contentId": "news-uzbekistan",
+      "excerpted": false,
+      "notes": "Планируемый HTML id третьей новости в списке: точные заголовок, дата и внешний адрес из T005; NewsItem добавляется в T008. HTML пока не создан."
+    },
+    {
+      "sourceId": "SRC-008",
+      "pageId": "news",
+      "contentId": "news-uzbekistan",
+      "excerpted": false,
+      "notes": "Тот же планируемый блок списка: внешний оригинал открыт и метаданные сверены в T005. Текст статьи не используется; до перехода нужна пометка «на действующем сайте». HTML пока не создан."
+    },
+    {
+      "sourceId": "SRC-003",
+      "pageId": "news-kyrgyzstan",
+      "contentId": "article-heading",
+      "excerpted": false,
+      "notes": "Планируемый HTML id блока заголовка и даты внутренней статьи: точные метаданные T005, без редакционного сокращения. NewsItem добавляется в T008. HTML пока не создан."
+    },
+    {
+      "sourceId": "SRC-003",
+      "pageId": "news-kyrgyzstan",
+      "contentId": "article-fragment",
+      "excerpted": true,
+      "notes": "Планируемый HTML id блока NEWS-KYRGYZSTAN-FRAGMENT из T005: первое предложение, не полный текст. Перед фрагментом нужна пометка «Фрагмент публикации», после — точный первоисточник с обозначением внешнего перехода. HTML пока не создан."
+    }
+  ],
+  "assets": []
+}
