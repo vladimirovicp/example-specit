@@ -5,9 +5,10 @@
 [data-model.md](data-model.md), [frontend-контракт](contracts/frontend-contract.md),
 [quickstart.md](quickstart.md), [sources.md](sources.md),
 [конституция 1.0.0](../../.specify/memory/constitution.md).
-**Status**: По отдельным поручениям пользователя завершены T001–T004 (2026-12-02).
+**Status**: По отдельным поручениям пользователя завершены T001–T005 (2026-12-02).
 В T004 проверена уже существовавшая установка без переустановки и изменения lockfile.
-T005–T039 не выполнялись; переход к ним требует отдельного поручения.
+В T005 точечно проверены пять публичных HTML-источников и дополнен sources.md.
+T006–T039 не выполнялись; переход к ним требует отдельного поручения.
 
 **Organization**: Общая подготовка → основа → US1/US2 (P1) → US3/US4 (P2) → общая приёмка.
 Пути в задачах — от корня репозитория. Содержание остаётся в HTML; manifest — эталон
@@ -67,7 +68,7 @@ Setup завершён в пределах этих проверок; стран
 **Цель**: Подготовить проверенные общие данные, оформление и работоспособные оболочки.
 **Блокирует все US**: Все задачи этой фазы должны быть завершены до сценариев.
 
-- [ ] T005 Точечно сверить название, принадлежность, вводный текст и выбранные три новости по SRC-001/SRC-002/SRC-003 из `specs/001-create-site-prototype/sources.md`; проверить открытие двух внешних оригиналов, учесть cp1251, сохранить точные адреса, даты, предел проверки и выбранные фрагменты в этом реестре без массового обхода; не считать остальные старые записи повторно проверенными.
+- [X] T005 Точечно сверить название, принадлежность, вводный текст и выбранные три новости по SRC-001/SRC-002/SRC-003 из `specs/001-create-site-prototype/sources.md`; проверить открытие двух внешних оригиналов, учесть cp1251, сохранить точные адреса, даты, предел проверки и выбранные фрагменты в этом реестре без массового обхода; не считать остальные старые записи повторно проверенными.
 - [ ] T006 [P] Создать `tests/unit/content.test.mjs` на node:test/node:assert/strict с общими проверками Page, NewsItem, InstituteProfile, SourceRecord, MaterialUse и необязательного Asset по `specs/001-create-site-prototype/data-model.md`: уникальность, ссылки ID, календарные даты, порядок, происхождение и ограничения путей; включить негативные примеры и не делать сетевых запросов. Поля дополнительных образовательных сущностей добавляются в T027.
 - [ ] T007 Создать общую часть `src/content/manifest.json` и записи использования по каноническим определениям [data-model.md: Page.id, Page.path, Page.title, Page.sectionId, Page.sourceIds](data-model.md#page), [data-model.md: SourceRecord.id, SourceRecord.url, SourceRecord.retrievedAt, SourceRecord.verificationMethod, SourceRecord.verificationScope, SourceRecord.status](data-model.md#sourcerecord-и-materialuse), [data-model.md: MaterialUse.sourceId, MaterialUse.pageId, MaterialUse.contentId, MaterialUse.excerpted, MaterialUse.notes](data-model.md#sourcerecord-и-materialuse). Учесть фактические границы проверок T005 и старых записей реестра; contentId должен однозначно находить блок использования. Для базового варианта без изображений задать пустую коллекцию assets; если проверенное изображение включается, его запись и использование реализовать по [data-model.md: Asset.id, Asset.localPath, Asset.sourceId, Asset.alt, Asset.decorative](data-model.md#sourcerecord-и-materialuse), а файл хранить в `src/assets/` без hotlink. Не копировать в эталон полные тексты.
 - [ ] T008 Заполнить общие новости и профиль в `src/content/manifest.json` по [data-model.md: NewsItem.id, NewsItem.title, NewsItem.publishedAt, NewsItem.sourceUrl, NewsItem.metadataSourceId, NewsItem.articleSourceId, NewsItem.sourceOrder, NewsItem.internalPageId, NewsItem.excerpted](data-model.md#newsitem) и [data-model.md: InstituteProfile.name, InstituteProfile.affiliation, InstituteProfile.purposeSourceId, InstituteProfile.historySourceId, InstituteProfile.excerpted](data-model.md#instituteprofile); выбрать фрагменты и ссылки происхождения из T005/реестра так, чтобы главная не зависела от реализации US2/US3. Запустить общие проверки T006, не заявляя проверки ещё не созданных страниц.
@@ -78,6 +79,11 @@ Setup завершён в пределах этих проверок; стран
 
 **Checkpoint**: Общая навигация доступна, все входы собираются; оболочки не считаются
 готовыми тематическими страницами. US можно реализовывать независимо по содержанию.
+
+**Частичный результат фазы — T005, 2026-12-02**: Пять последовательных GET, все HTTP 200
+и cp1251; проверены идентичность, вводный текст, три новости и оба внешних оригинала.
+Выборка, обработка и пределы проверки записаны в sources.md. T006–T012 не выполнялись:
+приведённый выше checkpoint общей основы ещё не достигнут.
 
 ## Фаза 3: User Story 1 — Оценить главную страницу и официальный образ (P1) — MVP
 
@@ -292,5 +298,5 @@ T029: src/styles/components/_documents.scss
 ссылками на определения `data-model.md` в задачах реализации, включая необязательные.
 
 Всего 39 задач: Setup 4, Foundational 8, US1 4, US2 6, US3 4, US4 6, Polish 7.
-Отмечены только завершённые T001–T004: 4 из 39; оставшиеся 35 задач открыты.
+Отмечены только завершённые T001–T005: 5 из 39; оставшиеся 34 задачи открыты.
 Этот документ не является отчётом о тестировании приложения.
