@@ -77,3 +77,127 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+// T015: только главная; общие правила выше и остальные оболочки не меняются.
+.home-page {
+  .home-introduction {
+    max-inline-size: none;
+    padding: t.$space-4;
+    border-inline-start: t.$space-1 solid t.$color-accent;
+    background-color: t.$color-surface;
+
+    > h2 {
+      max-inline-size: t.$text-measure;
+      font-size: 1.5rem;
+    }
+
+    > p {
+      max-inline-size: t.$text-measure;
+      color: t.$color-muted;
+    }
+
+    > p:first-of-type {
+      color: t.$color-text;
+      font-size: 1.125rem;
+    }
+  }
+
+  .home-sections {
+    max-inline-size: none;
+
+    > p {
+      max-inline-size: t.$text-measure;
+      color: t.$color-muted;
+    }
+  }
+
+  .home-sections__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: t.$space-5;
+    margin: t.$space-5 0 0;
+    padding: 0;
+    list-style: none;
+
+    > li {
+      min-inline-size: 0;
+      padding-block-start: t.$space-4;
+      border-block-start: 1px solid t.$color-border;
+    }
+
+    h3 {
+      margin-block-end: t.$space-3;
+      font-size: 1.125rem;
+    }
+
+    p {
+      max-inline-size: t.$text-measure;
+      margin-block-end: 0;
+      color: t.$color-muted;
+    }
+  }
+
+  .home-news {
+    > .news-list {
+      gap: t.$space-4;
+      margin-block-start: t.$space-5;
+    }
+
+    .news-card {
+      padding: t.$space-4;
+      border-block-start: 1px solid t.$color-border;
+      border-inline-start: t.$space-1 solid t.$color-accent;
+    }
+
+    .news-card__title {
+      font-size: 1.125rem;
+    }
+
+    .news-card__source {
+      margin-block: t.$space-3 0;
+      font-weight: 400;
+      line-height: t.$line-height-body;
+    }
+  }
+}
+
+@media (min-width: t.$navigation-breakpoint) {
+  .home-page {
+    .home-introduction {
+      padding: t.$space-6;
+
+      > h2 {
+        font-size: 1.75rem;
+      }
+    }
+
+    .home-sections__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .home-news {
+      .news-card {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        column-gap: t.$space-5;
+        padding: t.$space-5;
+        align-items: start;
+      }
+
+      .news-card__date {
+        margin-block-end: 0;
+      }
+
+      .news-card__title {
+        grid-column: 2;
+        min-inline-size: 0;
+        font-size: 1.25rem;
+      }
+
+      .news-card > .news-card__source {
+        grid-column: 2;
+        min-inline-size: 0;
+      }
+    }
+  }
+}
