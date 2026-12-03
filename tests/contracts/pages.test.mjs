@@ -340,3 +340,203 @@ test('shared: HTML проекта: пять документов соответ�
   const documents = new Map([...ROUTES.values()].map((path) => [path, readFileSync(new URL(path, ROOT), 'utf8')]));
   validatePages(documents, content, shortName, (path) => existsSync(new URL(path, ROOT)));
 });
+
+// T013: отдельные US1-проверки содержания главной; shared-контракт выше не меняется.
+// Это узкая договорённость для ручного HTML T014, не универсальный HTML-парсер:
+// home-institute-name (h1/h2/p), home-intro (p), home-sections/home-news (section),
+// карточки (article с NewsItem.id). Проверяем плоские блоки, без вложенных section/article.
+// Наличие текста/атрибутов не доказывает CSS-видимость, достоверность или доступность.
+function homeMain(original) {
+  const html = original.replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<(script|style|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
+  return one([...html.matchAll(/<main\b[^>]*>([\s\S]*?)<\/main\s*>/gi)], 'US1: main')[1];
+}
+
+function homeBlock(html, id, tags) {
+  const block = one([...html.matchAll(new RegExp(`<(${tags})\\b([^>]*)>([\\s\\S]*?)<\\/\\1\\s*>`, 'gi'))]
+    .filter((m) => attr(`<${m[1]}${m[2]}>`, 'id') === id), `US1: block ${id}`);
+  const tag = `<${block[1]}${block[2]}>`;
+  assert.ok(!hasAttr(tag, 'hidden') && !hasAttr(tag, 'inert') && attr(tag, 'aria-hidden') !== 'true', `US1: hidden block ${id}`);
+  nonempty(text(block[3]), `US1: empty block ${id}`);
+  return block[3];
+}
+
+function homeAnchors(html) {
+  return [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a\s*>/gi)];
+}
+
+function homeExternalNotice(anchor, container) {
+  const after = container.slice(anchor.index + anchor[0].length)
+    .match(/^\s*<span\b[^>]*>([\s\S]*?)<\/span\s*>/i)?.[1] ?? '';
+  assert.match(text(`${anchor[2]} ${after}`), /на действующем сайте/i, 'US1: external notice at link');
+}
+
+export function validateHomeIntroduction(original, content, introText) {
+  const main = homeMain(original);
+  assert.equal(text(homeBlock(main, 'home-institute-name', 'h1|h2|p')), content.instituteProfile.name, 'US1: full institute name');
+  assert.equal(text(homeBlock(main, 'home-intro', 'p')), introText, 'US1: saved HOME-INTRO text');
+  if (content.instituteProfile.excerpted) {
+    assert.match(text(main), /Сокращённое представление; по материалам действующего сайта/, 'US1: introduction excerpt notice');
+  }
+  const source = content.sources.find((s) => s.id === content.instituteProfile.purposeSourceId);
+  assert.equal(source?.status, 'checked', 'US1: introduction source checked');
+  const link = one(homeAnchors(main).filter((a) => attr(`<a${a[1]}>`, 'href') === source.url), 'US1: introduction source link');
+  homeExternalNotice(link, main);
+}
+
+export function validateHomeSections(original, content) {
+  const overview = homeBlock(homeMain(original), 'home-sections', 'section');
+  nonempty(text(one([...overview.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2\s*>/gi)], 'US1: overview heading')[1]), 'US1: overview heading text');
+  const links = homeAnchors(overview);
+  assert.equal(links.length, 3, 'US1: three overview links');
+  for (const id of ['news', 'about', 'education']) {
+    const page = content.pages.find((p) => p.id === id);
+    const link = one(links.filter((a) => localUrl(attr(`<a${a[1]}>`, 'href'), 'index.html').path === page.path), `US1: overview destination ${id}`);
+    assert.equal(text(link[2]), page.title, `US1: overview label ${id}`);
+    assert.equal(localUrl(attr(`<a${link[1]}>`, 'href'), 'index.html').hash, '', 'US1: direct overview link');
+  }
+}
+
+export function validateHomeNews(original, content) {
+  const news = homeBlock(homeMain(original), 'home-news', 'section');
+  nonempty(text(one([...news.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2\s*>/gi)], 'US1: news heading')[1]), 'US1: news heading text');
+  assert.match(text(news), /выборк|не полный архив/i, 'US1: limited news selection notice');
+  const cards = [...news.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article\s*>/gi)];
+  assert.ok(cards.length >= 3, 'US1: at least three news cards');
+  // Эталон уже проверяет сортировку. HTML должен сохранять выбранный набор и его порядок.
+  assert.deepEqual(cards.map((m) => attr(`<article${m[1]}>`, 'id')), content.newsItems.map((n) => n.id), 'US1: selected news IDs/order');
+  for (const [index, item] of content.newsItems.entries()) {
+    const card = homeBlock(news, item.id, 'article');
+    const heading = one([...card.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3\s*>/gi)], `US1: news heading ${item.id}`)[1];
+    const link = one(homeAnchors(heading), `US1: news title link ${item.id}`);
+    const tag = `<a${link[1]}>`;
+    const label = text(link[2]);
+    // Внешняя пометка допустима в ссылке либо в непосредственно следующем span.
+    const title = item.internalPageId ? label : label.replace(/\s*[—–-]?\s*на действующем сайте$/i, '').trim();
+    assert.equal(title, item.title, `US1: news title ${item.id}`);
+    const time = one([...cards[index][2].matchAll(/<time\b([^>]*)>([\s\S]*?)<\/time\s*>/gi)], `US1: news time ${item.id}`);
+    assert.equal(attr(`<time${time[1]}>`, 'datetime'), item.publishedAt, `US1: news datetime ${item.id}`);
+    const [year, month, day] = item.publishedAt.split('-');
+    assert.equal(text(time[2]), `${day}.${month}.${year}`, `US1: visible news date ${item.id}`);
+    const href = attr(tag, 'href');
+    if (item.internalPageId) {
+      const target = localUrl(href, 'index.html');
+      assert.equal(target.path, content.pages.find((p) => p.id === item.internalPageId).path, 'US1: internal news target');
+      assert.equal(target.hash, '', 'US1: internal news direct link');
+      assert.ok(!/на действующем сайте/i.test(text(heading)), 'US1: internal news must not be labelled external');
+    } else {
+      assert.equal(href, item.sourceUrl, `US1: external news target ${item.id}`);
+      homeExternalNotice(link, heading);
+    }
+  }
+}
+
+function savedHomeData() {
+  const content = JSON.parse(readFileSync(new URL('src/content/manifest.json', ROOT), 'utf8'));
+  const registry = readFileSync(new URL('specs/001-create-site-prototype/sources.md', ROOT), 'utf8');
+  const introSection = registry.split('### Выбранный вводный фрагмент для главной')[1]?.split('### ')[0];
+  const introText = introSection?.match(/^> (.+)$/m)?.[1];
+  nonempty(introText, 'Registry: saved HOME-INTRO');
+  return { content, introText };
+}
+
+const escapeHtml = (value) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+function homeFixture(data = savedHomeData()) {
+  // Только HTML-строка в памяти, не наполнение index.html и не публикация текстов.
+  const { content, introText } = data;
+  const html = `<main id="main"><h1>Главная</h1>
+<section><h2 id="home-institute-name">${escapeHtml(content.instituteProfile.name)}</h2>
+<p id="home-intro">${escapeHtml(introText)}</p>
+<p>Сокращённое представление; по материалам действующего сайта.</p>
+<a href="${content.sources.find((s) => s.id === content.instituteProfile.purposeSourceId).url}">Источник на действующем сайте</a></section>
+<section id="home-sections"><h2>Разделы</h2>${content.pages.filter((p) => ['news', 'about', 'education'].includes(p.id))
+    .map((p) => `<a href="./${p.path}">${escapeHtml(p.title)}</a>`).join('')}</section>
+<section id="home-news"><h2>Новости</h2><p>Демонстрационная выборка, не полный архив.</p>${content.newsItems.map((n) => {
+    const href = n.internalPageId ? `./${content.pages.find((p) => p.id === n.internalPageId).path}` : n.sourceUrl;
+    const [year, month, day] = n.publishedAt.split('-');
+    return `<article id="${n.id}"><time datetime="${n.publishedAt}">${day}.${month}.${year}</time>
+<h3><a href="${href}">${escapeHtml(n.title)}</a>${n.internalPageId ? '' : '<span>на действующем сайте</span>'}</h3></article>`;
+  }).join('')}</section></main>`;
+  return { html, content, introText };
+}
+
+function checkHomeFixture(data) {
+  validateHomeIntroduction(data.html, data.content, data.introText);
+  validateHomeSections(data.html, data.content);
+  validateHomeNews(data.html, data.content);
+}
+
+test('US1: HTML fixtures: полная главная по сохранённому manifest и HOME-INTRO', () => {
+  assert.doesNotThrow(() => checkHomeFixture(homeFixture()));
+});
+
+test('US1: HTML fixtures: относительные пути без ./ и внешняя пометка внутри ссылки', () => {
+  const data = homeFixture();
+  data.html = data.html.replaceAll('href="./', 'href="')
+    .replaceAll('</a><span>на действующем сайте</span>', ' — на действующем сайте</a>');
+  assert.doesNotThrow(() => checkHomeFixture(data));
+});
+
+test('US1: HTML fixtures: метаданные читаются из эталона, HTML entities и статическая дата', () => {
+  const data = savedHomeData();
+  data.content.newsItems[0].title = 'Синтетический заголовок & проверка';
+  for (const item of data.content.newsItems) item.publishedAt = '2024-02-29';
+  assert.doesNotThrow(() => checkHomeFixture(homeFixture(data)));
+});
+
+const invalidHome = [
+  ['нет полного названия', (s) => s.replace(/<h2 id="home-institute-name">[\s\S]*?<\/h2>/, ''), /US1: block home-institute-name/],
+  ['чужое название', (s) => s.replace(/(<h2 id="home-institute-name">)[\s\S]*?<\/h2>/, '$1Другое учреждение</h2>'), /US1: full institute name/],
+  ['нет вводного блока', (s) => s.replace(/<p id="home-intro">[\s\S]*?<\/p>/, ''), /US1: block home-intro/],
+  ['пустой вводный блок', (s) => s.replace(/(<p id="home-intro">)[\s\S]*?<\/p>/, '$1 </p>'), /US1: empty block home-intro/],
+  ['вместо вводного текста заглушка', (s) => s.replace(/(<p id="home-intro">)[\s\S]*?<\/p>/, '$1Содержание пока неполное</p>'), /US1: saved HOME-INTRO/],
+  ['вводный блок только в комментарии', (s) => s.replace(/(<p id="home-intro">[\s\S]*?<\/p>)/, '<!--$1-->'), /US1: block home-intro/],
+  ['вводный блок только в template', (s) => s.replace(/(<p id="home-intro">[\s\S]*?<\/p>)/, '<template>$1</template>'), /US1: block home-intro/],
+  ['скрытый вводный блок', (s) => s.replace('id="home-intro"', 'id="home-intro" hidden'), /US1: hidden block/],
+  ['нет пометки сокращения', (s) => s.replace('Сокращённое представление; по материалам действующего сайта.', ''), /US1: introduction excerpt notice/],
+  ['нет ссылки вводного источника', (s) => s.replace(/<a href="https:\/\/www\.microbe\.ru\/">[\s\S]*?<\/a>/, ''), /US1: introduction source link/],
+  ['нет обзора разделов', (s) => s.replace(/<section id="home-sections">[\s\S]*?<\/section>/, ''), /US1: block home-sections/],
+  ['обзор только вне main', (s) => s.replace(/(<section id="home-sections">[\s\S]*?<\/section>)/, '').replace('</main>', '</main><nav><a href="./news/index.html">Новости</a><a href="./about/index.html">Об институте</a><a href="./sveden/index.html">Сведения об образовательной организации</a></nav>'), /US1: block home-sections/],
+  ['нет одного из трёх разделов', (s) => s.replace(/<a href="\.\/about\/index.html">[\s\S]*?<\/a>/, ''), /US1: three overview links/],
+  ['в обзоре дублируется направление', (s) => s.replace('href="./about/index.html"', 'href="./news/index.html"'), /US1: overview destination/],
+  ['неверное название раздела', (s) => s.replace('>Об институте</a>', '>Другое</a>'), /US1: overview label/],
+  ['корневой путь обзора', (s) => s.replace('href="./about/index.html"', 'href="/about/index.html"'), /URL: must be relative/],
+  ['нет блока новостей', (s) => s.replace(/<section id="home-news">[\s\S]*?<\/section>/, ''), /US1: block home-news/],
+  ['нет пометки выборки', (s) => s.replace('Демонстрационная выборка, не полный архив.', ''), /US1: limited news selection notice/],
+  ['меньше трёх новостей', (s) => s.replace(/<article\b[\s\S]*?<\/article>/, ''), /US1: at least three news cards/],
+  ['неизвестная новость', (s) => s.replace('id="news-tajikistan"', 'id="unknown-news"'), /US1: selected news IDs\/order/],
+  ['повтор карточки вместо другой новости', (s) => s.replace('id="news-tajikistan"', 'id="news-kyrgyzstan"'), /US1: selected news IDs\/order/],
+  ['нарушен порядок равных дат', (s) => s.replace(/(<article id="news-kyrgyzstan">[\s\S]*?<\/article>)(<article id="news-tajikistan">[\s\S]*?<\/article>)/, '$2$1'), /US1: selected news IDs\/order/],
+  ['заголовок новости изменён', (s, d) => s.replace(escapeHtml(d.content.newsItems[0].title), 'Другой заголовок'), /US1: news title/],
+  ['заголовок одной новости под другой карточкой', (s, d) => s.replace(escapeHtml(d.content.newsItems[1].title), escapeHtml(d.content.newsItems[0].title)), /US1: news title/],
+  ['нет даты', (s) => s.replace(/<time[\s\S]*?<\/time>/, ''), /US1: news time/],
+  ['неверный datetime', (s) => s.replace('datetime="2026-11-11"', 'datetime="2026-11-12"'), /US1: news datetime/],
+  ['неверная видимая дата', (s) => s.replace('>11.11.2026</time>', '>12.11.2026</time>'), /US1: visible news date/],
+  ['внутренняя новость ведёт в список', (s) => s.replace('./news/kyrgyzstan-courses/index.html', './news/index.html'), /US1: internal news target/],
+  ['внутренняя новость ведёт на оригинал', (s, d) => s.replace('./news/kyrgyzstan-courses/index.html', d.content.newsItems[0].sourceUrl), /URL: must be relative/],
+  ['внешняя новость ведёт внутрь', (s, d) => s.replace(d.content.newsItems[1].sourceUrl, './news/index.html'), /US1: external news target/],
+  ['внешняя новость ведёт на чужой оригинал', (s, d) => s.replace(d.content.newsItems[1].sourceUrl, d.content.newsItems[2].sourceUrl), /US1: external news target/],
+  ['нет внешней пометки возле ссылки', (s) => s.replaceAll('<span>на действующем сайте</span>', ''), /US1: external notice at link/],
+  ['новости спрятаны в template', (s) => s.replace(/(<section id="home-news">[\s\S]*?<\/section>)/, '<template>$1</template>'), /US1: block home-news/],
+];
+
+for (const [name, mutate, expected] of invalidHome) {
+  test(`US1: HTML fixtures: отклоняет ${name}`, () => {
+    const data = homeFixture();
+    data.html = mutate(data.html, data);
+    assert.throws(() => checkHomeFixture(data), expected);
+  });
+}
+
+for (const [name, validate] of [
+  ['представление института', validateHomeIntroduction],
+  ['обзор трёх разделов', validateHomeSections],
+  ['три новости и переходы по manifest', validateHomeNews],
+]) {
+  test(`US1: HTML проекта: главная — ${name}`, () => {
+    const { content, introText } = savedHomeData();
+    const html = readFileSync(new URL('index.html', ROOT), 'utf8');
+    validate(html, content, introText);
+  });
+}

@@ -23,11 +23,22 @@
 - [Проверенные источники](specs/001-create-site-prototype/sources.md).
 - [Технический план](specs/001-create-site-prototype/plan.md), [исследование](specs/001-create-site-prototype/research.md), [модель данных](specs/001-create-site-prototype/data-model.md).
 - [Frontend-контракт](specs/001-create-site-prototype/contracts/frontend-contract.md) и [будущий запуск/проверка](specs/001-create-site-prototype/quickstart.md).
-- [Список работ по четырём сценариям](specs/001-create-site-prototype/tasks.md) — завершены T001–T012: 12 из 39 задач.
+- [Список работ по четырём сценариям](specs/001-create-site-prototype/tasks.md) — завершены T001–T013: 13 из 39 задач.
 - [Проверка инструментария T004](docs/validation/004-toolchain.md) — версии, lockfile, аудит и лицензии.
 - [Промежуточная проверка T012](docs/validation/001-create-site-prototype.md) — оболочки собраны, навигация и отказ JS проверены в браузере.
 
 ## Текущее состояние
+
+**T013 — 2026-12-03:** добавлены проверки содержания главной в
+`tests/contracts/pages.test.mjs`, без изменения страниц и данных. 36 новых примеров
+в памяти и 172 прежние shared-проверки проходят. Полный `npm test` сейчас возвращает
+**208 pass / 3 ожидаемых fail**, exit 1: в оболочке ещё нет представления института,
+обзора разделов и блока новостей. Тесты не отключены; это не успешная приёмка US1.
+**Завершено 13/39 задач, T014 не начиналась.** Внешний вид не изменился.
+Проверки примеров: `node --test --test-name-pattern='^US1: HTML fixtures:' tests/contracts/pages.test.mjs`;
+этот фильтр не заменяет полный `npm test`. Подробности — в [отчёте](docs/validation/001-create-site-prototype.md).
+
+### Результат оболочек T012 (до добавления проверок содержания T013)
 
 **Завершение T012 — 2026-12-03:** пять оболочек проверены в Chrome 158.0.8127.91
 на 360/1440 CSS px: переходы, меню, клавиатура, skip-link, фокус при смене ширины;
