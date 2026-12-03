@@ -23,11 +23,22 @@
 - [Проверенные источники](specs/001-create-site-prototype/sources.md).
 - [Технический план](specs/001-create-site-prototype/plan.md), [исследование](specs/001-create-site-prototype/research.md), [модель данных](specs/001-create-site-prototype/data-model.md).
 - [Frontend-контракт](specs/001-create-site-prototype/contracts/frontend-contract.md) и [будущий запуск/проверка](specs/001-create-site-prototype/quickstart.md).
-- [Список работ по четырём сценариям](specs/001-create-site-prototype/tasks.md) — завершены T001–T011: 11 из 39 задач.
+- [Список работ по четырём сценариям](specs/001-create-site-prototype/tasks.md) — завершены T001–T012: 12 из 39 задач.
 - [Проверка инструментария T004](docs/validation/004-toolchain.md) — версии, lockfile, аудит и лицензии.
-- [Промежуточная проверка T012](docs/validation/001-create-site-prototype.md) — оболочки собраны, браузерная проверка пока заблокирована.
+- [Промежуточная проверка T012](docs/validation/001-create-site-prototype.md) — оболочки собраны, навигация и отказ JS проверены в браузере.
 
 ## Текущее состояние
+
+**Завершение T012 — 2026-12-03:** пять оболочек проверены в Chrome 158.0.8127.91
+на 360/1440 CSS px: переходы, меню, клавиатура, skip-link, фокус при смене ширины;
+без исполнения скриптов сайта — методом CSP на временном loopback preview.
+В `src/scripts/navigation.js` исправлена потеря фокуса при скрытии кнопки CSS;
+повторная браузерная проверка пройдена. `npm test` — 172/172, build успешен.
+**Завершено 12/39 задач, T013 не начиналась.** Тематическое содержание неполное,
+полная доступность/text-only zoom и итоговая приёмка ещё впереди.
+Просмотр: `npm run preview` → `http://127.0.0.1:4173/index.html`, остановка — Ctrl+C.
+
+### Первая попытка T012 (2026-12-03, до переподключения браузера)
 
 **Обновление 2026-12-03:** созданы пять HTML-оболочек T012 с подключением готовых
 SCSS/JS и явной отметкой неполного содержания. `npm test` — 172/172, `npm run build`

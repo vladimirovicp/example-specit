@@ -32,6 +32,17 @@ export function initNavigation(root) {
   const controller = new view.AbortController();
   const options = { signal: controller.signal };
   const setExpanded = (expanded) => button.setAttribute('aria-expanded', String(expanded));
+  let buttonHadFocus = doc.activeElement === button;
+
+  function onButtonFocus() {
+    buttonHadFocus = true;
+  }
+
+  function onButtonBlur(event) {
+    // CSS может скрыть кнопку раньше события matchMedia.change. При обычном
+    // уходе фокуса (Tab, клик, выход из вкладки) переносить его впоследствии нельзя.
+    buttonHadFocus = wide.matches && event.relatedTarget === null;
+  }
 
   function onToggle() {
     if (wide.matches) return;
@@ -56,8 +67,11 @@ export function initNavigation(root) {
 
   function onWidthChange() {
     if (wide.matches) {
+      const moveFocus = doc.activeElement === button ||
+        (buttonHadFocus && doc.activeElement === doc.body);
       setExpanded(true);
-      if (doc.activeElement === button) firstLink.focus();
+      if (moveFocus) firstLink.focus();
+      buttonHadFocus = false;
     } else {
       // Не прячем ссылку, на которой пользователь уже находится с клавиатуры.
       setExpanded(links.contains(doc.activeElement));
@@ -66,6 +80,8 @@ export function initNavigation(root) {
 
   try {
     button.addEventListener('click', onToggle, options);
+    button.addEventListener('focus', onButtonFocus, options);
+    button.addEventListener('blur', onButtonBlur, options);
     root.addEventListener('keydown', onKeydown, options);
     wide.addEventListener('change', onWidthChange, options);
 
