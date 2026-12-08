@@ -480,3 +480,85 @@ test('US2: данные проекта: метаданные и выбор вн�
   assert.equal(expected.length, 3, 'US2: three saved news records');
   validateNewsSelection(content, expected);
 });
+
+// US3/US4: обязательность тематических сущностей проверяется отдельно от shared.
+export function validateInstituteMaterials(content) {
+  validateContent(content);
+  const page = content.pages.find((p) => p.id === 'about');
+  for (const [id, sourceId] of [['institute-purpose', content.instituteProfile.purposeSourceId],
+    ['institute-history', content.instituteProfile.historySourceId]]) {
+    assert.ok(page.sourceIds.includes(sourceId), 'US3: profile source in Page');
+    assert.ok(content.materialUses.some((u) => u.pageId === 'about' && u.contentId === id && u.sourceId === sourceId), 'US3: thematic MaterialUse');
+  }
+}
+
+export function validateEducationMaterials(content) {
+  validateContent(content);
+  const documents = indexRecords(content.documents, 'DocumentLink');
+  assert.ok(documents.size >= 1, 'US4: at least one document');
+  const page = content.pages.find((p) => p.id === 'education');
+  for (const doc of documents.values()) {
+    nonempty(doc.title, 'DocumentLink.title');
+    assert.equal(doc.format, 'PDF', 'DocumentLink.format');
+    webUrl(doc.sourceUrl, 'DocumentLink.sourceUrl', true);
+    assert.match(new URL(doc.sourceUrl).pathname, /\.pdf$/i, 'DocumentLink.pdf path');
+    checkedSource(doc.sourceId, new Map(content.sources.map((s) => [s.id, s])), 'DocumentLink.sourceId');
+    calendarDate(doc.availabilityCheckedAt, 'DocumentLink.availabilityCheckedAt');
+    assert.ok(['available', 'unavailable', 'not-checked'].includes(doc.availabilityStatus), 'DocumentLink.availabilityStatus');
+    nonempty(doc.verificationMethod, 'DocumentLink.verificationMethod');
+    assert.ok(page.sourceIds.includes(doc.sourceId), 'US4: document source in Page');
+  }
+  const blocks = indexRecords(content.educationBlocks, 'EducationBlock');
+  for (const id of ['education-basics', 'education-programs', 'education-documents']) assert.ok(blocks.has(id), 'US4: three required blocks');
+  for (const block of blocks.values()) {
+    nonempty(block.title, 'EducationBlock.title');
+    assert.ok(block.sourceIds?.length, 'EducationBlock.sourceIds');
+    sourceIds(block.sourceIds, new Map(content.sources.map((s) => [s.id, s])), 'EducationBlock.sourceIds');
+    for (const id of block.sourceIds) {
+      assert.ok(page.sourceIds.includes(id), 'US4: block source in Page');
+      assert.ok(content.materialUses.some((u) => u.pageId === 'education' && u.contentId === block.id && u.sourceId === id), 'US4: block MaterialUse');
+    }
+    for (const id of block.documentIds ?? []) assert.ok(documents.has(id), 'EducationBlock.documentIds');
+  }
+  assert.ok(blocks.get('education-documents').documentIds?.length, 'US4: document linked from block');
+}
+
+function thematicFixture() {
+  const data = validFixture();
+  for (const id of ['institute-purpose', 'institute-history']) data.materialUses.push({
+    pageId: 'about', sourceId: 'fixture-profile', contentId: id, excerpted: true, notes: 'fixture',
+  });
+  data.documents = [{ id: 'DOC-001', title: 'Синтетический документ', format: 'PDF', sourceUrl: 'https://example.org/doc.pdf',
+    sourceId: 'fixture-profile', availabilityCheckedAt: '2026-12-08', availabilityStatus: 'available', verificationMethod: 'fixture-only' }];
+  data.educationBlocks = ['education-basics', 'education-programs', 'education-documents'].map((id) => ({
+    id, title: id, sourceIds: ['fixture-profile'], documentIds: id === 'education-documents' ? ['DOC-001'] : [],
+  }));
+  data.materialUses.push(...data.educationBlocks.map((b) => ({ pageId: 'education', sourceId: 'fixture-profile', contentId: b.id, excerpted: true, notes: 'fixture' })));
+  return data;
+}
+
+test('US3: данные: связи профиля и тематического происхождения', () => validateInstituteMaterials(thematicFixture()));
+test('US3: данные: пропущенное использование истории обнаруживается', () => {
+  const d = thematicFixture(); d.materialUses = d.materialUses.filter((u) => u.contentId !== 'institute-history');
+  assert.throws(() => validateInstituteMaterials(d), /US3: thematic MaterialUse/);
+});
+test('US4: данные: три блока и документ с происхождением', () => validateEducationMaterials(thematicFixture()));
+for (const [name, mutate, error] of [
+  ['нет документа', (d) => { d.documents = []; }, /US4: at least one/],
+  ['неизвестный статус', (d) => { d.documents[0].availabilityStatus = 'valid-license'; }, /availabilityStatus/],
+  ['неверный формат', (d) => { d.documents[0].format = 'HTML'; }, /format/],
+  ['неверная дата', (d) => { d.documents[0].availabilityCheckedAt = '2026-02-30'; }, /availabilityCheckedAt/],
+  ['неизвестный источник', (d) => { d.documents[0].sourceId = 'absent'; }, /sourceId/],
+  ['неизвестный документ блока', (d) => { d.educationBlocks[2].documentIds = ['absent']; }, /documentIds/],
+  ['не хватает блока', (d) => { d.educationBlocks.pop(); }, /three required/],
+  ['нет использования блока', (d) => { d.materialUses = d.materialUses.filter((u) => u.contentId !== 'education-basics'); }, /block MaterialUse/],
+]) test(`US4: данные: отклоняет ${name}`, () => {
+  const d = thematicFixture(); mutate(d); assert.throws(() => validateEducationMaterials(d), error);
+});
+
+for (const [story, validate] of [['US3', validateInstituteMaterials], ['US4', validateEducationMaterials]]) {
+  test(`${story}: данные проекта: тематическое происхождение`, async () => {
+    const data = JSON.parse(await readFile(new URL('../../src/content/manifest.json', import.meta.url), 'utf8'));
+    validate(data);
+  });
+}

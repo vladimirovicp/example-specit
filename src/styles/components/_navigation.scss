@@ -16,6 +16,10 @@
   color: t.$color-accent;
   font-weight: 600;
   cursor: pointer;
+
+  &:hover {
+    background-color: t.$color-page;
+  }
 }
 
 .site-navigation__links {

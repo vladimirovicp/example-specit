@@ -35,4 +35,40 @@
   margin-block-start: t.$space-3;
   color: t.$color-muted;
   font-size: 1rem;
+  font-weight: 400;
+}
+
+// Оформление списка независимо от дополнительных правил главной.
+.news-page {
+  .news-list {
+    margin-block-start: t.$space-6;
+  }
+
+  .news-card__title {
+    font-size: 1.25rem;
+  }
+}
+
+.news-article {
+  .article-content {
+    max-inline-size: t.$text-measure;
+    padding: t.$space-5;
+    border-block-start: 2px solid t.$color-accent;
+    background-color: t.$color-surface;
+  }
+
+  .article-date {
+    display: block;
+    margin-block-end: t.$space-4;
+    color: t.$color-muted;
+  }
+
+  .article-notice,
+  .article-source {
+    color: t.$color-muted;
+  }
+
+  .article-return {
+    margin-block-start: t.$space-6;
+  }
 }

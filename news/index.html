@@ -16,7 +16,7 @@
         <p class="site-identity__name">ФКУН Российский противочумный институт «Микроб» Роспотребнадзора</p>
         <p class="site-identity__affiliation">Федеральная служба по надзору в сфере защиты прав потребителей и благополучия человека</p>
       </div>
-      <p class="prototype-notice">Демонстрационный прототип. Промежуточный каркас страниц.</p>
+      <p class="prototype-notice">Демонстрационный прототип. Содержание сокращено для обсуждения.</p>
     </div>
   </header>
   <nav class="site-navigation" aria-label="Основные разделы">
@@ -30,16 +30,26 @@
       </ul>
     </div>
   </nav>
-  <main class="site-main container" id="main" tabindex="-1">
+  <main class="site-main container news-page" id="main" tabindex="-1">
     <div class="page-header">
       <h1>Новости</h1>
-      <p>Оболочка демонстрационного списка публикаций.</p>
+      <p>Демонстрационная выборка из трёх публикаций, не полный архив. Заголовки и даты проверены по сохранённым источникам. Для внешних оригиналов требуется интернет.</p>
     </div>
-    <section class="content-section prose" aria-labelledby="page-status">
-      <h2 id="page-status">Содержание пока неполное</h2>
-      <p>Выбранные новости ещё не размещены. Архив, фильтры и пагинация в текущем прототипе не реализуются.</p>
-      <p><a href="./kyrgyzstan-courses/index.html">Открыть оболочку примера публикации</a> — переход для проверки структуры; текст новости пока не включён.</p>
-    </section>
+    <ul class="news-list">
+      <li><article class="news-card" id="news-kyrgyzstan" aria-labelledby="news-kyrgyzstan-title">
+        <time class="news-card__date" datetime="2026-11-11">11.11.2026</time>
+        <h2 class="news-card__title" id="news-kyrgyzstan-title"><a href="./kyrgyzstan-courses/index.html" aria-describedby="news-kyrgyzstan-status">О курсах повышения квалификации в Кыргызской Республике</a></h2>
+        <p class="news-card__source" id="news-kyrgyzstan-status">Внутренняя публикация прототипа: помеченный фрагмент и ссылка на первоисточник.</p>
+      </article></li>
+      <li><article class="news-card" id="news-tajikistan" aria-labelledby="news-tajikistan-title">
+        <time class="news-card__date" datetime="2026-11-11">11.11.2026</time>
+        <h2 class="news-card__title" id="news-tajikistan-title"><a href="https://www.microbe.ru/news/261111_2/" aria-describedby="news-tajikistan-location">О курсах повышения квалификации в Республике Таджикистан</a><span class="news-card__source" id="news-tajikistan-location">на действующем сайте</span></h2>
+      </article></li>
+      <li><article class="news-card" id="news-uzbekistan" aria-labelledby="news-uzbekistan-title">
+        <time class="news-card__date" datetime="2026-10-12">12.10.2026</time>
+        <h2 class="news-card__title" id="news-uzbekistan-title"><a href="https://www.microbe.ru/news/20261012/" aria-describedby="news-uzbekistan-location">Об участии специалистов института в совместном эпизоотологическом обследовании Кызылкумского пустынного очага чумы в Республике Узбекистан</a><span class="news-card__source" id="news-uzbekistan-location">на действующем сайте</span></h2>
+      </article></li>
+    </ul>
   </main>
   <footer class="site-footer">
     <div class="container prose">

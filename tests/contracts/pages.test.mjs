@@ -78,7 +78,10 @@ export function validatePages(documents, content, shortName, resourceExists) {
     assert.equal(byPath.get(path)?.id, id, 'Page: route mismatch');
     assert.ok(documents.has(path), `Documents: missing ${path}`);
   }
-  const allowedExternal = new Set(content.sources.filter((s) => s.status === 'checked').map((s) => new URL(s.url).href));
+  const allowedExternal = new Set([
+    ...content.sources.filter((s) => s.status === 'checked').map((s) => new URL(s.url).href),
+    ...(content.documents ?? []).filter((d) => d.availabilityStatus === 'available' && content.sources.some((s) => s.id === d.sourceId && s.status === 'checked')).map((d) => new URL(d.sourceUrl).href),
+  ]);
   const prepared = new Map();
 
   for (const [path, original] of documents) {
@@ -378,7 +381,9 @@ export function validateHomeIntroduction(original, content, introText) {
   if (content.instituteProfile.excerpted) {
     assert.match(text(main), /Сокращённое представление; по материалам действующего сайта/, 'US1: introduction excerpt notice');
   }
-  const source = content.sources.find((s) => s.id === content.instituteProfile.purposeSourceId);
+  // Происхождение HOME-INTRO не меняется при добавлении подробного профиля US3.
+  const use = one(content.materialUses.filter((u) => u.pageId === 'home' && u.contentId === 'home-intro'), 'US1: introduction MaterialUse');
+  const source = content.sources.find((s) => s.id === use.sourceId);
   assert.equal(source?.status, 'checked', 'US1: introduction source checked');
   const link = one(homeAnchors(main).filter((a) => attr(`<a${a[1]}>`, 'href') === source.url), 'US1: introduction source link');
   homeExternalNotice(link, main);
@@ -449,7 +454,7 @@ function homeFixture(data = savedHomeData()) {
 <section><h2 id="home-institute-name">${escapeHtml(content.instituteProfile.name)}</h2>
 <p id="home-intro">${escapeHtml(introText)}</p>
 <p>Сокращённое представление; по материалам действующего сайта.</p>
-<a href="${content.sources.find((s) => s.id === content.instituteProfile.purposeSourceId).url}">Источник на действующем сайте</a></section>
+<a href="${content.sources.find((s) => s.id === content.materialUses.find((u) => u.pageId === 'home' && u.contentId === 'home-intro').sourceId).url}">Источник на действующем сайте</a></section>
 <section id="home-sections"><h2>Разделы</h2>${content.pages.filter((p) => ['news', 'about', 'education'].includes(p.id))
     .map((p) => `<a href="./${p.path}">${escapeHtml(p.title)}</a>`).join('')}</section>
 <section id="home-news"><h2>Новости</h2><p>Демонстрационная выборка, не полный архив.</p>${content.newsItems.map((n) => {
@@ -768,5 +773,106 @@ for (const [name, path, validate] of [
   test(`US2: HTML проекта: ${name}`, () => {
     const { content, articleText } = savedNewsData();
     validate(readFileSync(new URL(path, ROOT), 'utf8'), content, articleText);
+  });
+}
+
+function savedThematicText(label) {
+  const registry = readFileSync(new URL('specs/001-create-site-prototype/sources.md', ROOT), 'utf8');
+  const value = registry.split('\n').find((line) => line.startsWith(`| ${label} |`))?.split('|')[2].trim();
+  nonempty(value, `Registry: ${label}`);
+  return value;
+}
+
+export function validateAbout(original, content, expected) {
+  const main = newsMain(original);
+  for (const [id, title, sourceId] of [
+    ['institute-name', content.instituteProfile.name, content.pages.find((p) => p.id === 'home').sourceIds[0]],
+    ['institute-purpose', expected.purpose, content.instituteProfile.purposeSourceId],
+    ['institute-history', expected.history, content.instituteProfile.historySourceId],
+  ]) {
+    const section = newsBlock(main, `about-${id}`, 'section')[3];
+    assert.equal(text(newsBlock(section, id, 'p')[3]), title, `US3: text ${id}`);
+    if (content.instituteProfile.excerpted && id !== 'institute-name') assert.match(text(section), /Сокращённ/i, 'US3: excerpt notice');
+    const source = content.sources.find((s) => s.id === sourceId);
+    assert.equal(source?.status, 'checked', 'US3: source checked');
+    const link = one(homeAnchors(section).filter((a) => attr(`<a${a[1]}>`, 'href') === source.url), 'US3: source link');
+    newsExternal(link, section);
+  }
+}
+
+export function validateEducation(original, content) {
+  const main = newsMain(original);
+  assert.match(text(main), /неполн|ограниченн/i, 'US4: demonstration scope');
+  assert.match(text(main), /не подтверждает нормативное соответствие/i, 'US4: no compliance claim');
+  assert.ok(content.educationBlocks?.length >= 3, 'US4: prepared blocks');
+  for (const block of content.educationBlocks) {
+    const section = newsBlock(main, block.id, 'section')[3];
+    assert.ok(text(section).includes(block.title), 'US4: block heading');
+    for (const id of block.documentIds ?? []) {
+      const doc = content.documents.find((d) => d.id === id);
+      assert.equal(doc.availabilityStatus, 'available', 'US4: available document');
+      const link = one(homeAnchors(section).filter((a) => attr(`<a${a[1]}>`, 'id') === id), 'US4: document link');
+      assert.equal(text(link[2]), doc.title, 'US4: document title');
+      assert.equal(attr(`<a${link[1]}>`, 'href'), doc.sourceUrl, 'US4: exact document URL');
+      assert.match(text(section), /PDF/, 'US4: format visible');
+      newsExternal(link, section);
+    }
+  }
+}
+
+function aboutFixture() {
+  const content = { instituteProfile: { name: 'Тестовое учреждение', purposeSourceId: 's', historySourceId: 's', excerpted: true },
+    pages: [{ id: 'home', sourceIds: ['s'] }], sources: [{ id: 's', url: 'https://example.org/about/', status: 'checked' }] };
+  const expected = { purpose: 'Тестовое назначение.', history: 'Тестовая история.' };
+  const html = '<main>' + [['institute-name', content.instituteProfile.name], ['institute-purpose', expected.purpose], ['institute-history', expected.history]].map(([id, value]) =>
+    `<section id="about-${id}"><h2>Сведения</h2><p id="${id}">${value}</p><p>Сокращённое изложение.</p><a href="https://example.org/about/">Источник на действующем сайте</a></section>`).join('') + '</main>';
+  return { html, content, expected };
+}
+test('US3: HTML fixtures: три группы и точные источники', () => { const d = aboutFixture(); validateAbout(d.html, d.content, d.expected); });
+for (const id of ['institute-name', 'institute-purpose', 'institute-history']) test(`US3: HTML fixtures: обнаруживает отсутствие ${id}`, () => {
+  const d = aboutFixture(); d.html = d.html.replace(new RegExp(`<section id="about-${id}">[^]*?<\/section>`), '');
+  assert.throws(() => validateAbout(d.html, d.content, d.expected), /block/);
+});
+test('US3: HTML fixtures: подмена источника обнаруживается', () => {
+  const d = aboutFixture(); d.html = d.html.replaceAll('https://example.org/about/', 'https://example.org/wrong/');
+  assert.throws(() => validateAbout(d.html, d.content, d.expected), /source link/);
+});
+test('US3: HTML fixtures: непомеченное сокращение обнаруживается', () => {
+  const d = aboutFixture(); d.html = d.html.replaceAll('Сокращённое изложение.', '');
+  assert.throws(() => validateAbout(d.html, d.content, d.expected), /excerpt notice/);
+});
+
+function educationFixture() {
+  const content = { educationBlocks: ['education-basics', 'education-programs', 'education-documents'].map((id) => ({ id, title: id, documentIds: id === 'education-documents' ? ['DOC-001'] : [] })),
+    documents: [{ id: 'DOC-001', title: 'Тестовый документ', sourceUrl: 'https://example.org/document.pdf', availabilityStatus: 'available' }] };
+  const html = '<main><p>Неполная демонстрация, не подтверждает нормативное соответствие.</p>' + content.educationBlocks.map((b) => `<section id="${b.id}"><h2>${b.title}</h2><p>Тестовое описание.</p>${b.documentIds.length ? '<a id="DOC-001" href="https://example.org/document.pdf">Тестовый документ</a><span>PDF, на действующем сайте</span>' : ''}</section>`).join('') + '</main>';
+  return { html, content };
+}
+test('US4: HTML fixtures: три блока и внешний PDF', () => { const d = educationFixture(); validateEducation(d.html, d.content); });
+for (const [name, mutate, error] of [
+  ['нет блока', (s) => s.replace(/<section id="education-basics">[^]*?<\/section>/, ''), /block/],
+  ['нет формата', (s) => s.replace('PDF, ', ''), /format visible/],
+  ['другой PDF', (s) => s.replace('https://example.org/document.pdf', 'https://example.org/other.pdf'), /exact document URL/],
+  ['нет внешней пометки', (s) => s.replace('на действующем сайте', ''), /external notice/],
+  ['нет ограничения полноты', (s) => s.replace('Неполная демонстрация, ', ''), /demonstration scope/],
+  ['нет нормативной оговорки', (s) => s.replace('не подтверждает нормативное соответствие', ''), /no compliance claim/],
+]) test(`US4: HTML fixtures: обнаруживает ${name}`, () => {
+  const d = educationFixture(); assert.throws(() => validateEducation(mutate(d.html), d.content), error);
+});
+
+test('US3: HTML проекта: представление института по сохранённым фрагментам', () => {
+  const { content } = savedHomeData();
+  validateAbout(readFileSync(new URL('about/index.html', ROOT), 'utf8'), content,
+    { purpose: savedThematicText('ABOUT-PURPOSE'), history: savedThematicText('ABOUT-HISTORY') });
+});
+test('US4: HTML проекта: образовательные блоки и документ', () => {
+  const { content } = savedHomeData();
+  validateEducation(readFileSync(new URL('sveden/index.html', ROOT), 'utf8'), content);
+});
+
+for (const [id, label] of [['education-basics-text', 'EDUCATION-BASICS'], ['education-programs-text', 'EDUCATION-PROGRAMS']]) {
+  test(`US4: HTML проекта: текст ${id} соответствует сохранённой выборке`, () => {
+    const main = newsMain(readFileSync(new URL('sveden/index.html', ROOT), 'utf8'));
+    assert.equal(text(newsBlock(main, id, 'p')[3]), savedThematicText(label), 'US4: saved educational text');
   });
 }

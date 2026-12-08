@@ -30,3 +30,20 @@
   border-inline-start: t.$space-1 solid t.$color-accent;
   background-color: t.$color-surface;
 }
+
+.education-block {
+  min-inline-size: 0;
+  padding-block-start: t.$space-5;
+  border-block-start: 1px solid t.$color-border;
+}
+
+.document-list > li {
+  min-inline-size: 0;
+  padding: t.$space-4;
+  background-color: t.$color-surface;
+}
+
+.document-check {
+  margin-block-start: t.$space-4;
+  color: t.$color-muted;
+}

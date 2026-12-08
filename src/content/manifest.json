@@ -26,14 +26,14 @@
       "path": "about/index.html",
       "title": "Об институте",
       "sectionId": "about",
-      "sourceIds": ["SRC-001"]
+      "sourceIds": ["SRC-001", "SRC-004"]
     },
     {
       "id": "education",
       "path": "sveden/index.html",
       "title": "Сведения об образовательной организации",
       "sectionId": "education",
-      "sourceIds": ["SRC-001"]
+      "sourceIds": ["SRC-001", "SRC-005", "SRC-006"]
     }
   ],
   "newsItems": [
@@ -70,8 +70,8 @@
   "instituteProfile": {
     "name": "Федеральное казенное учреждение науки Российский научно-исследовательский противочумный институт «Микроб»",
     "affiliation": "Федеральная служба по надзору в сфере защиты прав потребителей и благополучия человека",
-    "purposeSourceId": "SRC-001",
-    "historySourceId": "SRC-001",
+    "purposeSourceId": "SRC-004",
+    "historySourceId": "SRC-004",
     "excerpted": true
   },
   "sources": [
@@ -102,25 +102,25 @@
     {
       "id": "SRC-004",
       "url": "https://www.microbe.ru/about/",
-      "retrievedAt": "2026-12-01",
-      "verificationMethod": "Чтение публичной HTML-страницы; сохранённая запись реестра от 2026-12-01",
-      "verificationScope": "Прочитаны название, историческая справка и описание функций. Актуальность показателей и нормативных ссылок отдельно не проверялась. На T005 и T007 источник не перепроверялся; точные тематические фрагменты и их использования уточняются в T024. Основание — specs/001-create-site-prototype/sources.md.",
+      "retrievedAt": "2026-12-08",
+      "verificationMethod": "GET; HTTP 200; строгое декодирование cp1251, чтение текста без выполнения HTML/JS",
+      "verificationScope": "T024: прочитаны название, история и функции; выбраны сокращённые ABOUT-PURPOSE и ABOUT-HISTORY. Текущие показатели, награды, нормативные и медицинские утверждения не переносились. Точные тексты, обработка и SHA-256 — в sources.md; это не независимая научная/юридическая оценка.",
       "status": "checked"
     },
     {
       "id": "SRC-005",
       "url": "https://www.microbe.ru/sveden/",
-      "retrievedAt": "2026-12-01",
-      "verificationMethod": "Чтение публичной HTML-страницы; сохранённая запись реестра от 2026-12-01",
-      "verificationScope": "Прочитаны вступление об образовательной деятельности и ссылки на направления, подразделы и два PDF. Чтение HTML не означает чтение PDF, подтверждение актуальности лицензии или нормативного соответствия. На T005 и T007 источник не перепроверялся; тематические использования уточняются в T028–T030. Основание — specs/001-create-site-prototype/sources.md.",
+      "retrievedAt": "2026-12-08",
+      "verificationMethod": "GET; HTTP 200; строгое декодирование cp1251, чтение текста без выполнения HTML/JS",
+      "verificationScope": "T028–T030: прочитаны вступление и перечень направлений; выбраны исторические сведения об образовании с 1921/1924 гг. и сокращённое представление аспирантуры/ДПО. Текущая лицензия и полнота нормативного раздела не подтверждаются. Выборка и SHA-256 — в sources.md.",
       "status": "checked"
     },
     {
       "id": "SRC-006",
       "url": "https://www.microbe.ru/sveden/document/",
-      "retrievedAt": "2026-12-01",
-      "verificationMethod": "Чтение публичной HTML-страницы; HTTP 200 по сохранённой записи реестра от 2026-12-01",
-      "verificationScope": "Прочитан перечень документов: публичные названия и происхождение ссылок, не полный перенос списка. PDF не прочитаны, редакции документов не сравнивались. На T005 и T007 источник не перепроверялся; открытие выбранного документа относится к T028. Основание — specs/001-create-site-prototype/sources.md.",
+      "retrievedAt": "2026-12-08",
+      "verificationMethod": "GET; HTTP 200; строгое декодирование cp1251, чтение текста без выполнения HTML/JS",
+      "verificationScope": "T028: прочитаны перечень и название DOC-001. PDF отдельно получен GET и открыт установленным pdftotext: 3 страницы, дата выписки 20.05.2025 и учреждение соответствуют. Текущая действительность лицензии не установлена; метод, SHA-256 и ограничения — в sources.md.",
       "status": "checked"
     },
     {
@@ -153,28 +153,28 @@
       "pageId": "news",
       "contentId": "institute-identity",
       "excerpted": false,
-      "notes": "Планируемый HTML id повторения общей идентичности: IDENTITY-SHORT и AFFILIATION из T005. HTML пока не создан."
+      "notes": "2026-12-08: фактическое повторение IDENTITY-SHORT и AFFILIATION в шапке news/index.html#institute-identity; написание T005 без смыслового сокращения."
     },
     {
       "sourceId": "SRC-001",
       "pageId": "news-kyrgyzstan",
       "contentId": "institute-identity",
       "excerpted": false,
-      "notes": "Планируемый HTML id повторения общей идентичности: IDENTITY-SHORT и AFFILIATION из T005. HTML пока не создан."
+      "notes": "2026-12-08: фактическое повторение IDENTITY-SHORT и AFFILIATION в шапке news/kyrgyzstan-courses/index.html#institute-identity, без смыслового сокращения."
     },
     {
       "sourceId": "SRC-001",
       "pageId": "about",
       "contentId": "institute-identity",
       "excerpted": false,
-      "notes": "Планируемый HTML id повторения общей идентичности: IDENTITY-SHORT и AFFILIATION из T005. Не является использованием тематических фрагментов SRC-004: их уточняет T024. HTML пока не создан."
+      "notes": "2026-12-08: фактическая общая шапка about/index.html#institute-identity; тематические сокращения SRC-004 имеют отдельные записи."
     },
     {
       "sourceId": "SRC-001",
       "pageId": "education",
       "contentId": "institute-identity",
       "excerpted": false,
-      "notes": "Планируемый HTML id повторения общей идентичности: IDENTITY-SHORT и AFFILIATION из T005. Не является использованием образовательных текстов или PDF: их уточняют T028–T030. HTML пока не создан."
+      "notes": "2026-12-08: фактическая общая шапка sveden/index.html#institute-identity; образовательные блоки и документ имеют отдельные записи."
     },
     {
       "sourceId": "SRC-001",
@@ -188,21 +188,21 @@
       "pageId": "home",
       "contentId": "home-intro",
       "excerpted": true,
-      "notes": "T014, 2026-12-03: фактический p index.html#home-intro содержит выбранный HOME-INTRO из T005 без дальнейшей правки. Сокращение исходного представления помечено «Сокращённое представление; по материалам действующего сайта», рядом ссылка https://www.microbe.ru/ с внешней пометкой. purposeSourceId и historySourceId сохраняют SRC-001 для характера учреждения и года основания; подробная история по SRC-004 остаётся T024. Источник проверен 2026-12-02, не перепроверялся."
+      "notes": "2026-12-08: фактический p index.html#home-intro содержит прежний HOME-INTRO из SRC-001 без правки, с пометкой сокращения и исходной ссылкой. Содержательные purposeSourceId/historySourceId профиля теперь относятся к отдельным блокам about по SRC-004; происхождение вводного текста главной остаётся SRC-001."
     },
     {
       "sourceId": "SRC-002",
       "pageId": "home",
       "contentId": "news-kyrgyzstan",
       "excerpted": false,
-      "notes": "T014, 2026-12-03: фактическая карточка index.html#news-kyrgyzstan; точные заголовок и дата из сохранённой выборки T005 от 2026-12-02. Первая из трёх в исходном порядке; ссылка ./news/kyrgyzstan-courses/index.html, перед переходом обозначена неполная оболочка внутренней публикации. Метаданные не сокращались."
+      "notes": "2026-12-08: фактическая карточка index.html#news-kyrgyzstan, точные заголовок/дата T005, исходный порядок; внутренняя ссылка ведёт к помеченному фрагменту, что обозначено перед переходом. Метаданные не сокращались."
     },
     {
       "sourceId": "SRC-003",
       "pageId": "home",
       "contentId": "news-kyrgyzstan",
       "excerpted": false,
-      "notes": "T014, 2026-12-03: тот же фактический блок index.html#news-kyrgyzstan. Соответствие заголовка и даты оригиналу подтверждено сохранённой проверкой T005 от 2026-12-02; текст/фрагмент статьи здесь не используется. Ссылка внутренняя и ведёт к пока неполной оболочке; sourceUrl остаётся точным адресом происхождения в NewsItem, не внешним действием этой карточки."
+      "notes": "2026-12-08: фактическая карточка index.html#news-kyrgyzstan; соответствие метаданных SRC-003, без переноса текста на главную. Внутренний переход к статье; sourceUrl — происхождение, не внешнее действие этой карточки."
     },
     {
       "sourceId": "SRC-002",
@@ -237,57 +237,71 @@
       "pageId": "news",
       "contentId": "news-kyrgyzstan",
       "excerpted": false,
-      "notes": "Планируемый HTML id первой новости в списке: точные заголовок, дата и адрес из T005; в T008 связана с NewsItem news-kyrgyzstan. HTML пока не создан."
+      "notes": "T020: фактическая карточка news/index.html#news-kyrgyzstan, точные заголовок/дата и исходный порядок из SRC-002, внутренняя ссылка на помеченный фрагмент."
     },
     {
       "sourceId": "SRC-003",
       "pageId": "news",
       "contentId": "news-kyrgyzstan",
       "excerpted": false,
-      "notes": "Тот же планируемый блок списка: соответствие метаданных исходной статье подтверждено T005; переход к внутреннему примеру. Текст статьи здесь не используется. HTML пока не создан."
+      "notes": "T020: та же фактическая карточка списка; метаданные соответствуют SRC-003, текст в списке не используется."
     },
     {
       "sourceId": "SRC-002",
       "pageId": "news",
       "contentId": "news-tajikistan",
       "excerpted": false,
-      "notes": "Планируемый HTML id второй новости в списке: точные заголовок, дата и внешний адрес из T005; в T008 связана с NewsItem news-tajikistan. HTML пока не создан."
+      "notes": "T020: фактическая карточка news/index.html#news-tajikistan; точные заголовок/дата, sourceOrder=1 при равной дате."
     },
     {
       "sourceId": "SRC-007",
       "pageId": "news",
       "contentId": "news-tajikistan",
       "excerpted": false,
-      "notes": "Тот же планируемый блок списка: внешний оригинал открыт и метаданные сверены в T005. Текст статьи не используется; до перехода нужна пометка «на действующем сайте». HTML пока не создан."
+      "notes": "T020: та же фактическая карточка, собственный внешний URL SRC-007 с видимой пометкой и aria-describedby; текст не переносится."
     },
     {
       "sourceId": "SRC-002",
       "pageId": "news",
       "contentId": "news-uzbekistan",
       "excerpted": false,
-      "notes": "Планируемый HTML id третьей новости в списке: точные заголовок, дата и внешний адрес из T005; в T008 связана с NewsItem news-uzbekistan. HTML пока не создан."
+      "notes": "T020: фактическая карточка news/index.html#news-uzbekistan; точные метаданные SRC-002, третья в выбранном порядке."
     },
     {
       "sourceId": "SRC-008",
       "pageId": "news",
       "contentId": "news-uzbekistan",
       "excerpted": false,
-      "notes": "Тот же планируемый блок списка: внешний оригинал открыт и метаданные сверены в T005. Текст статьи не используется; до перехода нужна пометка «на действующем сайте». HTML пока не создан."
+      "notes": "T020: та же фактическая карточка, собственный внешний URL SRC-008 с видимой пометкой и aria-describedby; текст не переносится."
     },
     {
       "sourceId": "SRC-003",
       "pageId": "news-kyrgyzstan",
       "contentId": "article-heading",
       "excerpted": false,
-      "notes": "T018, 2026-12-08: SRC-003, сохранённая выборка T005 от 2026-12-02; NewsItem news-kyrgyzstan. В news/kyrgyzstan-courses/index.html#article-heading уже находится точный h1 «О курсах повышения квалификации в Кыргызской Республике» без сокращения. Дата публикации 11.11.2026 (datetime 2026-11-11) подготовлена по тому же источнику, но time в оболочке ещё отсутствует; включение даты относится к T021. Это локальная сверка сохранённых метаданных, не новая проверка доступности оригинала."
+      "notes": "T021: фактический h1 news/kyrgyzstan-courses/index.html#article-heading, точный заголовок SRC-003; соседний time содержит 11.11.2026 (datetime 2026-11-11). Метаданные без сокращения."
     },
     {
       "sourceId": "SRC-003",
       "pageId": "news-kyrgyzstan",
       "contentId": "article-fragment",
       "excerpted": true,
-      "notes": "T018, 2026-12-08: подготовлен NEWS-KYRGYZSTAN-FRAGMENT из сохранённого SRC-003 (T005, получено 2026-12-02): первое предложение основного текста после h1 и даты, без смысловой правки; нормализованы только исходные переносы и пробелы. Сокращение относительно полной публикации — excerpted=true, не полный текст. Планируемое место T021: p#article-fragment в news/kyrgyzstan-courses/index.html; перед текстом видимая пометка «Фрагмент публикации», после — ссылка https://www.microbe.ru/news/261111_1/ с подписью «Первоисточник на действующем сайте». Сам текст сохранён в sources.md, не дублируется в manifest. Фрагмента, пометки и исходной ссылки в оболочке пока нет. Нового сетевого запроса не было; независимая научная актуальность и текущая доступность оригинала не подтверждаются."
-    }
+      "notes": "T021: фактический p#article-fragment содержит сохранённое первое предложение SRC-003 без смысловой правки; это сокращение полной публикации. Перед текстом пометка «Фрагмент публикации», после — собственный первоисточник с внешней подписью. Текст/медицинские утверждения независимо не оцениваются."
+    },
+    { "sourceId": "SRC-001", "pageId": "about", "contentId": "institute-name", "excerpted": false, "notes": "T025: точное полное название в разделе о названии с исходной ссылкой." },
+    { "sourceId": "SRC-004", "pageId": "about", "contentId": "institute-purpose", "excerpted": true, "notes": "T024/T025: ABOUT-PURPOSE, редакционно сокращённое изложение первой функции без количественных показателей; пометка и точный источник в той же секции." },
+    { "sourceId": "SRC-004", "pageId": "about", "contentId": "institute-history", "excerpted": true, "notes": "T024/T025: ABOUT-HISTORY, два события 1918/1919 из исторического раздела, сокращённое изложение с пометкой и источником; не полный исторический обзор." },
+    { "sourceId": "SRC-005", "pageId": "education", "contentId": "education-basics", "excerpted": true, "notes": "T030/T031: два первых предложения источника про 1921/1924 гг.; фрагмент общего раздела, неполнота обозначена общим предупреждением." },
+    { "sourceId": "SRC-005", "pageId": "education", "contentId": "education-programs", "excerpted": true, "notes": "T030/T031: сокращённое представление аспирантуры и ДПО без требований к приёму, лицензии или актуальных показателей; сокращение помечено." },
+    { "sourceId": "SRC-006", "pageId": "education", "contentId": "education-documents", "excerpted": true, "notes": "T030/T031: один пример из перечня, полное название/дата выписки/точный PDF, оговорка неполноты и отсутствия юридической оценки." }
+  ],
+  "educationBlocks": [
+    { "id": "education-basics", "title": "Основные сведения", "sourceIds": ["SRC-005"], "documentIds": [] },
+    { "id": "education-programs", "title": "Образовательные направления", "sourceIds": ["SRC-005"], "documentIds": [] },
+    { "id": "education-documents", "title": "Документы", "sourceIds": ["SRC-006"], "documentIds": ["DOC-001"] }
+  ],
+  "documents": [
+    { "id": "DOC-001", "title": "Лицензия (Выписка из реестра лицензий по состоянию на 17:02 «20» мая 2025 г.)", "format": "PDF", "sourceUrl": "https://www.microbe.ru/files/Vipiska_License_educ_20may2025.pdf", "sourceId": "SRC-006", "availabilityCheckedAt": "2026-12-08", "availabilityStatus": "available", "verificationMethod": "GET HTTP 200 application/pdf; 80521 байт; файл открыт установленным pdftotext, прочитаны 3 страницы, дата/учреждение соответствуют. Не браузерный просмотр и не подтверждение текущей действительности лицензии." }
   ],
   "assets": []
 }
