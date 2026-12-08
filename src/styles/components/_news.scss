@@ -3,17 +3,19 @@
 .news-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: t.$space-5;
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
+
+  > li + li {
+    border-block-start: 1px solid t.$color-border;
+  }
 }
 
 .news-card {
   min-inline-size: 0;
-  padding: t.$space-5;
-  border-block-start: 2px solid t.$color-accent;
-  background-color: t.$color-surface;
+  padding-block: t.$space-5;
 }
 
 .news-card__date {
@@ -21,40 +23,37 @@
   margin-block-end: t.$space-2;
   color: t.$color-muted;
   font-size: 1rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .news-card__title {
   max-inline-size: t.$text-measure;
   margin-block: 0;
-  font-size: 1.25rem;
-  line-height: 1.35;
+  min-inline-size: 0;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.473685;
 }
 
 .news-card__source {
   display: block;
-  margin-block-start: t.$space-3;
+  margin-block: t.$space-3 0;
   color: t.$color-muted;
   font-size: 1rem;
   font-weight: 400;
+  line-height: t.$line-height-body;
 }
 
 // Оформление списка независимо от дополнительных правил главной.
 .news-page {
   .news-list {
-    margin-block-start: t.$space-6;
-  }
-
-  .news-card__title {
-    font-size: 1.25rem;
+    max-inline-size: 64rem;
   }
 }
 
 .news-article {
   .article-content {
     max-inline-size: t.$text-measure;
-    padding: t.$space-5;
-    border-block-start: 2px solid t.$color-accent;
-    background-color: t.$color-surface;
   }
 
   .article-date {
@@ -66,9 +65,63 @@
   .article-notice,
   .article-source {
     color: t.$color-muted;
+    font-size: 1rem;
+    line-height: t.$line-height-body;
   }
 
   .article-return {
     margin-block-start: t.$space-6;
+  }
+}
+
+.breadcrumbs {
+  margin-block-end: t.$space-5;
+  font-size: 1rem;
+  line-height: t.$line-height-body;
+
+  > ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: t.$space-2 t.$space-3;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li + li::before {
+    content: '/';
+    margin-inline-end: t.$space-3;
+    color: t.$color-muted;
+  }
+}
+
+.back-link {
+  display: inline-block;
+  margin-block-end: t.$space-4;
+  font-size: 1rem;
+}
+
+@media (min-width: t.$navigation-breakpoint) {
+  .news-card {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 0 t.$space-5;
+    align-items: start;
+  }
+
+  .news-card__date {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    margin-block-end: 0;
+  }
+
+  .news-card__title,
+  .news-card > .news-card__source {
+    grid-column: 2;
+  }
+
+  .news-card__title {
+    font-size: 1.375rem;
+    line-height: 1.454546;
   }
 }

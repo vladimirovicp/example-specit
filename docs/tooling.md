@@ -103,6 +103,26 @@ OpenCode. Глобальная установка `-g` не выполнялас
 - <https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/README.md#license>
 - <https://github.com/vercel-labs/web-interface-guidelines/blob/434b7f91364665f2f733b310ec54809bf8f37937/LICENSE>
 
+## Авторский skill gov-design — 2026-12-08
+
+По отдельному поручению пользователя создан
+[`.agents/skills/gov-design/SKILL.md`](../.agents/skills/gov-design/SKILL.md).
+Источники и пределы проверки — в его `references/sources.md`, проектная адаптация —
+в [`docs/design/gov-design-adaptation.md`](design/gov-design-adaptation.md).
+Skill создан **до изменения макета**, обнаружен и загружен штатным инструментом
+OpenCode, затем применён к пяти страницам. В AGENTS закреплено его чтение для
+последующих изменений макета.
+
+Это собственная адаптация Стандарта цифрового государства России 2.0,
+а не скачанный пакет/skill официального издателя. Атрибуция исходных рекомендаций
+(сайт указывает CC BY 4.0) включена в реестр; брендинг/изображения/Angular-код
+источника в приложение не перенесены. `skills-lock.json` внешних skills
+не менялся: выдуманный удалённый commit локальному skill не присваивается.
+Обновления стандарта и расширение области skill требуют отдельной проверки.
+
+Результат применения и браузерные проверки:
+[`docs/validation/003-gov-design.md`](validation/003-gov-design.md).
+
 ## MCP
 
 | Инструмент | Когда полезен | Нужен ли сейчас |

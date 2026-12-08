@@ -1,8 +1,10 @@
 @use '../tokens' as t;
 
 .site-navigation {
-  border-block: 1px solid t.$color-border;
+  border-block-end: 1px solid t.$color-border;
   background-color: t.$color-surface;
+  font-size: 1rem;
+  line-height: t.$line-height-body;
 }
 
 // Fallback без JS: кнопка скрыта, список ссылок видим на любой ширине.
@@ -17,6 +19,14 @@
   font-weight: 600;
   cursor: pointer;
 
+  &::before {
+    content: '';
+    inline-size: 1rem;
+    block-size: 0.75rem;
+    margin-inline-end: t.$space-3;
+    border-block: 2px solid currentColor;
+  }
+
   &:hover {
     background-color: t.$color-page;
   }
@@ -25,9 +35,9 @@
 .site-navigation__links {
   display: flex;
   flex-wrap: wrap;
-  gap: t.$space-1;
+  gap: 0 t.$space-5;
   margin: 0;
-  padding: t.$space-2 0;
+  padding: 0;
   list-style: none;
 
   > li {
@@ -38,12 +48,24 @@
 
 .site-navigation__link {
   display: block;
-  padding: t.$space-3 t.$space-4;
-  color: t.$color-accent;
+  padding: t.$space-5 t.$space-2;
+  border-block-end: 3px solid transparent;
+  color: t.$color-text;
+  text-decoration: none;
+
+  &:visited {
+    color: t.$color-text;
+  }
+
+  &:hover,
+  &:active {
+    background-color: t.$color-page;
+    text-decoration: underline;
+  }
 
   &[aria-current='page'] {
-    background-color: t.$color-accent;
-    color: t.$color-surface;
+    border-block-end-color: t.$color-accent;
+    color: t.$color-accent;
     font-weight: 700;
     text-decoration: none;
 
@@ -57,6 +79,11 @@
   .site-navigation__links {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    padding-block-end: t.$space-3;
+  }
+
+  .site-navigation__link {
+    padding-block: t.$space-3;
   }
 
   // T010: data-enhanced=true устанавливается только после успешной инициализации.
@@ -64,6 +91,7 @@
   .site-navigation[data-enhanced='true'] {
     .site-navigation__toggle {
       display: inline-flex;
+      align-items: center;
       margin-block: t.$space-3;
     }
 

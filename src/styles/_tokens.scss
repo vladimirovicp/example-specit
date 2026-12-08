@@ -9,7 +9,9 @@ $color-border: rgba($color-muted, 0.35);
 
 $font-family: 'Golos Text', sans-serif;
 $font-size-body: 1rem;
-$line-height-body: 1.6;
+$font-size-body-desktop: 1.125rem;
+$line-height-body: 1.5;
+$line-height-body-desktop: 1.555556;
 $line-height-heading: 1.25;
 
 $space-1: 0.25rem;
@@ -19,8 +21,10 @@ $space-4: 1rem;
 $space-5: 1.5rem;
 $space-6: 2rem;
 $space-7: 3rem;
+$space-8: 2.5rem;
+$space-9: 4rem;
 
-$container-max: 72rem;
+$container-max: 75rem;
 $text-measure: 68ch;
 
 // T010: будущая логика навигации должна использовать тот же порог 48rem.

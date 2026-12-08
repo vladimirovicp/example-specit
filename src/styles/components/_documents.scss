@@ -2,10 +2,11 @@
 
 .document-list {
   margin-block: 0;
-  padding-inline-start: t.$space-5;
+  padding: 0;
+  list-style: none;
 
   > li + li {
-    margin-block-start: t.$space-4;
+    border-block-start: 1px solid t.$color-border;
   }
 }
 
@@ -17,33 +18,55 @@
   display: block;
   color: t.$color-muted;
   font-size: 1rem;
+  line-height: t.$line-height-body;
 }
 
 .education-block + .education-block {
-  margin-block-start: t.$space-6;
+  margin-block-start: t.$space-8;
 }
 
 .content-note {
   max-inline-size: t.$text-measure;
-  margin-block: t.$space-5;
-  padding: t.$space-4;
+  margin-block: 0 t.$space-6;
+  padding: t.$space-5;
   border-inline-start: t.$space-1 solid t.$color-accent;
-  background-color: t.$color-surface;
+  background-color: t.$color-page;
 }
 
 .education-block {
   min-inline-size: 0;
-  padding-block-start: t.$space-5;
-  border-block-start: 1px solid t.$color-border;
 }
 
 .document-list > li {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  column-gap: t.$space-4;
   min-inline-size: 0;
-  padding: t.$space-4;
-  background-color: t.$color-surface;
+  padding-block: t.$space-5;
+}
+
+.document-format {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: start;
+  padding-block: t.$space-2;
+  border: 1px solid t.$color-border;
+  color: t.$color-accent;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: t.$line-height-body;
+  text-align: center;
+}
+
+.document-link,
+.document-meta {
+  grid-column: 2;
+  min-inline-size: 0;
 }
 
 .document-check {
   margin-block-start: t.$space-4;
   color: t.$color-muted;
+  font-size: 1rem;
+  line-height: t.$line-height-body;
 }
