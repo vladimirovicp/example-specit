@@ -12,7 +12,7 @@ export function validateDist(files, external = new Set()) {
   assert.deepEqual([...files.keys()].filter((p) => p.endsWith('.html')).sort(), PAGES, 'dist: exactly five HTML');
   const used = new Set();
   for (const [path, body] of files) {
-    assert.ok(PAGES.includes(path) || /^assets\/[\w.-]+\.(?:css|js|png|jpe?g|svg|webp|avif|ico)$/.test(path), `dist: unexpected file ${path}`);
+    assert.ok(PAGES.includes(path) || /^assets\/[\w.-]+\.(?:css|js|png|jpe?g|svg|webp|avif|ico|woff2|ttf)$/.test(path), `dist: unexpected file ${path}`);
     assert.ok(!/(?:^|\/)(?:\.git|\.specify|specs|docs|tests|src|node_modules)(?:\/|$)/.test(path), 'dist: service directory');
     if (/\.(?:html|css|js|svg)$/.test(path)) {
       assert.equal(typeof body, 'string', 'dist: text resource');
@@ -71,6 +71,15 @@ function fixture() {
   return files;
 }
 test('build: fixture: five pages and relative deep URLs', () => validateDist(fixture()));
+test('build: fixture: локальные WOFF2 и TTF доступны из CSS', () => {
+  const files = fixture();
+  files.set('assets/main.css', '@font-face{font-family:Example;src:url(./font.woff2) format("woff2"),url(./font.ttf) format("truetype")}');
+  files.set('assets/font.woff2', Buffer.from('wOF2'));
+  files.set('assets/font.ttf', Buffer.from([0, 1, 0, 0]));
+  validateDist(files);
+  files.delete('assets/font.ttf');
+  assert.throws(() => validateDist(files), /missing target/);
+});
 for (const [name, mutate, error] of [
   ['нет HTML', (f) => f.delete('index.html'), /five HTML/],
   ['шестой HTML', (f) => f.set('extra.html', '<!doctype html>'), /five HTML/],
@@ -108,4 +117,16 @@ test('build: реальный dist — только пять страниц и �
   const external = new Set([...content.sources.filter((s) => s.status === 'checked').map((s) => s.url),
     ...content.documents.filter((d) => d.availabilityStatus === 'available').map((d) => d.sourceUrl)]);
   validateDist(files, external);
+  const css = [...files].filter(([path]) => path.endsWith('.css')).map(([, body]) => body).join('\n');
+  const embedded = css.match(/\/\*!\s*@license\s*([\s\S]*?)\*\//)?.[1];
+  const license = readFileSync(new URL('src/assets/fonts/golos-text/OFL.txt', ROOT), 'utf8');
+  const normalize = (text) => text.replace(/\s+/g, ' ').trim();
+  assert.equal(normalize(embedded ?? ''), normalize(license), 'dist: full font license preserved');
+  const fontFiles = [...files].filter(([path]) => /\.(?:woff2|ttf)$/.test(path));
+  assert.equal(fontFiles.length, 6, 'dist: three weights in two formats');
+  for (const [path, bytes] of fontFiles) {
+    const name = path.match(/^assets\/(GolosText-(?:Regular|SemiBold|Bold))-[\w-]+\.(woff2|ttf)$/);
+    assert.ok(name, 'dist: known font');
+    assert.deepEqual(bytes, readFileSync(new URL(`src/assets/fonts/golos-text/${name[1]}.${name[2]}`, ROOT)), 'dist: original font bytes');
+  }
 });

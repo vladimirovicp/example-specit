@@ -1,4 +1,5 @@
 // Единая точка подключения из будущих HTML через <link rel="stylesheet">.
+@use 'fonts';
 @use 'base';
 @use 'layout';
 @use 'components/navigation';

@@ -102,7 +102,7 @@ CSS/SCSS и JS подключаются из `src/` stylesheet-ссылкой и
 | `npm run dev` | Vite на `127.0.0.1:5173`, strict port; разработка, не production |
 | `npm run build` | Vite build по пяти HTML-входам, результат `dist/` |
 | `npm run preview` | Локальный просмотр dist на `127.0.0.1:4173`, strict port |
-| `npm test` | `node --test tests/unit/content.test.mjs tests/contracts/pages.test.mjs` — данные и исходные контракты |
+| `npm test` | `node --test tests/unit/content.test.mjs tests/contracts/pages.test.mjs tests/contracts/fonts.test.mjs` — данные, исходные контракты и локальные шрифты; проверка шрифтов добавлена по поручению 2026-12-08 |
 | `npm run test:dist` | `node --test tests/build/dist.test.mjs` — проверки собранного dist |
 
 Нулевой exit code без выполненных тестов недостаточен. Файловые/строковые проверки

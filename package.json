@@ -10,7 +10,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test tests/unit/content.test.mjs tests/contracts/pages.test.mjs",
+    "test": "node --test tests/unit/content.test.mjs tests/contracts/pages.test.mjs tests/contracts/fonts.test.mjs",
     "test:dist": "node --test tests/build/dist.test.mjs"
   },
   "devDependencies": {
