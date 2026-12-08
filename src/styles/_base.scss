@@ -1,0 +1,128 @@
+@use 'tokens' as t;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  min-inline-size: 0;
+  background-color: t.$color-page;
+  color: t.$color-text;
+  font-family: t.$font-family;
+  font-size: t.$font-size-body;
+  line-height: t.$line-height-body;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+// Атрибут hidden не должен отменяться display-правилами компонентов.
+[hidden] {
+  display: none !important;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+  margin-block: 0 t.$space-4;
+  font-weight: 700;
+  line-height: t.$line-height-heading;
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+:where(h4, h5, h6) {
+  font-size: 1.125rem;
+}
+
+:where(p, ul, ol, dl, figure) {
+  margin-block: 0 t.$space-4;
+}
+
+:where(ul, ol) {
+  padding-inline-start: t.$space-5;
+}
+
+:where(a) {
+  color: t.$color-accent;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+}
+
+:where(a):visited {
+  color: t.$color-accent;
+}
+
+:where(a):hover {
+  text-decoration-thickness: 0.15em;
+}
+
+:where(button) {
+  font: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+:focus-visible {
+  outline: 3px solid t.$color-focus;
+  outline-offset: 3px;
+}
+
+:where([id]) {
+  scroll-margin-block-start: t.$space-4;
+}
+
+:where(img, svg) {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 10;
+  inset-block-start: t.$space-4;
+  inset-inline-start: t.$space-4;
+  max-inline-size: calc(100% - 2rem);
+  padding: t.$space-3 t.$space-4;
+  border: 2px solid t.$color-accent;
+  background-color: t.$color-surface;
+  color: t.$color-accent;
+  transform: translateY(calc(-100% - 2rem));
+
+  &:focus {
+    transform: translateY(0);
+    outline: 3px solid t.$color-focus;
+    outline-offset: 3px;
+  }
+}
+
+@media (min-width: t.$navigation-breakpoint) {
+  h1 {
+    font-size: 2.25rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+}
+
+// Анимации, transitions и плавная прокрутка не включаются, в том числе при reduce.

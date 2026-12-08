@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сведения об образовательной организации — демонстрационный прототип института «Микроб»</title>
+  <link rel="stylesheet" href="../src/styles/main.scss">
+  <script type="module" src="../src/scripts/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="site-header">
+    <div class="container">
+      <!-- SRC-001: идентичность из сохранённой выборки T005, без новой проверки сайта. -->
+      <div class="site-identity" id="institute-identity">
+        <p class="site-identity__name">ФКУН Российский противочумный институт «Микроб» Роспотребнадзора</p>
+        <p class="site-identity__affiliation">Федеральная служба по надзору в сфере защиты прав потребителей и благополучия человека</p>
+      </div>
+      <p class="prototype-notice">Демонстрационный прототип. Содержание сокращено для обсуждения.</p>
+    </div>
+  </header>
+  <nav class="site-navigation" aria-label="Основные разделы">
+    <div class="container">
+      <button class="site-navigation__toggle" type="button" aria-controls="navigation-links" aria-expanded="false" hidden>Меню</button>
+      <ul class="site-navigation__links" id="navigation-links">
+        <li><a class="site-navigation__link" href="../index.html">Главная</a></li>
+        <li><a class="site-navigation__link" href="../news/index.html">Новости</a></li>
+        <li><a class="site-navigation__link" href="../about/index.html">Об институте</a></li>
+        <li><a class="site-navigation__link" href="./index.html" aria-current="page">Сведения об образовательной организации</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="site-main container" id="main" tabindex="-1">
+    <div class="page-header">
+      <h1>Сведения об образовательной организации</h1>
+      <p>Обзор образовательных сведений по открытым материалам института.</p>
+    </div>
+    <p class="content-note">Неполная демонстрационная выборка: три тематических блока и один пример документа. Прототип не подтверждает нормативное соответствие образовательного сайта или актуальность лицензии. Для внешних материалов требуется интернет.</p>
+    <section class="education-block prose" id="education-basics" aria-labelledby="education-basics-heading">
+      <h2 id="education-basics-heading">Основные сведения</h2>
+      <p>Фрагмент вводного текста образовательного раздела.</p>
+      <p id="education-basics-text">Институт «Микроб» ведет образовательную деятельность с 1921 года. Занимающееся образовательной деятельностью подразделение функционирует с 1924 года.</p>
+      <p><a href="https://www.microbe.ru/sveden/">Источник сведений на действующем сайте</a></p>
+    </section>
+    <section class="education-block prose" id="education-programs" aria-labelledby="education-programs-heading">
+      <h2 id="education-programs-heading">Образовательные направления</h2>
+      <p>Сокращённое представление раздела, не каталог программ и не условия приёма.</p>
+      <p id="education-programs-text">В образовательном разделе института представлены аспирантура и дополнительное профессиональное образование.</p>
+      <p><a href="https://www.microbe.ru/sveden/">Полные сведения на действующем сайте</a></p>
+    </section>
+    <section class="education-block prose" id="education-documents" aria-labelledby="education-documents-heading">
+      <h2 id="education-documents-heading">Документы</h2>
+      <p>Один пример из перечня документов, не полный комплект. Дата в названии относится к выписке, а не к проверке её актуальности.</p>
+      <ul class="document-list">
+        <li><a class="document-link" id="DOC-001" href="https://www.microbe.ru/files/Vipiska_License_educ_20may2025.pdf">Лицензия (Выписка из реестра лицензий по состоянию на 17:02 «20» мая 2025 г.)</a><span class="document-meta">PDF — на действующем сайте</span></li>
+      </ul>
+      <p class="document-check">Загрузка и чтение PDF проверены 08.12.2026. Сведения реестра могли измениться после составления выписки; действительность лицензии на текущую дату не устанавливалась.</p>
+      <p><a href="https://www.microbe.ru/sveden/document/">Перечень документов на действующем сайте</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container prose">
+      <p>Учебный статический прототип для обсуждения. Не является официальным сайтом учреждения.</p>
+      <p>Содержание неполное. Полная миграция и публичный запуск на этом этапе не выполняются.</p>
+    </div>
+  </footer>
+</body>
+</html>

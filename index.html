@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Главная — демонстрационный прототип института «Микроб»</title>
+  <link rel="stylesheet" href="./src/styles/main.scss">
+  <script type="module" src="./src/scripts/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="site-header">
+    <div class="container">
+      <!-- SRC-001: идентичность из сохранённой выборки T005, без новой проверки сайта. -->
+      <div class="site-identity" id="institute-identity">
+        <p class="site-identity__name">ФКУН Российский противочумный институт «Микроб» Роспотребнадзора</p>
+        <p class="site-identity__affiliation">Федеральная служба по надзору в сфере защиты прав потребителей и благополучия человека</p>
+      </div>
+      <p class="prototype-notice">Демонстрационный прототип. Содержание сокращено для обсуждения.</p>
+    </div>
+  </header>
+  <nav class="site-navigation" aria-label="Основные разделы">
+    <div class="container">
+      <button class="site-navigation__toggle" type="button" aria-controls="navigation-links" aria-expanded="false" hidden>Меню</button>
+      <ul class="site-navigation__links" id="navigation-links">
+        <li><a class="site-navigation__link" href="./index.html" aria-current="page">Главная</a></li>
+        <li><a class="site-navigation__link" href="./news/index.html">Новости</a></li>
+        <li><a class="site-navigation__link" href="./about/index.html">Об институте</a></li>
+        <li><a class="site-navigation__link" href="./sveden/index.html">Сведения об образовательной организации</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="site-main container home-page" id="main" tabindex="-1">
+    <div class="page-header">
+      <h1>Главная</h1>
+      <p>Предварительная версия сайта для обсуждения. Содержание демонстрационных страниц сокращено.</p>
+    </div>
+    <section class="content-section prose home-introduction" aria-labelledby="home-institute-name">
+      <!-- SRC-001: IDENTITY-FULL и HOME-INTRO из сохранённой выборки T005. -->
+      <h2 id="home-institute-name">Федеральное казенное учреждение науки Российский научно-исследовательский противочумный институт «Микроб»</h2>
+      <p id="home-intro">Институт «Микроб» — научно-исследовательское противочумное учреждение, основанное в 1918 году.</p>
+      <p>Сокращённое представление; по материалам действующего сайта.</p>
+      <p><a href="https://www.microbe.ru/">Источник представления на действующем сайте</a></p>
+    </section>
+    <section class="content-section prose home-sections" id="home-sections" aria-labelledby="home-sections-heading">
+      <h2 id="home-sections-heading">Основные разделы</h2>
+      <p>Три приоритетных раздела прототипа: новости, представление института и образовательные сведения.</p>
+      <ul class="home-sections__list">
+        <li>
+          <h3><a href="./news/index.html">Новости</a></h3>
+          <p>Выборка из трёх публикаций и один внутренний пример с помеченным фрагментом.</p>
+        </li>
+        <li>
+          <h3><a href="./about/index.html">Об институте</a></h3>
+          <p>Название учреждения, назначение и сокращённая историческая справка с источниками.</p>
+        </li>
+        <li>
+          <h3><a href="./sveden/index.html">Сведения об образовательной организации</a></h3>
+          <p>Основные сведения, образовательные направления и один пример внешнего документа.</p>
+        </li>
+      </ul>
+    </section>
+    <section class="content-section home-news" id="home-news" aria-labelledby="home-news-heading">
+      <h2 id="home-news-heading">Новости</h2>
+      <p class="prose">Демонстрационная выборка из трёх публикаций, не полный архив. Заголовки и даты взяты из сохранённой выборки, проверенной 02.12.2026. Для внешних оригиналов требуется интернет.</p>
+      <ul class="news-list">
+        <li>
+          <!-- SRC-002/SRC-003: метаданные без сокращения; текст статьи здесь не переносится. -->
+          <article class="news-card" id="news-kyrgyzstan" aria-labelledby="news-kyrgyzstan-title">
+            <time class="news-card__date" datetime="2026-11-11">11.11.2026</time>
+            <h3 class="news-card__title" id="news-kyrgyzstan-title"><a href="./news/kyrgyzstan-courses/index.html" aria-describedby="news-kyrgyzstan-status">О курсах повышения квалификации в Кыргызской Республике</a></h3>
+            <p class="news-card__source" id="news-kyrgyzstan-status">Внутренний пример прототипа: помеченный фрагмент публикации и первоисточник.</p>
+          </article>
+        </li>
+        <li>
+          <!-- SRC-002/SRC-007: собственный внешний оригинал, без копирования текста. -->
+          <article class="news-card" id="news-tajikistan" aria-labelledby="news-tajikistan-title">
+            <time class="news-card__date" datetime="2026-11-11">11.11.2026</time>
+            <h3 class="news-card__title" id="news-tajikistan-title">
+              <a href="https://www.microbe.ru/news/261111_2/" aria-describedby="news-tajikistan-location">О курсах повышения квалификации в Республике Таджикистан</a>
+              <span class="news-card__source" id="news-tajikistan-location">на действующем сайте</span>
+            </h3>
+          </article>
+        </li>
+        <li>
+          <!-- SRC-002/SRC-008: собственный внешний оригинал, без копирования текста. -->
+          <article class="news-card" id="news-uzbekistan" aria-labelledby="news-uzbekistan-title">
+            <time class="news-card__date" datetime="2026-10-12">12.10.2026</time>
+            <h3 class="news-card__title" id="news-uzbekistan-title">
+              <a href="https://www.microbe.ru/news/20261012/" aria-describedby="news-uzbekistan-location">Об участии специалистов института в совместном эпизоотологическом обследовании Кызылкумского пустынного очага чумы в Республике Узбекистан</a>
+              <span class="news-card__source" id="news-uzbekistan-location">на действующем сайте</span>
+            </h3>
+          </article>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container prose">
+      <p>Учебный статический прототип для обсуждения. Не является официальным сайтом учреждения.</p>
+      <p>Содержание неполное. Полная миграция и публичный запуск на этом этапе не выполняются.</p>
+    </div>
+  </footer>
+</body>
+</html>
