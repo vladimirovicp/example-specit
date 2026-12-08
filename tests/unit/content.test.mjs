@@ -397,3 +397,86 @@ for (const [name, mutate, expected] of invalidAssetCases) {
     assert.throws(() => validateContent(fixture), expected);
   });
 }
+
+// T017: US2 проверяет соответствие выбранной новости независимому сохранённому
+// эталону, а не только существование связанных ID. Общие правила T006 не меняются.
+function validateNewsSelection(content, expected) {
+  validateContent(content);
+  const selection = content.newsItems.map((item) => ({
+    title: item.title, publishedAt: item.publishedAt, sourceUrl: item.sourceUrl,
+    sourceOrder: item.sourceOrder, internalPageId: item.internalPageId,
+  }));
+  assert.deepEqual(selection, expected, 'US2: selected news/source correspondence');
+  const internal = content.newsItems.find((item) => item.internalPageId);
+  const page = content.pages.find((item) => item.id === internal.internalPageId);
+  assert.equal(page.title, internal.title, 'US2: internal Page.title matches NewsItem');
+}
+
+function newsSelectionFixture() {
+  const content = validFixture();
+  content.pages.find((page) => page.id === 'news-kyrgyzstan').title = content.newsItems[0].title;
+  const expected = content.newsItems.map((item) => ({
+    title: item.title, publishedAt: item.publishedAt, sourceUrl: item.sourceUrl,
+    sourceOrder: item.sourceOrder, internalPageId: item.internalPageId,
+  }));
+  return { content, expected };
+}
+
+test('US2: данные: выбранные новости и единственная внутренняя статья соответствуют эталону', () => {
+  const { content, expected } = newsSelectionFixture();
+  const before = structuredClone(content);
+  validateNewsSelection(content, expected);
+  assert.deepEqual(content, before);
+});
+
+test('US2: данные: равные даты сортируются численно по sourceOrder, без изменения входа', () => {
+  const items = [10, 2, 7].map((sourceOrder) => ({ publishedAt: '2026-11-11', sourceOrder }));
+  const before = structuredClone(items);
+  assert.deepEqual([...items].sort(compareNewsItems).map((item) => item.sourceOrder), [2, 7, 10]);
+  assert.equal(compareNewsItems(items[0], items[0]), 0);
+  assert.ok(compareNewsItems(items[0], items[1]) > 0);
+  assert.ok(compareNewsItems(items[1], items[0]) < 0);
+  assert.ok(compareNewsItems({ publishedAt: '2026-11-12', sourceOrder: 100 }, items[1]) < 0);
+  assert.deepEqual(items, before);
+});
+
+for (const [name, mutate, error] of [
+  ['переставлены равные даты', (d) => { [d.newsItems[0], d.newsItems[1]] = [d.newsItems[1], d.newsItems[0]]; }, /NewsItem: sort order/],
+  ['заголовок привязан к чужому внешнему оригиналу', (d) => {
+    [d.newsItems[1].sourceUrl, d.newsItems[2].sourceUrl] = [d.newsItems[2].sourceUrl, d.newsItems[1].sourceUrl];
+  }, /US2: selected news\/source correspondence/],
+  ['источник внутреннего текста от другой статьи', (d) => { d.newsItems[0].articleSourceId = 'fixture-profile'; }, /NewsItem.articleSourceId: URL mismatch/],
+  ['две внутренние новости', (d) => {
+    Object.assign(d.newsItems[1], { internalPageId: 'news-kyrgyzstan', excerpted: true, articleSourceId: 'fixture-two' });
+    d.sources.push({ ...d.sources[1], id: 'fixture-two', url: d.newsItems[1].sourceUrl });
+  }, /NewsItem.internalPageId: exactly one/],
+  ['внутренней стала другая выбранная новость', (d) => {
+    delete d.newsItems[0].internalPageId;
+    Object.assign(d.newsItems[1], { internalPageId: 'news-kyrgyzstan', excerpted: true, articleSourceId: 'fixture-two' });
+    d.sources.push({ ...d.sources[1], id: 'fixture-two', url: d.newsItems[1].sourceUrl });
+    d.pages.find((page) => page.id === 'news-kyrgyzstan').title = d.newsItems[1].title;
+  }, /US2: selected news\/source correspondence/],
+  ['заголовок Page не соответствует внутренней новости', (d) => {
+    d.pages.find((page) => page.id === 'news-kyrgyzstan').title = 'Чужая публикация';
+  }, /US2: internal Page.title/],
+]) {
+  test(`US2: данные: отклоняет ${name}`, () => {
+    const { content, expected } = newsSelectionFixture();
+    mutate(content);
+    assert.throws(() => validateNewsSelection(content, expected), error);
+  });
+}
+
+test('US2: данные проекта: метаданные и выбор внутренней статьи сверены с сохранённой таблицей T005', async () => {
+  const content = JSON.parse(await readFile(new URL('../../src/content/manifest.json', import.meta.url), 'utf8'));
+  const registry = await readFile(new URL('../../specs/001-create-site-prototype/sources.md', import.meta.url), 'utf8');
+  const section = registry.split('### Зафиксированная выборка трёх новостей')[1]?.split('### ')[0];
+  nonempty(section, 'US2: saved news selection');
+  const expected = [...section.matchAll(/^\| (\d+) \| (.+) \| (.+) \| (.+) \| (.+) \|$/gm)].map((row) => ({
+    title: row[2].trim(), publishedAt: row[3].split('/')[1].trim(),
+    sourceUrl: row[4].match(/<(https:\/\/[^>]+)>/)?.[1], sourceOrder: Number(row[1]),
+    internalPageId: /Единственная внутренняя статья/.test(row[5]) ? 'news-kyrgyzstan' : undefined,
+  }));
+  assert.equal(expected.length, 3, 'US2: three saved news records');
+  validateNewsSelection(content, expected);
+});

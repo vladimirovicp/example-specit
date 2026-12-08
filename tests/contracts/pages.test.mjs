@@ -540,3 +540,233 @@ for (const [name, validate] of [
     validate(html, content, introText);
   });
 }
+
+// T017: отдельный контракт US2. Существующие shared/US1-проверки не ослабляются.
+// Узкие плоские блоки ручного HTML: .news-list (ul/ol), article с NewsItem.id,
+// article-heading (h1) и article-fragment (p, уже запланирован в MaterialUse).
+// Ни DOM-парсер, ни доказательство CSS-видимости/достоверности/доступности.
+function newsShown(tag, label) {
+  assert.ok(!hasAttr(tag, 'hidden') && !hasAttr(tag, 'inert') && attr(tag, 'aria-hidden') !== 'true', `US2: hidden ${label}`);
+}
+
+function newsMain(original) {
+  const html = original.replace(/<!--[^]*?-->/g, '')
+    .replace(/<(script|style|template)\b[^>]*>[^]*?<\/\1\s*>/gi, '');
+  const main = one([...html.matchAll(/<main\b([^>]*)>([^]*?)<\/main\s*>/gi)], 'US2: main');
+  newsShown(`<main${main[1]}>`, 'main');
+  return main[2];
+}
+
+function newsBlock(html, id, tags) {
+  const match = one([...html.matchAll(new RegExp(`<(${tags})\\b([^>]*)>([\\s\\S]*?)<\\/\\1\\s*>`, 'gi'))]
+    .filter((m) => attr(`<${m[1]}${m[2]}>`, 'id') === id), `US2: block ${id}`);
+  newsShown(`<${match[1]}${match[2]}>`, id);
+  nonempty(text(match[3]), `US2: empty ${id}`);
+  return match;
+}
+
+function newsExternal(anchor, container) {
+  const tag = `<a${anchor[1]}>`;
+  newsShown(tag, 'external link');
+  const after = container.slice(anchor.index + anchor[0].length)
+    .match(/^\s*<span\b([^>]*)>([^]*?)<\/span\s*>/i);
+  if (after) newsShown(`<span${after[1]}>`, 'external notice');
+  const label = text(`${anchor[2]} ${after?.[2] ?? ''}`);
+  assert.match(label, /на действующем сайте/i, 'US2: external notice at link');
+  if (attr(tag, 'target') === '_blank') {
+    assert.ok((attr(tag, 'rel') ?? '').split(/\s+/).includes('noopener'), 'US2: safe external rel');
+    assert.match(label, /новой вкладке/i, 'US2: new tab notice');
+  }
+}
+
+function newsDate(html, item) {
+  const time = one([...html.matchAll(/<time\b([^>]*)>([^]*?)<\/time\s*>/gi)], `US2: news time ${item.id}`);
+  newsShown(`<time${time[1]}>`, 'time');
+  assert.equal(attr(`<time${time[1]}>`, 'datetime'), item.publishedAt, 'US2: news datetime');
+  const [year, month, day] = item.publishedAt.split('-');
+  assert.equal(text(time[2]), `${day}.${month}.${year}`, 'US2: visible news date');
+}
+
+export function validateNewsList(original, content) {
+  const main = newsMain(original);
+  const list = one([...main.matchAll(/<(ul|ol)\b([^>]*)>([^]*?)<\/\1\s*>/gi)]
+    .filter((m) => hasClass(`<${m[1]}${m[2]}>`, 'news-list')), 'US2: news-list');
+  newsShown(`<${list[1]}${list[2]}>`, 'news-list');
+  const cards = [...list[3].matchAll(/<article\b([^>]*)>([^]*?)<\/article\s*>/gi)];
+  assert.ok(cards.length >= 3, 'US2: at least three news cards');
+  assert.deepEqual(cards.map((m) => attr(`<article${m[1]}>`, 'id')), content.newsItems.map((n) => n.id), 'US2: selected news IDs/order');
+  assert.match(text(main), /выборк|не полный архив/i, 'US2: limited news selection notice');
+  for (const item of content.newsItems) {
+    const card = newsBlock(list[3], item.id, 'article')[3];
+    const heading = one([...card.matchAll(/<(h2|h3)\b([^>]*)>([^]*?)<\/\1\s*>/gi)], 'US2: news heading');
+    newsShown(`<${heading[1]}${heading[2]}>`, 'news heading');
+    const link = one(homeAnchors(heading[3]), 'US2: news title link');
+    const tag = `<a${link[1]}>`;
+    newsShown(tag, 'news title link');
+    const label = text(link[2]);
+    const title = item.internalPageId ? label : label.replace(/\s*[—–-]?\s*на действующем сайте$/i, '').trim();
+    assert.equal(title, item.title, 'US2: news title');
+    newsDate(card, item);
+    const href = attr(tag, 'href');
+    if (item.internalPageId) {
+      assert.deepEqual(localUrl(href, ROUTES.get('news')), {
+        path: content.pages.find((p) => p.id === item.internalPageId).path, hash: '',
+      }, 'US2: internal news target');
+      assert.ok(!/на действующем сайте/i.test(text(heading[3])), 'US2: internal news labelled external');
+    } else {
+      assert.equal(href, item.sourceUrl, 'US2: external news target');
+      newsExternal(link, heading[3]);
+    }
+  }
+}
+
+export function validateNewsArticle(original, content, articleText) {
+  const main = newsMain(original);
+  const item = one(content.newsItems.filter((n) => n.internalPageId), 'US2: one internal item');
+  assert.equal(text(newsBlock(main, 'article-heading', 'h1')[3]), item.title, 'US2: article title');
+  newsDate(main, item);
+  const fragment = newsBlock(main, 'article-fragment', 'p');
+  nonempty(articleText, 'US2: saved article text');
+  assert.equal(text(fragment[3]), articleText, 'US2: saved article text');
+  if (item.excerpted) {
+    const notice = one([...main.matchAll(/<p\b([^>]*)>([^]*?)<\/p\s*>/gi)]
+      .filter((m) => /Фрагмент публикации/i.test(text(m[2]))), 'US2: excerpt notice');
+    newsShown(`<p${notice[1]}>`, 'excerpt notice');
+    assert.ok(notice.index < fragment.index, 'US2: excerpt notice before text');
+  }
+  const source = content.sources.find((s) => s.id === item.articleSourceId);
+  assert.equal(source?.status, 'checked', 'US2: article source checked');
+  assert.equal(source.url, item.sourceUrl, 'US2: article source correspondence');
+  const link = one(homeAnchors(main).filter((a) => attr(`<a${a[1]}>`, 'href') === item.sourceUrl), 'US2: exact article source link');
+  assert.ok(link.index > fragment.index, 'US2: article source after text');
+  newsExternal(link, main);
+}
+
+export function validateNewsArticleNavigation(original, content) {
+  const main = newsMain(original);
+  const item = one(content.newsItems.filter((n) => n.internalPageId), 'US2: one internal item');
+  const path = content.pages.find((p) => p.id === item.internalPageId).path;
+  const back = one(homeAnchors(main).filter((a) => text(a[2]) === 'Вернуться к списку новостей'), 'US2: explicit return link');
+  newsShown(`<a${back[1]}>`, 'return link');
+  assert.deepEqual(localUrl(attr(`<a${back[1]}>`, 'href'), path), { path: ROUTES.get('news'), hash: '' }, 'US2: return target');
+  const crumbs = one([...main.matchAll(/<nav\b([^>]*)>([^]*?)<\/nav\s*>/gi)]
+    .filter((m) => attr(`<nav${m[1]}>`, 'aria-label') === 'Хлебные крошки'), 'US2: breadcrumbs');
+  newsShown(`<nav${crumbs[1]}>`, 'breadcrumbs');
+  for (const id of ['home', 'news']) {
+    const link = one(homeAnchors(crumbs[2]).filter((a) => localUrl(attr(`<a${a[1]}>`, 'href'), path).path === ROUTES.get(id)), `US2: breadcrumb ${id}`);
+    newsShown(`<a${link[1]}>`, 'breadcrumb link');
+    assert.equal(attr(`<a${link[1]}>`, 'aria-current'), undefined, 'US2: article breadcrumbs must not mark parent current');
+  }
+}
+
+function savedNewsData() {
+  const { content } = savedHomeData();
+  const registry = readFileSync(new URL('specs/001-create-site-prototype/sources.md', ROOT), 'utf8');
+  const section = registry.split('### Выбранный фрагмент внутренней новости')[1]?.split('### ')[0];
+  const articleText = section?.match(/^> (.+)$/m)?.[1];
+  nonempty(articleText, 'Registry: saved NEWS-KYRGYZSTAN-FRAGMENT');
+  return { content, articleText };
+}
+
+function newsFixture(data = savedNewsData()) {
+  const { content, articleText } = data;
+  const date = (n) => `<time datetime="${n.publishedAt}">${n.publishedAt.split('-').reverse().join('.')}</time>`;
+  const list = `<main><h1>Новости</h1><p>Демонстрационная выборка, не полный архив.</p><ul class="news-list">${content.newsItems.map((n) => {
+    const href = n.internalPageId ? './kyrgyzstan-courses/index.html' : n.sourceUrl;
+    return `<li><article id="${n.id}">${date(n)}<h2><a href="${href}">${escapeHtml(n.title)}</a>${n.internalPageId ? '' : '<span>на действующем сайте</span>'}</h2></article></li>`;
+  }).join('')}</ul></main>`;
+  const item = content.newsItems.find((n) => n.internalPageId);
+  const article = `<main><nav aria-label="Хлебные крошки"><a href="../../index.html">Главная</a><a href="../index.html">Новости</a></nav>
+<h1 id="article-heading">${escapeHtml(item.title)}</h1>${date(item)}
+<p>Фрагмент публикации</p><p id="article-fragment">${escapeHtml(articleText)}</p>
+<p><a href="${item.sourceUrl}">Первоисточник на действующем сайте</a></p>
+<a href="../index.html">Вернуться к списку новостей</a></main>`;
+  return { list, article, content, articleText };
+}
+
+function checkNewsFixture(data) {
+  validateNewsList(data.list, data.content);
+  validateNewsArticle(data.article, data.content, data.articleText);
+  validateNewsArticleNavigation(data.article, data.content);
+}
+
+test('US2: HTML fixtures: список и статья по сохранённому эталону, без публикации HTML', () => {
+  assert.doesNotThrow(() => checkNewsFixture(newsFixture()));
+});
+
+test('US2: HTML fixtures: относительные ссылки без ./, entities и пометка внутри внешней ссылки', () => {
+  const saved = savedNewsData();
+  saved.content.newsItems[0].title = 'Синтетический заголовок & проверка';
+  saved.articleText = 'Синтетический фрагмент & проверка (не сведения об институте).';
+  const data = newsFixture(saved);
+  data.list = data.list.replaceAll('href="./', 'href="')
+    .replaceAll('</a><span>на действующем сайте</span>', ' — на действующем сайте</a>');
+  assert.doesNotThrow(() => checkNewsFixture(data));
+});
+
+test('US2: HTML fixtures: несокращённый текст не требует пометки фрагмента', () => {
+  const data = newsFixture();
+  data.content.newsItems[0].excerpted = false;
+  data.article = data.article.replace('<p>Фрагмент публикации</p>', '');
+  assert.doesNotThrow(() => checkNewsFixture(data));
+});
+
+const invalidNews = [
+  ['нет списка', 'list', (s) => s.replace(/<ul[^]*?<\/ul>/, ''), /US2: news-list/],
+  ['меньше трёх карточек', 'list', (s) => s.replace(/<li>[^]*?<\/li>/, ''), /US2: at least three/],
+  ['переставлены равные даты', 'list', (s) => s.replace(/(<li><article id="news-kyrgyzstan">[^]*?<\/li>)(<li><article id="news-tajikistan">[^]*?<\/li>)/, '$2$1'), /US2: selected news IDs\/order/],
+  ['повтор карточки', 'list', (s) => s.replace('id="news-tajikistan"', 'id="news-kyrgyzstan"'), /US2: selected news IDs\/order/],
+  ['чужой заголовок списка', 'list', (s, d) => s.replace(escapeHtml(d.content.newsItems[1].title), 'Чужой заголовок'), /US2: news title/],
+  ['неверная дата списка', 'list', (s) => s.replace('datetime="2026-11-11"', 'datetime="2026-11-12"'), /US2: news datetime/],
+  ['неверная видимая дата списка', 'list', (s) => s.replace('>11.11.2026</time>', '>12.11.2026</time>'), /US2: visible news date/],
+  ['нет даты списка', 'list', (s) => s.replace(/<time[^]*?<\/time>/, ''), /US2: news time/],
+  ['другая новость стала внутренней', 'list', (s, d) => s.replace(d.content.newsItems[1].sourceUrl, './kyrgyzstan-courses/index.html'), /US2: external news target/],
+  ['внешняя новость ведёт к чужому оригиналу', 'list', (s, d) => s.replace(d.content.newsItems[1].sourceUrl, d.content.newsItems[2].sourceUrl), /US2: external news target/],
+  ['внутренняя новость ведёт на оригинал', 'list', (s, d) => s.replace('./kyrgyzstan-courses/index.html', d.content.newsItems[0].sourceUrl), /URL: must be relative/],
+  ['неверная глубина внутреннего пути', 'list', (s) => s.replace('./kyrgyzstan-courses/index.html', './news/kyrgyzstan-courses/index.html'), /US2: internal news target/],
+  ['якорь вместо прямого внутреннего перехода', 'list', (s) => s.replace('./kyrgyzstan-courses/index.html', './kyrgyzstan-courses/index.html#main'), /US2: internal news target/],
+  ['нет внешней пометки', 'list', (s) => s.replaceAll('<span>на действующем сайте</span>', ''), /US2: external notice/],
+  ['нет пометки ограниченной выборки', 'list', (s) => s.replace('Демонстрационная выборка, не полный архив.', ''), /US2: limited news selection/],
+  ['список только в template', 'list', (s) => s.replace(/(<ul[^]*?<\/ul>)/, '<template>$1</template>'), /US2: news-list/],
+  ['скрытая карточка', 'list', (s) => s.replace('id="news-kyrgyzstan"', 'id="news-kyrgyzstan" hidden'), /US2: hidden/],
+  ['скрытая внешняя пометка', 'list', (s) => s.replace('<span>', '<span hidden>'), /US2: hidden external notice/],
+  ['чужой заголовок статьи', 'article', (s, d) => s.replace(escapeHtml(d.content.newsItems[0].title), escapeHtml(d.content.newsItems[1].title)), /US2: article title/],
+  ['неверная дата статьи', 'article', (s) => s.replace('datetime="2026-11-11"', 'datetime="2026-11-12"'), /US2: news datetime/],
+  ['неверная видимая дата статьи', 'article', (s) => s.replace('>11.11.2026</time>', '>12.11.2026</time>'), /US2: visible news date/],
+  ['нет даты статьи', 'article', (s) => s.replace(/<time[^]*?<\/time>/, ''), /US2: news time/],
+  ['нет текста статьи', 'article', (s) => s.replace(/<p id="article-fragment">[^]*?<\/p>/, ''), /US2: block article-fragment/],
+  ['вместо фрагмента заглушка', 'article', (s) => s.replace(/(<p id="article-fragment">)[^]*?<\/p>/, '$1Содержание пока неполное</p>'), /US2: saved article text/],
+  ['фрагмент только в комментарии', 'article', (s) => s.replace(/(<p id="article-fragment">[^]*?<\/p>)/, '<!--$1-->'), /US2: block article-fragment/],
+  ['скрытый фрагмент', 'article', (s) => s.replace('id="article-fragment"', 'id="article-fragment" hidden'), /US2: hidden/],
+  ['нет пометки фрагмента', 'article', (s) => s.replace('<p>Фрагмент публикации</p>', ''), /US2: excerpt notice/],
+  ['скрытая пометка фрагмента', 'article', (s) => s.replace('<p>Фрагмент публикации', '<p hidden>Фрагмент публикации'), /US2: hidden excerpt notice/],
+  ['пометка фрагмента после текста', 'article', (s) => s.replace('<p>Фрагмент публикации</p>', '').replace('</main>', '<p>Фрагмент публикации</p></main>'), /US2: excerpt notice before/],
+  ['нет первоисточника', 'article', (s) => s.replace(/<a href="https:[^]*?<\/a>/, ''), /US2: exact article source link/],
+  ['источник от другой новости', 'article', (s, d) => s.replace(d.content.newsItems[0].sourceUrl, d.content.newsItems[1].sourceUrl), /US2: exact article source link/],
+  ['нет внешней пометки источника', 'article', (s) => s.replace('Первоисточник на действующем сайте', 'Первоисточник'), /US2: external notice/],
+  ['небезопасная новая вкладка источника', 'article', (s) => s.replace('>Первоисточник', ' target="_blank">Первоисточник'), /US2: safe external rel/],
+  ['нет возврата', 'article', (s) => s.replace(/<a href="\.\.\/index.html">Вернуться[^]*?<\/a>/, ''), /US2: explicit return link/],
+  ['возврат на главную вместо списка', 'article', (s) => s.replace('href="../index.html">Вернуться', 'href="../../index.html">Вернуться'), /US2: return target/],
+  ['корневой путь возврата', 'article', (s) => s.replace('href="../index.html">Вернуться', 'href="/news/index.html">Вернуться'), /URL: must be relative/],
+  ['нет крошек', 'article', (s) => s.replace(/<nav[^]*?<\/nav>/, ''), /US2: breadcrumbs/],
+  ['ложная текущая страница в крошках', 'article', (s) => s.replace('href="../index.html">Новости', 'href="../index.html" aria-current="page">Новости'), /US2: article breadcrumbs/],
+];
+
+for (const [name, field, mutate, expected] of invalidNews) {
+  test(`US2: HTML fixtures: отклоняет ${name}`, () => {
+    const data = newsFixture();
+    data[field] = mutate(data[field], data);
+    assert.throws(() => checkNewsFixture(data), expected);
+  });
+}
+
+for (const [name, path, validate] of [
+  ['список — карточки, даты и переходы', ROUTES.get('news'), validateNewsList],
+  ['статья — заголовок, дата, сохранённый текст и первоисточник', ROUTES.get('news-kyrgyzstan'), validateNewsArticle],
+  ['статья — крошки и возврат к списку', ROUTES.get('news-kyrgyzstan'), validateNewsArticleNavigation],
+]) {
+  test(`US2: HTML проекта: ${name}`, () => {
+    const { content, articleText } = savedNewsData();
+    validate(readFileSync(new URL(path, ROOT), 'utf8'), content, articleText);
+  });
+}
