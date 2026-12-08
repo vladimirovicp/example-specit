@@ -231,6 +231,8 @@
 
   .home-sections {
     max-inline-size: none;
+    padding-block-end: t.$space-6;
+    border-block-end: 1px solid t.$color-border;
 
     > p {
       max-inline-size: t.$text-measure;
@@ -239,6 +241,8 @@
   }
 
   .home-sections__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     margin: t.$space-5 0 0;
     padding: 0;
     list-style: none;
@@ -266,6 +270,24 @@
   }
 
   .home-news {
+    > .home-news__header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: t.$space-3 t.$space-5;
+      margin-block-end: t.$space-4;
+
+      > h2 {
+        margin-block-end: 0;
+      }
+    }
+
+    .home-news__all {
+      font-size: 1rem;
+      line-height: t.$line-height-body;
+    }
+
     > .news-list {
       margin-block-start: t.$space-5;
     }
@@ -286,12 +308,21 @@
       padding: t.$space-6;
     }
 
-    .home-sections {
-      grid-column: span 4;
-    }
-
+    .home-sections,
     .home-news {
-      grid-column: span 8;
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+// На планшете сохраняем один столбец, чтобы длинное название раздела не теснилось.
+@media (min-width: 64rem) {
+  .home-page .home-sections__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: t.$space-6;
+
+    > li + li {
+      border-block-start: 0;
     }
   }
 }

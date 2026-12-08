@@ -85,3 +85,15 @@ test('gov-design: нет обрезания, фиксированных текс
     .map((path) => read(`src/styles/${path}`).replace(/\/\/[^\n]*/g, '')).join('\n');
   assert.doesNotMatch(css, /line-clamp|text-overflow|overflow(?:-x)?:\s*hidden|(?:^|[;{}\s])height\s*:|\banimation\s*:|\btransition\s*:/);
 });
+
+test('gov-design: новости главной имеют отдельный заголовок и переход к списку', () => {
+  const html = read('index.html');
+  assert.match(html, /<div class="home-news__header">\s*<h2 id="home-news-heading">Новости<\/h2>\s*<a class="home-news__all" href="\.\/news\/index\.html">К списку новостей<\/a>\s*<\/div>/);
+  assert.ok(html.indexOf('id="home-sections"') < html.indexOf('id="home-news"'));
+});
+
+test('gov-design: блоки главной полноширинные, три раздела идут в ряд только на широком экране', () => {
+  const css = read('src/styles/_layout.scss');
+  assert.match(css, /\.home-sections,\s*\.home-news\s*\{\s*grid-column: 1 \/ -1;/);
+  assert.match(css, /@media \(min-width: 64rem\)\s*\{\s*\.home-page \.home-sections__list\s*\{\s*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);/);
+});
