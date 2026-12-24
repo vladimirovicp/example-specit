@@ -10,10 +10,13 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test tests/unit/content.test.mjs tests/contracts/pages.test.mjs tests/contracts/fonts.test.mjs tests/contracts/gov-design.test.mjs tests/migration/render.test.mjs tests/migration/prepare.test.mjs tests/migration/pilot.test.mjs",
+    "test": "node --test tests/unit/content.test.mjs tests/contracts/pages.test.mjs tests/contracts/fonts.test.mjs tests/contracts/gov-design.test.mjs tests/migration/render.test.mjs tests/migration/prepare.test.mjs tests/migration/pilot.test.mjs tests/migration/registry.test.mjs",
     "test:dist": "node --test tests/build/dist.test.mjs",
     "test:pilot": "node --test tests/migration/render.test.mjs tests/migration/prepare.test.mjs tests/migration/pilot.test.mjs",
-    "site:pilot": "node tools/site/pilot.mjs"
+    "site:pilot": "node tools/site/pilot.mjs",
+    "test:registry": "node --test tests/migration/registry.test.mjs",
+    "site:check": "node tools/site/check.mjs",
+    "site:check:preview": "node tools/site/check.mjs --mode=preview"
   },
   "devDependencies": {
     "sass": "1.108.2",
