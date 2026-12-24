@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <link rel="stylesheet" href="{{ROOT}}src/styles/main.scss">
+  <script type="module" src="{{ROOT}}src/scripts/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="site-header">
+    <div class="container">
+      <!-- SRC-001: идентичность из сохранённой выборки T005, без новой проверки сайта. -->
+      <div class="site-identity" id="institute-identity">
+        <p class="site-identity__name"><a class="site-identity__home" href="{{ROOT}}index.html">ФКУН Российский противочумный институт «Микроб» Роспотребнадзора</a></p>
+        <p class="site-identity__affiliation">Федеральная служба по надзору в сфере защиты прав потребителей и благополучия человека</p>
+      </div>
+      <p class="prototype-notice">Демонстрационный прототип. Содержание сокращено для обсуждения.</p>
+    </div>
+  </header>
+  <nav class="site-navigation" aria-label="Основные разделы">
+    <div class="container">
+      <button class="site-navigation__toggle" type="button" aria-controls="navigation-links" aria-expanded="false" hidden>Меню</button>
+      <ul class="site-navigation__links" id="navigation-links">
+{{NAVIGATION}}
+      </ul>
+    </div>
+  </nav>
+{{BODY}}
+  <footer class="site-footer">
+    <div class="container prose">
+      <p>Учебный статический прототип для обсуждения. Не является официальным сайтом учреждения.</p>
+      <p>Содержание неполное. Полная миграция и публичный запуск на этом этапе не выполняются.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -3,6 +3,10 @@ node_modules/
 dist/
 /build/
 
+# Offline migration evidence and reproducible intermediate site output
+/.migration/
+/.generated/
+
 # Local Playwright MCP artifacts (screenshots, snapshots, logs)
 /.playwright-mcp/
 

@@ -1,0 +1,106 @@
+# Tasks: Все разделы и публичное содержание прототипа
+
+**Input:** [принятая спецификация](spec.md), [план](plan.md), [модель](data-model.md), [контракты](contracts/frontend-contract.md), [решения](research.md).
+**Основание:** 2026-12-24 пользователь поручил «Подготовь план и начни реализацию». Это разрешение первого офлайн-шага, не новых сетевых порций/файлов или официального запуска.
+**Tests:** обязательны по FR-027/SC-001–SC-012 и конституции. Сначала отрицательные/контрактные тесты, затем код. Каждый checked — проверенное действие, не согласование всего переноса.
+**Organization:** сначала setup/основание, затем пять историй. [P] означает разные файлы при выполненных зависимостях, не поручение запускать агентов. Все пути от корня проекта.
+
+## Phase 1: Setup
+
+- [x] T001 Проверить целевой Node, прежние тесты и чистое offline npm ci старого lockfile в отдельной Temp-копии; записать версии/метод/результат в docs/validation/002-content-pilot.md без изменения рабочего node_modules и lockfile.
+- [x] T002 Добавить игнорирование .migration/.generated в .gitignore, зафиксировать поручение/границы реализации в specs/002-expand-site-content/plan.md и docs/project-journal.md.
+
+## Phase 2: Foundational — первый пилот и основание полного переноса
+
+Ни одна пользовательская история не считается готовой по успешному пилоту. Обычный показ не переключается до T017.
+
+- [x] T003 [P] Создать tests/migration/render.test.mjs: известные токены, экранирование текстов, однократная подстановка, относительные пути и точное сохранение пяти HTML; получить ожидаемый fail до T004.
+- [x] T004 Реализовать ограниченный renderer в tools/site/render.mjs и единый src/templates/page.html по прежней оболочке; не менять SCSS/JS/содержание, проверить T003.
+- [x] T005 Создать tests/migration/prepare.test.mjs: изоляция run-каталогов, запрет symlinks/небезопасных путей, точный allowlist ресурсов, отказ при изменении неперенесённой оболочки; fail до T006.
+- [x] T006 Реализовать tools/site/prepare.mjs: временный адаптер пяти доверенных HTML/manifest001 → новый .generated/pilots/run-*/site; без raw/сети/перезаписи прежних файлов, с точным сравнением старого и нового HTML.
+- [x] T007 Создать tests/migration/pilot.test.mjs и вынести общий проверяющий выходных файлов в tools/site/audit.mjs, сохранив отрицательные примеры tests/build/dist.test.mjs; проверить неполный режим, ресурсы, подкаталог и отказ на неизвестные аргументы до T008.
+- [x] T008 Реализовать tools/site/pilot.mjs и npm-команды site:pilot/test:pilot в package.json: новый root/input Vite, fresh staging с emptyOutDir false, аудит и отчёт вне build, без замены dist; пройти все тесты пилота и прежние проверки.
+- [x] T009 Проверить локальный HTTP-пилот в браузере на 360/1440, ссылки/меню/клавиатуру/no-JS; записать фактическое покрытие и непроверенные части в docs/validation/002-content-pilot.md, не заявляя полную браузерную матрицу функции.
+- [ ] T010 Создать tests/migration/registry.test.mjs для контейнера/среза/очередей/проблем/снимков: пустой реестр, неверные состояния/даты/ссылки и ложная полнота отклоняются.
+- [ ] T011 Реализовать базовые инварианты в tools/site/check.mjs по data-model.md: Snapshot.id/mode/cutoffAt/cutoffApprovalRef/sourceOrigins/discoveryState/specVersionRef/reviewedAt/claim; Capture.id/addressId/batchId/requestedUrl/finalUrl/retrievedAt/httpStatus/contentType/declaredCharset/representation/localEvidencePath/evidenceSize/evidenceSha256/readMethod/verificationScope/transportState/decodeState/issueIds; Issue.id/objectKind/objectId/reason/state/decisionOwnerRole/decisionRef/scopeImpact/evidenceRefs/resolvedAt; Discovery.seedAddressIds/visitedCaptureIds/frontierAddressIds/classifiedAddressIds/closedArchiveIds/boundaryEvidenceRefs/pendingIssueIds; контейнер schemaVersion и ID/ссылки коллекций.
+- [ ] T012 Создать начальный src/content/site/registry.json по прежним источникам и разрешённым локальным свидетельствам; точные даты сохранить, полные статусы не повышать, недостающие доказательства оставить проблемами; протокол импорта в docs/content-migration/registry-import.md. Само создание реестра не закрывает frontier/архивы.
+- [ ] T013 Подготовить tests/migration/collection.test.mjs и tools/migration/collect.mjs с default-deny без сети в тестах по data-model.md Batch.id/approvalRef/approvedAt/sourceOrigins/seedAddressIds/allowedKinds/maxRequests/maxBodyBytes/minIntervalMs/allowRedirects/state/attemptIds/stopReason/reportPath; все ограничения M1–M2, остановка/лимиты/TLS/собственные процессы. Реальный запуск — только по новому согласию.
+- [ ] T014 Подготовить tests/migration/import.test.mjs и tools/migration/import.mjs: инертный offline-разбор, допустимая семантика/атрибуты, точный cp1251/UTF-8, issue вместо потери значимого содержания; учесть различия представлений Capture и потерянные Temp-файлы. Не загружать источник автоматически.
+- [ ] T015 Расширить tools/site/prepare.mjs до проверенного registry/body/assets и .generated/site с контролем владения/состава; добавить тесты в tests/migration/prepare.test.mjs. После переключения единственный редактируемый состав — src/content/site/, не старые HTML.
+- [ ] T016 Реализовать tools/site/build.mjs и tools/site/dev.mjs: явные preview/release, release по умолчанию, безопасная staging-сборка/документы/promote с сохранением прежнего dist и остановкой на незнакомых файлах; негативные тесты в tests/migration/build.test.mjs.
+- [ ] T017 Подключить новые dev/build/build:preview/site:check/site:prepare/test:dist в package.json/vite.config.js; перевести живые tests/contracts/pages.test.mjs и tests/build/dist.test.mjs на активные входы/реестр с сохранением всех прежних смысловых отрицательных проверок и пяти обязательных путей.
+
+## Phase 3: US1 — найти рубрику и понять структуру (P1)
+
+**Independent Test:** одно направление с вложенной рубрикой, прямым входом/родителем, ссылками карты и управлением клавиатурой; полная приёмка охватывает все рубрики реестра.
+
+- [ ] T018 [P] [US1] Создать tests/migration/navigation.test.mjs: циклы/родители/выбранная страница, четыре направления, приоритеты, длинные подписи, безымянные пункты и no-JS.
+- [ ] T019 [US1] Реализовать Section в tools/site/check.mjs и src/content/site/registry.json по data-model.md Section.id/title/parentId/order/kind/landingMaterialId/sourceAddressIds/childrenOrder/structureState/issueIds; исходные рубрики scope не терять, неготовые ссылки не имитировать.
+- [ ] T020 [US1] Реализовать навигацию/родителей/крошки из Section/Use в tools/site/render.mjs и src/templates/page.html; не добавлять JS-зависимость содержания/ложный aria-current.
+- [ ] T021 [US1] При необходимости дополнить src/styles/components/_navigation.scss и src/scripts/navigation.js только после проверки gov-design; сохранить 48rem/нативные кнопки/Escape/focus и URL при раскрытии.
+- [ ] T022 [US1] Последовательно пополнить src/content/site/registry.json всеми обнаруженными рубриками/подразделами из разрешённых порций, проверить связи меню/карты/содержимого; новые сетевые порции отдельно согласовывать в docs/content-migration/plan.md.
+- [ ] T023 [US1] Провести независимый сценарий и матрицу длинных пунктов/родителей на реальных страницах; сохранить docs/validation/002-navigation.md.
+
+## Phase 4: US2 — полное содержание и адресные варианты (P1)
+
+**Independent Test:** готовая рубрика/полный материал и проверенная группа адресов ведут к одной цели; отличающаяся редакция остаётся отдельной, все связи/якоря верны.
+
+- [ ] T024 [P] [US2] Создать tests/migration/materials.test.mjs: полный/сокращённый текст, метаданные/кодировка, доказательства alias, различные редакции и якоря.
+- [ ] T025 [US2] Реализовать в tools/site/check.mjs ограничения из data-model.md Material.id/kind/title/sectionId/targetPath/bodyPath/publishedAt/sourceOrder/primaryAddressId/sourceAddressIds/captureIds/assetIds/revisionLabel/contentState/contentExtent/processingNotes/reviewedAt/reviewEvidenceRefs/issueIds; Address.id/originalUrl/discoveredOnCaptureIds/relation/materialId/assetId/classificationState/inclusion/decisionRef/aliasEvidence/fragmentMap/issueIds; Use.id/materialId/targetId/targetKind/sourceCaptureId/originalHref/originalFragment/targetFragment/label/contentId/state.
+- [ ] T026 [US2] Переносить полные проверенные фрагменты в src/content/site/bodies/ по рубрикам из разрешённых источников; сохранять редакции/метаданные/обработку и точные источники, не восстанавливать отсутствующие тексты. После каждой порции — протокол в docs/content-migration/.
+- [ ] T027 [US2] Сверить каждый материал и все source→target/fragment в registry, повторить разные редакции/переходы; результаты в docs/validation/002-materials.md, неполноту оставить открытой.
+
+## Phase 5: US3 — архивы новостей и событий (P1)
+
+**Independent Test:** две публикации с архивной страницы, точные даты/порядок и возвраты; разные обновления одной цели не исчезают. Полный сценарий требует доказанной границы всех архивов.
+
+- [ ] T028 [P] [US3] Создать tests/migration/archives.test.mjs: равные даты, root/page1, циклы/многоточие, разные события одной цели и точные обратные списки.
+- [ ] T029 [US3] Реализовать ограничения/отображение в tools/site/check.mjs и tools/site/render.mjs по data-model.md Archive.id/title/kind/sectionId/rootAddressIds/pageIds/orderingRule/boundaryState/boundaryEvidenceRefs/issueIds; ArchivePage.id/archiveId/materialId/addressIds/position/entryIds/paginationAddressIds/captureIds/reviewState/terminalEvidence; ArchiveEntry.id/archiveId/pageId/entryKind/sourceLabel/publishedAt/sourceOrder/sourceAddressIds/targetMaterialId/reviewState/issueIds.
+- [ ] T030 [US3] Обследовать и переносить весь включённый архив отдельно разрешёнными порциями в src/content/site/registry.json и bodies/; границы/циклы/события фиксировать в docs/content-migration/archives.md, номер последней видимой страницы не считать доказательством конца.
+- [ ] T031 [US3] Проверить все записи/точные возвраты и независимый сценарий архива; записать docs/validation/002-archives.md без подмены неизвестной границы закрытым статусом.
+
+## Phase 6: US4 — образование и локальные документы (P1)
+
+**Independent Test:** прямой вход в образовательный подраздел, локальный файл правильной редакции с названием/форматом без внешней сети; недоступный/неразрешённый файл явно не готов.
+
+- [ ] T032 [P] [US4] Создать tests/migration/assets.test.mjs: побайтовые копии/целостность/редакции/подписи, неполученные файлы, права, неизвестные форматы и ссылки из подпапки.
+- [ ] T033 [US4] Реализовать Asset в tools/site/check.mjs и явную поставку в prepare.mjs/build.mjs по data-model.md Asset.id/kind/title/format/sourceAddressIds/captureId/revisionLabel/rightsState/transferState/approvedPath/byteSize/sha256/documentTargetPath/alt/decorative/uses/issueIds; не исполнять пакеты, не считать href гарантией копирования.
+- [ ] T034 [US4] Реализовать образовательную иерархию/документные подборки в src/content/site/registry.json, bodies/ и при необходимости src/styles/components/_documents.scss; полные названия/форматы/состояния до перехода, размеры только подтверждённые.
+- [ ] T035 [US4] После отдельного согласования каждой файловой порции получить/проверить разрешённые документы/изображения в src/content/site/assets/, обновить точные редакции/связи и docs/content-migration/files.md; внешние сайты/медиа не включать автоматически.
+- [ ] T036 [US4] Проверить все локальные файлы и сценарий образования/no-JS/offline/длинные таблицы; результаты docs/validation/002-education-documents.md, неполученные файлы не закрывать.
+
+## Phase 7: US5 — проверить полноту (P2)
+
+**Independent Test:** одна порция сверяется от исходного адреса до фактической цели; открытая очередь/файл/архив не позволяет заявить полный перенос.
+
+- [ ] T037 [P] [US5] Создать tests/migration/completeness.test.mjs: пустой/урезанный реестр, недоказанные границы/исключения/срез, несовпадение counters и фактического состава, release default/preview.
+- [ ] T038 [US5] Завершить release-gates в tools/site/check.mjs на основе Snapshot/Discovery/Issue из data-model.md и всех связей материалов/архивов/файлов; вычислять claim и знаменатели, не доверять записанному 100%.
+- [ ] T039 [US5] Реализовать tools/site/report.mjs и site:report в package.json: раздельные адреса/материалы/страницы/события/файлы, источники/даты/влияние исключений и фактические проверки без raw/секретов.
+- [ ] T040 [US5] Согласовать окончательный cutoff/состав и решения открытых проблем, проверить все извлечённые ссылки/очереди/границы в src/content/site/registry.json и docs/content-migration/completion.md; без новых согласований не закрывать gates административно.
+
+## Phase 8: Polish & Cross-Cutting Concerns
+
+- [ ] T041 Повторить все автоматические проверки/чистую установку/изолированную сборку по specs/002-expand-site-content/quickstart.md на целевом Node, записать docs/validation/002-expand-site-content.md; проверить отсутствие служебных данных/необъявленных ресурсов/потери прежних путей.
+- [ ] T042 Провести полную матрицу типов и уникальных случаев 360/1440, Firefox native text-only до 200%, обе клавиатурные последовательности, измеренный контраст/alt/no-JS/offline/подпапка только из конечного пакета; записать docs/validation/002-expand-site-content.md, не выдавая непроверенное за PASS.
+- [ ] T043 Обновить README.md, docs/demo-guide.md и specs/002-expand-site-content/quickstart.md действующими командами/датой среза/ограничениями, передать проверенный пакет и отчёт пользователю без публикации или вымышленных отзывов руководства.
+- [ ] T044 Завершить сверку SC-001–SC-012/конституции и статусов specs/002-expand-site-content/tasks.md; сохранить переписку и реальные команды/источники в docs/history/2026-12-24.md и docs/project-journal.md без чувствительных данных. До полного выполнения оставлять незакрытые задачи видимыми.
+
+## Dependencies & Execution Order
+
+- T001 → T002 → пилот T003–T009; внутри пар тесты выполняются до соответствующего кода. T003 независим от настройки ignore; [P] не отменяет TDD.
+- T010–T017 — после успешного технического пилота; все истории требуют завершённого основания. Проверки отдельных сущностей в историях дополняют базовую валидацию.
+- US1–US4 могут проверяться независимо по готовой порции, но общий check/render/registry редактируется последовательно; рекомендуемый порядок US1 → US2 → US3 → US4 → US5.
+- T022/T026/T030/T035 зависят от наличия разрешённого содержания. При необходимости сети остановиться и согласовать следующую конкретную порцию; пользовательское поручение реализации не увеличивает сетевые лимиты.
+- T038 объединяет проверки всех историй; T040 и T041–T044 требуют закрытого реестра. Дата среза и права файлов не назначаются произвольно.
+
+## Parallel Examples
+
+После основания могут независимо готовиться тестовые файлы: US1 T018/navigation, US2 T024/materials, US3 T028/archives, US4 T032/assets, US5 T037/completeness. Это примеры организации файлов, не запуск агентов. Реализация общих check.mjs/render.mjs и редактирование registry идут последовательно.
+
+## Implementation Strategy
+
+Первый результат — обратимо изолированный пилот пяти прежних страниц, не расширенный сайт. Следующий показ — US1 на проверенной порции направления; затем полный текст/архивы/локальные файлы. Все промежуточные результаты маркируются preview. История 001 и её 39 задач не переоткрываются. Коммит/push/публикация не выполняются без поручения.
+
+Всего 44 задачи: setup 2, основание 15, US1 6, US2 4, US3 4, US4 5, US5 4, завершение 4. Реализация начинается с T001–T009; оставшиеся задачи не заявляются выполненными по одному пилоту.
+
+**Контрольная точка 2026-12-24:** T001–T009 выполнены, 9/44. [Протокол пилота](../../docs/validation/002-content-pilot.md). Полное основание ещё не готово, ни одна история полного расширения не принята; следующий шаг T010–T012 — реестр и его проверки, без новой сети.

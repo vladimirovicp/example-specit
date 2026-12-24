@@ -1,64 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
+import { auditOutput } from '../../tools/site/audit.mjs';
 
 const ROOT = new URL('../../', import.meta.url);
 const PAGES = ['about/index.html', 'index.html', 'news/index.html', 'news/kyrgyzstan-courses/index.html', 'sveden/index.html'];
-const ORIGIN = 'https://prototype.invalid/prototype/';
 
 // Целевая проверка выходных файлов Vite, не DOM-парсер или секрет-сканер общего назначения.
 export function validateDist(files, external = new Set()) {
-  assert.ok(files instanceof Map && files.size, 'dist: nonempty Map');
-  assert.deepEqual([...files.keys()].filter((p) => p.endsWith('.html')).sort(), PAGES, 'dist: exactly five HTML');
-  const used = new Set();
-  for (const [path, body] of files) {
-    assert.ok(PAGES.includes(path) || /^assets\/[\w.-]+\.(?:css|js|png|jpe?g|svg|webp|avif|ico|woff2|ttf)$/.test(path), `dist: unexpected file ${path}`);
-    assert.ok(!/(?:^|\/)(?:\.git|\.specify|specs|docs|tests|src|node_modules)(?:\/|$)/.test(path), 'dist: service directory');
-    if (/\.(?:html|css|js|svg)$/.test(path)) {
-      assert.equal(typeof body, 'string', 'dist: text resource');
-      assert.ok(!body.includes('\ufffd'), 'dist: replacement character');
-      assert.ok(!/-----BEGIN [^-]*PRIVATE KEY-----|\bAKIA[A-Z0-9]{16}\b|\bsk-[A-Za-z0-9]{24,}\b/.test(body), 'dist: secret-like content');
-    }
-  }
-  function local(value, from, anchor = false) {
-    assert.ok(value && value !== '#' && !/^[a-z][\w+.-]*:|^\/|[\\\s]/i.test(value), 'dist: relative local URL');
-    const url = new URL(value, new URL(from, ORIGIN));
-    assert.ok(url.href.startsWith(ORIGIN) && !url.search, 'dist: contained URL');
-    const path = decodeURIComponent(url.pathname.slice(new URL(ORIGIN).pathname.length));
-    assert.ok(files.has(path), `dist: missing target ${path}`);
-    if (anchor) assert.ok(PAGES.includes(path), 'dist: link to HTML');
-    else { assert.ok(path.startsWith('assets/'), 'dist: bundled resource'); used.add(path); }
-    if (url.hash) {
-      const id = decodeURIComponent(url.hash.slice(1));
-      assert.ok([...files.get(path).matchAll(/\bid\s*=\s*["']([^"']+)["']/g)].some((m) => m[1] === id), 'dist: missing anchor');
-    }
-  }
-  for (const page of PAGES) {
-    const html = files.get(page);
-    assert.match(html, /<!doctype html>/i, 'dist: HTML doctype');
-    assert.match(html, /charset=["']?utf-8/i, 'dist: UTF-8');
-    assert.ok(!/\.scss(?:["'?]|$)/.test(html), 'dist: no source SCSS');
-    let css = 0, js = 0;
-    for (const tag of html.matchAll(/<(a|link|script|img)\b[^>]*>/gi)) {
-      const value = tag[0].match(/\b(?:href|src)\s*=\s*["']([^"']+)["']/i)?.[1].replaceAll('&amp;', '&');
-      assert.ok(value, 'dist: resource/link URL');
-      if (/^https:\/\//.test(value)) {
-        assert.equal(tag[1].toLowerCase(), 'a', 'dist: no external subresource');
-        assert.ok(external.has(value), 'dist: external URL in registry');
-      } else local(value, page, tag[1].toLowerCase() === 'a');
-      if (tag[1].toLowerCase() === 'link' && /rel=["']stylesheet["']/.test(tag[0])) css++;
-      if (tag[1].toLowerCase() === 'script') js++;
-    }
-    assert.ok(css && js, 'dist: CSS and JS connected');
-  }
-  for (const [path, body] of files) {
-    if (path.endsWith('.css')) {
-      assert.ok(!/@import\b/.test(body), 'dist: no CSS import');
-      for (const match of body.matchAll(/url\(\s*["']?([^\s"')]+)["']?\s*\)/g)) local(match[1], path);
-    }
-    if (path.endsWith('.js')) for (const m of body.matchAll(/(?:\bfrom\s*|\bimport\s*(?:\(\s*)?)["']([^"']+)["']/g)) local(m[1], path);
-  }
-  for (const path of files.keys()) if (path.startsWith('assets/')) assert.ok(used.has(path), 'dist: unreferenced asset');
+  return auditOutput(files, { pages: PAGES, external, htmlSetLabel: 'dist: exactly five HTML' });
 }
 
 function fixture() {
