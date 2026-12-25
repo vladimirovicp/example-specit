@@ -42,6 +42,7 @@ function date(value, label) {
   const calendar = new Date(day + 'T00:00:00.000Z');
   assert.ok(Number.isFinite(calendar.valueOf()) && calendar.toISOString().slice(0, 10) === day && Number.isFinite(Date.parse(value)), label);
 }
+export { date as assertIsoDate };
 function webUrl(value, label) {
   text(value, label);
   assert.ok(/^https?:\/\//i.test(value) && !/[\u0000-\u0020\\]/.test(value), label);

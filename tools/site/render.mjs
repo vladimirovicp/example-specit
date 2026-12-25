@@ -59,10 +59,19 @@ export function extractMain(document) {
   return blocks[0][0];
 }
 
-export function renderPage(template, { title, rootPrefix, navigation, body }) {
+export function renderPage(template, { title, rootPrefix, navigation, body, registryPreview = false }) {
   assert.equal(typeof template, 'string', 'template: string required');
   assert.match(rootPrefix, /^(?:\.\/|(?:\.\.\/)+)$/, 'template: relative prefix required');
   assert.ok(typeof navigation === 'string' && typeof body === 'string', 'template: trusted HTML strings required');
+  assert.equal(typeof registryPreview, 'boolean', 'template: explicit registry preview flag');
+  if (registryPreview) {
+    const header = 'Демонстрационный прототип. Содержание сокращено для обсуждения.';
+    const footer = 'Содержание неполное. Полная миграция и публичный запуск на этом этапе не выполняются.';
+    assert.ok(template.includes(header) && template.includes(footer), 'template: known prototype notices required');
+    // Только собственный каркас ДО вставки содержимого: цитаты/строки материала не переписываются.
+    template = template.replace(header, 'Демонстрационный прототип. Перенос содержания не завершён.')
+      .replace(footer, 'Содержание неполное. Полнота переноса и официальный запуск не подтверждены.');
+  }
   const counts = new Map();
   const stripped = template.replace(/\{\{([\s\S]*?)\}\}/g, (_, token) => {
     assert.ok(TOKENS.has(token), 'template: unknown token');

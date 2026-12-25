@@ -20,6 +20,16 @@ test('pilot: вставки обрабатываются за один прох�
   assert.ok(renderPage(template, { ...fields, body }).includes(body));
 });
 
+test('registry template: incomplete transfer notice does not cancel full goal or rewrite body quotations', () => {
+  const old = 'Содержание неполное. Полная миграция и публичный запуск на этом этапе не выполняются.';
+  const body = `  <main id="main"><p>${old}</p></main>`;
+  const html = renderPage(template, { ...fields, body, registryPreview: true });
+  assert.ok(html.includes('Демонстрационный прототип. Перенос содержания не завершён.'));
+  assert.ok(html.includes('Полнота переноса и официальный запуск не подтверждены.'));
+  assert.ok(html.includes(body));
+  assert.ok(renderPage(template, fields).includes(old));
+});
+
 for (const [label, change] of [
   ['неизвестный токен', (s) => s.replace('{{TITLE}}', '{{UNKNOWN}}')],
   ['пропущенный токен', (s) => s.replace('{{BODY}}', '')],

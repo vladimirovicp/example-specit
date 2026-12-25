@@ -94,3 +94,9 @@ export function preparePilot({ projectRoot = PROJECT_ROOT, mode = 'preview' } = 
   ]);
   return { projectRoot, runDir, siteRoot, pages: manifest.pages, external, mode, claim: 'incomplete' };
 }
+
+// Новый конвейер явно отделён от переходного пилота и действующего dev/build.
+export async function prepareRegistry(options = {}) {
+  const { prepareRegistrySite } = await import('./prepare-registry.mjs');
+  return prepareRegistrySite(options);
+}

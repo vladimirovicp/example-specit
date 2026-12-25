@@ -3,6 +3,7 @@ import { readdirSync, lstatSync } from 'node:fs';
 import { join } from 'node:path';
 import { readProjectFile } from './prepare.mjs';
 import { assertPagePath } from './render.mjs';
+import { safeRelativePath } from '../migration/files.mjs';
 
 const ORIGIN = 'https://prototype.invalid/prototype/';
 
@@ -24,14 +25,21 @@ export function readOutput(root, prefix = '') {
 }
 
 // Прежний файловый контракт вынесен без ослабления. Не универсальный HTML/sanitizer-аудит.
-export function auditOutput(files, { pages, external = new Set(), htmlSetLabel = 'dist: exactly expected HTML' }) {
+export function auditOutput(files, { pages, external = new Set(), documents = new Map(), htmlSetLabel = 'dist: exactly expected HTML' }) {
   assert.ok(files instanceof Map && files.size, 'dist: nonempty Map');
   assert.ok(Array.isArray(pages) && pages.length && new Set(pages.map((p) => p.toLowerCase())).size === pages.length, 'dist: unique expected paths');
   for (const path of pages) assertPagePath(path);
   assert.deepEqual([...files.keys()].filter((p) => p.endsWith('.html')).sort(), [...pages].sort(), htmlSetLabel);
+  assert.ok(documents instanceof Map, 'dist: explicit document Map required');
+  for (const [path, bytes] of documents) {
+    safeRelativePath(path);
+    assert.ok(path.startsWith('files/') && /\.(?:pdf|docx?|odt|rtf|xlsx?|ods)$/i.test(path) && Buffer.isBuffer(bytes), 'dist: approved document path/bytes');
+    assert.deepEqual(files.get(path), bytes, 'dist: document missing or modified');
+  }
+  assert.equal(new Set([...files.keys()].map((path) => path.toLowerCase())).size, files.size, 'dist: case-colliding paths');
   const used = new Set();
   for (const [path, body] of files) {
-    assert.ok(pages.includes(path) || /^assets\/[\w.-]+\.(?:css|js|png|jpe?g|svg|webp|avif|ico|woff2|ttf)$/.test(path), `dist: unexpected file ${path}`);
+    assert.ok(pages.includes(path) || documents.has(path) || /^assets\/[\w.-]+\.(?:css|js|png|jpe?g|svg|webp|avif|ico|woff2|ttf)$/.test(path), `dist: unexpected file ${path}`);
     assert.ok(!/(?:^|\/)(?:\.git|\.specify|specs|docs|tests|src|node_modules)(?:\/|$)/.test(path), 'dist: service directory');
     if (/\.(?:html|css|js|svg)$/.test(path)) {
       assert.equal(typeof body, 'string', 'dist: text resource');
@@ -45,9 +53,10 @@ export function auditOutput(files, { pages, external = new Set(), htmlSetLabel =
     assert.ok(url.href.startsWith(ORIGIN) && !url.search, 'dist: contained URL');
     const path = decodeURIComponent(url.pathname.slice(new URL(ORIGIN).pathname.length));
     assert.ok(files.has(path), `dist: missing target ${path}`);
-    if (anchor) assert.ok(pages.includes(path), 'dist: link to HTML');
+    if (anchor) { assert.ok(pages.includes(path) || documents.has(path), 'dist: link to HTML or approved document'); if (documents.has(path)) used.add(path); }
     else { assert.ok(path.startsWith('assets/'), 'dist: bundled resource'); used.add(path); }
     if (url.hash) {
+      assert.ok(pages.includes(path), 'dist: document fragment needs separate review');
       const id = decodeURIComponent(url.hash.slice(1));
       assert.ok([...files.get(path).matchAll(/\bid\s*=\s*["']([^"']+)["']/g)].some((m) => m[1] === id), 'dist: missing anchor');
     }
@@ -78,4 +87,5 @@ export function auditOutput(files, { pages, external = new Set(), htmlSetLabel =
     if (path.endsWith('.js')) for (const m of body.matchAll(/(?:\bfrom\s*|\bimport\s*(?:\(\s*)?)["']([^"']+)["']/g)) local(m[1], path);
   }
   for (const path of files.keys()) if (path.startsWith('assets/')) assert.ok(used.has(path), 'dist: unreferenced asset');
+  for (const path of documents.keys()) assert.ok(used.has(path), 'dist: unreferenced document');
 }
