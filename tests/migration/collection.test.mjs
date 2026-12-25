@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, existsSync, symlin
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { PROJECT_ROOT, ensureDirectory } from '../../tools/site/prepare.mjs';
-import { collectionScopeHash, validateCollection, runCollection, TRANSPORT_POLICY } from '../../tools/migration/collect.mjs';
+import { collectionScopeHash, validateCollection, runCollection, TRANSPORT_POLICY, TransportReadError } from '../../tools/migration/collect.mjs';
 import { createCollectionStore } from '../../tools/migration/collection-store.mjs';
 
 const ORIGIN = 'https://www.microbe.ru';
@@ -53,6 +53,7 @@ function harness(input, options = {}) {
         headers: options.headers ?? { 'content-type': 'text/html; charset=cp1251' },
         async read(maxBytes) {
           log.budgets.push(maxBytes);
+          if (options.accountedError) throw new TransportReadError('synthetic read failure', options.accountedError);
           if (options.abortOnRead) options.abortOnRead.abort();
           if (options.readError || (options.readErrorAfterChunk && offset > 0)) throw Error('private stream diagnostic');
           if (options.emptyChunk) return { bytes: Buffer.alloc(0), done: false };
@@ -222,6 +223,25 @@ test('collection: stream-ошибка после первого chunk сохра
   assert.equal(report.bodyBytes, 7);
   assert.equal(log.saves[0].attempt.complete, false);
   assert.equal(log.saves[0].bytes.length, 7);
+});
+
+test('collection: полученные байты ошибки транспорта не теряются в счётчике/частичном свидетельстве', async () => {
+  const { run, log } = harness(fixture(), { accountedError: { bytes: BODY.subarray(0, 7), uncertain: false } });
+  const report = await run();
+  assert.equal(report.stopReason, 'transport-error');
+  assert.equal(report.bodyBytes, 7);
+  assert.equal(report.bodyAccounting, 'exact');
+  assert.equal(log.saves[0].bytes.length, 7);
+  assert.equal(log.saves[0].attempt.complete, false);
+});
+
+test('collection: отменённый неподтверждённый IO.read явно помечает неизвестный объём, не ложный ноль', async () => {
+  const { run, log } = harness(fixture(), { accountedError: { bytes: Buffer.alloc(0), uncertain: true } });
+  const report = await run();
+  assert.equal(report.bodyBytes, 0);
+  assert.equal(report.bodyAccounting, 'uncertain');
+  assert.equal(log.saves[0].attempt.bodyAccounting, 'uncertain');
+  assert.equal(log.saves[0].attempt.complete, false);
 });
 
 test('collection: wire length сжатого ответа не считается decoded size', async () => {

@@ -4,7 +4,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 
-// Офлайн-ядро T013. Реального сетевого адаптера и команды сбора пока НЕТ.
+// Ядро T013. Адаптер проверяется только на loopback; команды сбора с источника пока НЕТ.
 // Адаптер обязан обеспечить политику до любого обращения, включая запуск браузера.
 export const TRANSPORT_POLICY = Object.freeze({ method: 'GET', tls: 'verify', credentials: 'omit',
   redirects: 'manual', subresources: 'block', pageScripts: 'disabled', profile: 'new-isolated-owned' });
@@ -108,6 +108,17 @@ export function validateCollection(input) {
 class Stop extends Error {
   constructor(code) { super(code); this.code = code; }
 }
+
+// Порт обязан не терять уже полученные байты при ошибке/отмене чтения.
+// При неподтверждённом IO.read точный объём неизвестен и не выдаётся за ноль.
+export class TransportReadError extends Error {
+  constructor(message, { bytes = Buffer.alloc(0), uncertain = false } = {}) {
+    super(message);
+    assert.ok(bytes instanceof Uint8Array && typeof uncertain === 'boolean', 'collection: invalid read error accounting');
+    this.bytes = bytes;
+    this.uncertain = uncertain;
+  }
+}
 function stop(code) { throw new Stop(code); }
 function headersFor(response, url, remaining) {
   if (response.url !== url) stop('unexpected-url');
@@ -146,7 +157,7 @@ export async function runCollection(input, { transport, sink, time = DEFAULT_TIM
   const { batch, seeds } = scope;
   const report = { id: batch.id, approvalRef: batch.approvalRef, approvedAt: batch.approvedAt, scopeSha256: scope.scopeSha256,
     state: 'running', startedAt: time.timestamp(), finishedAt: null, stopReason: null, reportPath: batch.reportPath,
-    requests: 0, bodyBytes: 0, attemptIds: [], attempts: [], cleanup: { state: 'unverified', ownedRemaining: null }, reportSaved: false };
+    requests: 0, bodyBytes: 0, bodyAccounting: 'exact', attemptIds: [], attempts: [], cleanup: { state: 'unverified', ownedRemaining: null }, reportSaved: false };
   await sink.begin(structuredClone(report));
   let lastStart = null;
   let failure = null;
@@ -172,7 +183,7 @@ export async function runCollection(input, { transport, sink, time = DEFAULT_TIM
       lastStart = monotonic();
       const attempt = { id: `${batch.id}-${report.requests + 1}`, addressId: seed.addressId, requestedUrl: seed.url,
         startedAt: time.timestamp(), startedAfterMs: lastStart, httpStatus: null, contentType: null, declaredCharset: null,
-        bodyBytes: 0, storedBodyBytes: 0, bodySha256: null, complete: false, stopReason: null };
+        bodyBytes: 0, bodyAccounting: 'exact', storedBodyBytes: 0, bodySha256: null, complete: false, stopReason: null };
       report.requests++; report.attemptIds.push(attempt.id); report.attempts.push(attempt);
       let response;
       const chunks = [];
@@ -202,6 +213,12 @@ export async function runCollection(input, { transport, sink, time = DEFAULT_TIM
           if (!chunk.bytes.byteLength) stop('invalid-stream');
         }
       } catch (error) {
+        if (error instanceof TransportReadError) {
+          const budget = Math.max(0, batch.maxBodyBytes - report.bodyBytes);
+          report.bodyBytes += error.bytes.byteLength; attempt.bodyBytes += error.bytes.byteLength;
+          chunks.push(Buffer.from(error.bytes.subarray(0, budget)));
+          if (error.uncertain) { report.bodyAccounting = 'uncertain'; attempt.bodyAccounting = 'uncertain'; }
+        }
         failure = error instanceof Stop ? error.code : signal.aborted ? 'aborted' : 'transport-error';
         attempt.stopReason = failure;
       } finally {
@@ -244,6 +261,6 @@ export async function runCollection(input, { transport, sink, time = DEFAULT_TIM
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  console.error('collection: отказ до сети — реализовано только офлайн-ядро T013; реальный транспорт и CLI ещё не готовы.');
+  console.error('collection: отказ до сети — T013 не завершена; запуск на источнике и CLI ещё не подключены.');
   process.exitCode = 1;
 }
