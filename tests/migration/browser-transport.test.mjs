@@ -51,6 +51,7 @@ function fixture(options = {}) {
     },
   };
   const host = { assertUrlAllowed(url) { assert.equal(url, URL, 'loopback fixture only'); },
+    ...(options.requestGate ? { beforeDocumentRequest(request) { calls.push({method:'Host.beforeDocumentRequest',params:request}); if(options.gateError)throw Error('private gate refusal'); } } : {}),
     async start() { if (options.startError) throw Error('private start diagnostic'); return cdp; },
     async closeOwned() { hostCloses++; return { state: 'closed', ownedRemaining: 0 }; } };
   const transport = createBrowserTransport({ host, allowedUrls: [URL], requestTimeoutMs: 50 });
@@ -194,4 +195,21 @@ test('browser transport: нечитаемый stream budget отвергаетс
     assert.ok(!f.calls.some((c) => c.method === 'IO.read'));
     await response.cancel();
   } finally { await f.transport.closeOwned(); }
+});
+
+test('browser transport: optional host gate runs only for the checked document before continue',async()=>{
+ const f=fixture({requestGate:true,extraRequest:true});await f.transport.start(TRANSPORT_POLICY);
+ try{const response=await f.request();await response.cancel();const names=f.calls.map(c=>c.method);
+  assert.equal(names.filter(n=>n==='Host.beforeDocumentRequest').length,1);
+  assert.ok(names.indexOf('Host.beforeDocumentRequest')<names.indexOf('Fetch.continueRequest'));
+  assert.deepEqual(f.calls.find(c=>c.method==='Host.beforeDocumentRequest').params,{url:URL,method:'GET'});
+ }finally{await f.transport.closeOwned();}
+});
+
+test('browser transport: denied host gate or wrong URL never continues the source request',async()=>{
+ for(const options of [{requestGate:true,gateError:true},{requestGate:true,request:{request:{url:URL+'other/',method:'GET'}}}]){
+  const f=fixture(options);await f.transport.start(TRANSPORT_POLICY);
+  try{await assert.rejects(f.request,/browser transport:/);assert.ok(!f.calls.some(c=>c.method==='Fetch.continueRequest'));}
+  finally{await f.transport.closeOwned();}
+ }
 });

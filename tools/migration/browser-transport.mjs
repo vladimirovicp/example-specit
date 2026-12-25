@@ -20,7 +20,8 @@ function responseHeaders(entries) {
 }
 
 // host определяет ДО запуска внешнюю сетевую границу и владеет только своими процессами.
-// Сейчас поставляется лишь host для loopback-тестов; live-CLI не подключён.
+// Обычный host остаётся loopback-only; article-host обслуживает отдельное принятое одноразовое исключение.
+// Общий live-CLI не подключён.
 export function createBrowserTransport({ host, allowedUrls, requestTimeoutMs = 15000 }) {
   assert.ok(Array.isArray(allowedUrls) && allowedUrls.length && new Set(allowedUrls).size === allowedUrls.length, 'browser transport: exact allowlist required');
   assert.ok(Number.isSafeInteger(requestTimeoutMs) && requestTimeoutMs > 0 && requestTimeoutMs <= 60000, 'browser transport: requestTimeoutMs');
@@ -127,8 +128,10 @@ export function createBrowserTransport({ host, allowedUrls, requestTimeoutMs = 1
               if (!doc.sent || top) fail('unexpected-request');
               return;
             }
-            doc.sent = true; doc.fetchId = p.requestId; doc.networkId = p.networkId;
-            await send('Fetch.continueRequest', { requestId: p.requestId, headers: [{ name: 'Accept', value: 'text/html' }, { name: 'Cache-Control', value: 'no-cache' }] });
+             doc.sent = true; doc.fetchId = p.requestId; doc.networkId = p.networkId;
+             host.beforeDocumentRequest?.({url,method:'GET'});
+             check();
+             await send('Fetch.continueRequest', { requestId: p.requestId, headers: [{ name: 'Accept', value: 'text/html' }, { name: 'Cache-Control', value: 'no-cache' }] });
             return;
           }
           if (!top || p.requestId !== doc.fetchId || p.request?.url !== url || doc.headersReady) {

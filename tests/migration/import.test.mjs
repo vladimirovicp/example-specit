@@ -140,6 +140,23 @@ test('import projection: repeated legacy table attributes are counted, not a rea
   assert.ok(result.candidates[0].reviewRequired);
 });
 
+test('import projection: explicit legacy layout root normalization preserves text, IDs and inner data tables', () => {
+  const tree = document(element('td', [element('h1',[text('Heading')]),element('table',[element('tbody',[element('tr',[element('td',[text('Cell')],{colspan:'2'})])])])], {class:'main',id:'source-anchor'}));
+  const before=JSON.stringify(tree);
+  const normalized=projectContent(tree,URL,{normalizeLayoutRoot:true});
+  assert.match(normalized.html,/^<div id="source-anchor">/);assert.match(normalized.html,/<td colspan="2">Cell<\/td>/);
+  assert.ok(normalized.normalizations.includes('legacy-layout-td-to-div'));
+  assert.match(projectContent(tree,URL).html,/^<td id="source-anchor">/);
+  assert.equal(JSON.stringify(tree),before);assert.equal(normalized.reviewRequired,true);
+});
+
+test('import projection: normalization is not applied to an arbitrary data cell or an unknown option', () => {
+  const tree=document(element('td',[text('Data')],{class:'data'}));
+  assert.throws(()=>projectContent(tree,URL,{normalizeLayoutRoot:true}),/layout/);
+  assert.throws(()=>projectContent(tree,URL,{normalizeLayoutRoot:'yes'}),/layout/);
+  assert.throws(()=>projectContent(tree,URL,{unreviewedOption:true}),/option/);
+});
+
 test('import batch: пустой/неоднозначный выбранный корень остаётся проблемой, не кандидатом', async () => {
   const f = fixture(); f.input.parseHtml = async () => ({ root: null, issues: [{ code: 'content-selection-not-unique' }] });
   const result = await importBatch(f.input);

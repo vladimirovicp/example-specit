@@ -16,8 +16,13 @@ function safeUrl(original, base) {
 }
 
 // Вход — данные инертного DOM, не доверенный HTML. Только явная семантика и экранированные значения.
-export function projectContent(parsed, sourceUrl) {
+export function projectContent(parsed, sourceUrl, options = {}) {
   assert.ok(parsed && typeof parsed === 'object' && parsed.root, 'import content: selected root required');
+  assert.ok(options && typeof options === 'object' && !Array.isArray(options) && Object.keys(options).every(key=>key==='normalizeLayoutRoot'), 'import content: unknown option');
+  const normalizeLayoutRoot = options.normalizeLayoutRoot === undefined ? false : options.normalizeLayoutRoot;
+  assert.equal(typeof normalizeLayoutRoot,'boolean','import content: explicit layout normalization flag');
+  if(normalizeLayoutRoot) assert.ok(parsed.root.type==='element' && parsed.root.tag==='td' && Array.isArray(parsed.root.attrs) &&
+    parsed.root.attrs.some(attr=>attr.name==='class' && typeof attr.value==='string' && attr.value.split(/\s+/).includes('main')), 'import content: known td.main layout root required');
   const source = new URL(sourceUrl);
   assert.ok(['http:', 'https:'].includes(source.protocol) && !source.username && !source.password, 'import content: source URL');
   const issues = []; const uses = []; const ids = new Set(); const localFragments = []; const headerRefs = [];
@@ -61,6 +66,7 @@ export function projectContent(parsed, sourceUrl) {
     if (ACTIVE.has(node.tag)) { issue('active-element-omitted', index); return ''; }
     if (node.tag === 'img') { issue('image-review-required', index); return esc(attrs.get('alt') ?? ''); }
     let tag = node.tag;
+    if(normalizeLayoutRoot && node===parsed.root) tag = 'div';
     if (tag === 'main') tag = 'section';
     if (!TAGS.has(tag)) {
       issue('unsupported-element', index);
@@ -118,5 +124,5 @@ export function projectContent(parsed, sourceUrl) {
     if (!resolvedUrl) { issue('unsafe-discovered-url'); return { position, kind: reference.kind, originalValue: null, resolvedUrl: null, state: 'blocked' }; }
     return { position, kind: reference.kind, originalValue: reference.value, resolvedUrl, state: 'observed' };
   });
-  return { html, uses, references, issues, reviewRequired: true, sourceIds: [...ids] };
+  return { html, uses, references, issues, reviewRequired: true, sourceIds: [...ids], normalizations:normalizeLayoutRoot?['legacy-layout-td-to-div']:[] };
 }
