@@ -21,8 +21,21 @@ export function projectContent(parsed, sourceUrl) {
   const source = new URL(sourceUrl);
   assert.ok(['http:', 'https:'].includes(source.protocol) && !source.username && !source.password, 'import content: source URL');
   const issues = []; const uses = []; const ids = new Set(); const localFragments = []; const headerRefs = [];
+  const issuesByCode = new Map();
   let nodes = 0; let textLength = 0;
-  const issue = (code, node = null) => { if (issues.length < 1000) issues.push({ code, node, state: 'open' }); else throw Error('import content: issue limit'); };
+  const issue = (code, node = null) => {
+    let problem = issuesByCode.get(code);
+    if (!problem) {
+      assert.ok(issues.length < 1000, 'import content: distinct issue limit');
+      problem = { code, node, state: 'open', occurrences: 0, sampleNodes: [], nodesTruncated: false };
+      issuesByCode.set(code, problem); issues.push(problem);
+    }
+    problem.occurrences++;
+    if (node !== null) {
+      if (problem.sampleNodes.length < 16) problem.sampleNodes.push(node);
+      else problem.nodesTruncated = true;
+    }
+  };
   for (const problem of parsed.issues ?? []) {
     assert.ok(typeof problem.code === 'string' && /^[a-z][a-z0-9-]*$/.test(problem.code), 'import content: parser issue');
     issue(problem.code);

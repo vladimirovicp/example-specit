@@ -95,6 +95,8 @@ Selections JSON — соответствия `Capture.id` → проверяем
 
 После появления разрешённых свидетельств остаются реальные выделение/сверка/структура/ссылки/редакции; сырое получение не означает reviewed/full. Дата среза, права и полная цель не закрываются административно. Полноценный release до T038 запрещён.
 
+**Последующее продолжение 2026-12-25:** разрешение на сохранение/офлайн-обработку двух прежних порций получено сообщением «хорошо, продолжай» и выполнено. [Отдельный протокол](../content-migration/legacy-evidence-import.md): 60 пар/60 приватных draft-кандидатов, без изменения канонического registry/показа; 303 группы замечаний требуют сверки. Отсутствие такого разрешения выше относится к моменту предыдущего шага, не к текущему состоянию. Первичные источники главной/прежней статьи в эти 60 не входят; T013/T017 и release не закрыты. Новые тесты — 686/686, старые числа этого протокола сохранены как история.
+
 ## 7. Документация и метод
 
 До новых API использован Context7: MDN `/mdn/content` о DOMParser/inert/resources; `/chromedevtools/devtools-protocol` об isolated world/Runtime/Fetch; Node latest-v24.x о TextDecoder/ограниченном чтении; `/vitejs/vite` с запросом 8.4.0 о отдельной MPA-сборке, отключении inline/env, cacheDir и server.fs. Получены текущие документы main/latest-v24.x, не обещание точного tag; реальные вызовы проверены на Node24.24.0/Vite8.4.0/YaBrowser26.11.0.0. Первичные справочники: <https://developer.mozilla.org/en-US/docs/Web/API/DOMParser/parseFromString>, <https://github.com/ChromeDevTools/devtools-protocol>, <https://nodejs.org/docs/latest-v24.x/api/util.html>, <https://nodejs.org/docs/latest-v24.x/api/fs.html>, <https://vite.dev/config/build-options>, <https://vite.dev/config/server-options>.

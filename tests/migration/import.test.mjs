@@ -123,6 +123,23 @@ test('import projection: пустой фрагмент, CSS/скрытый те�
   assert.throws(() => projectContent(document(duplicate), URL), /duplicate/);
 });
 
+test('import projection: repeated legacy table attributes are counted, not a reason to lose the whole material', async () => {
+  const tree = document(element('table', Array.from({ length: 1500 }, (_, index) =>
+    element('tr', [element('td', [text(`Cell ${index}`)], { width: '100', style: 'color:black' })]))));
+  const projected = projectContent(tree, URL);
+  assert.ok(projected.html.includes('Cell 1499'));
+  assert.equal(projected.issues.find(i => i.code === 'unsupported-attribute').occurrences, 1500);
+  const presentation = projected.issues.find(i => i.code === 'presentation-review-required');
+  assert.equal(presentation.occurrences, 1500); assert.equal(presentation.state, 'open');
+  assert.ok(presentation.sampleNodes.length <= 16); assert.equal(presentation.nodesTruncated, true);
+  assert.ok(projected.issues.length < 10);
+  const f = fixture(); f.input.parseHtml = async () => tree;
+  const result = await importBatch(f.input);
+  assert.equal(result.candidates.length, 1); assert.equal(result.summary.openIssueOccurrences, 3000);
+  assert.equal(result.summary.openIssues, 2);
+  assert.ok(result.candidates[0].reviewRequired);
+});
+
 test('import batch: пустой/неоднозначный выбранный корень остаётся проблемой, не кандидатом', async () => {
   const f = fixture(); f.input.parseHtml = async () => ({ root: null, issues: [{ code: 'content-selection-not-unique' }] });
   const result = await importBatch(f.input);

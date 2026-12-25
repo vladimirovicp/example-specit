@@ -6,6 +6,12 @@ import { isAbsolute, join } from 'node:path';
 import { createPipeCdp } from './cdp.mjs';
 import { ensureDirectory, assertRuntime } from '../site/prepare.mjs';
 
+export function trackProxyConnection(socket, sockets, onError) {
+  sockets.add(socket);
+  socket.on('error', () => { onError(); socket.destroy(); });
+  socket.on('close', () => sockets.delete(socket));
+}
+
 // Этот host намеренно НЕ пригоден для старого сайта: только числовой 127.0.0.1.
 // Не принимает произвольные browser args, существующий профиль или debugging endpoint.
 export function createOfflineBrowserHost(options) {
@@ -14,7 +20,7 @@ export function createOfflineBrowserHost(options) {
   assert.ok(typeof executablePath === 'string' && isAbsolute(executablePath), 'browser host: absolute executablePath required');
   assert.ok(typeof tempParent === 'string' && isAbsolute(tempParent), 'browser host: absolute tempParent required');
   let cdp; let child; let proxy; let started = false; let closed = false; let childExited = false; let forcedTermination = false;
-  let childDone; let profilePath = null; let product = null; let deniedProxyRequests = 0;
+  let childDone; let profilePath = null; let product = null; let deniedProxyRequests = 0; let proxySocketErrors = 0;
   const sockets = new Set();
   function assertUrlAllowed(value) {
     let url;
@@ -63,7 +69,8 @@ export function createOfflineBrowserHost(options) {
         // Прокси не делает исходящих соединений: только отказывает. Включён уже при запуске процесса.
         proxy = createServer((_request, response) => { deniedProxyRequests++; response.writeHead(403, { Connection: 'close' }); response.end(); });
         proxy.on('connect', (_request, socket) => { deniedProxyRequests++; socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n'); });
-        proxy.on('connection', (socket) => { sockets.add(socket); socket.on('close', () => sockets.delete(socket)); });
+        proxy.on('connection', (socket) => trackProxyConnection(socket, sockets, () => { proxySocketErrors++; }));
+        proxy.on('clientError', (_error, socket) => socket.destroy());
         await new Promise((resolve, reject) => { proxy.once('error', reject); proxy.listen(0, '127.0.0.1', resolve); });
         const env = Object.fromEntries(Object.entries(process.env).filter(([name]) =>
           /^(?:SystemRoot|WINDIR|TEMP|TMP|LOCALAPPDATA|APPDATA|PROGRAMFILES(?:\(X86\))?|USERPROFILE|PATH)$/i.test(name)));
@@ -88,6 +95,6 @@ export function createOfflineBrowserHost(options) {
       }
     },
     closeOwned,
-    info: () => ({ product, profilePath, deniedProxyRequests, childExited, forcedTermination }),
+    info: () => ({ product, profilePath, deniedProxyRequests, proxySocketErrors, childExited, forcedTermination }),
   };
 }

@@ -65,7 +65,7 @@ export async function importBatch({ registry, batchId, selections = {}, readEvid
   const addresses = new Map(registry.addresses.map((address) => [address.id, address.originalUrl]));
   const origins = new Set(registry.snapshot.sourceOrigins);
   const result = { batchId, claim: 'incomplete', candidates: [], issues: [], summary: null };
-  const issue = (code, captureId = null) => result.issues.push({ code, captureId, state: 'open' });
+  const issue = (code, captureId = null, occurrences = 1) => result.issues.push({ code, captureId, state: 'open', occurrences });
   if (!captures.length) issue('batch-evidence-not-imported');
   for (const capture of captures) {
     try {
@@ -105,10 +105,11 @@ export async function importBatch({ registry, batchId, selections = {}, readEvid
       processingNotes: [...decoded.notes, 'manual-content-boundary-and-completeness-review-required'],
       html: projected.html, uses: projected.uses, references: projected.references, sourceIds: projected.sourceIds, issues: problems };
       result.candidates.push(candidate);
-      for (const problem of problems) issue(problem.code, capture.id);
+      for (const problem of problems) issue(problem.code, capture.id, problem.occurrences ?? 1);
     } catch (error) { issue(error instanceof Problem ? error.code : 'invalid-capture', capture.id); }
   }
   result.summary = { batchId, captures: captures.length, candidates: result.candidates.length, openIssues: result.issues.length,
+    openIssueOccurrences: result.issues.reduce((sum, problem) => sum + problem.occurrences, 0),
     manualReviewsRequired: result.candidates.length, claim: 'incomplete', networkRequests: 0, registryModified: false };
   return result;
 }
