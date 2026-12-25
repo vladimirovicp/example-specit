@@ -146,14 +146,23 @@ export function prepareRegistrySite({ projectRoot = PROJECT_ROOT, mode = 'releas
     const captures = sourceCaptures.get(material.id);
     const sources = captures.map((capture) => {
       external.add(capture.finalUrl);
-      return `<li><a href="${escapeText(capture.finalUrl)}">Первоисточник</a> <span class="external-note">(внешний сайт)</span>. Получено: <time datetime="${escapeText(capture.retrievedAt)}">${escapeText(capture.retrievedAt)}</time>.</li>`;
+      const precision = capture.retrievedAtPrecision === 'day' ? ' Точное время получения неизвестно; сохранена декодированная UTF-8 копия.' : '';
+      return `<li><a href="${escapeText(capture.finalUrl)}">Первоисточник</a> <span class="external-note">(внешний сайт)</span>. Получено: <time datetime="${escapeText(capture.retrievedAt)}">${escapeText(capture.retrievedAt)}</time>.${precision}</li>`;
     }).join('');
     const status = (material.publishedAt ? `<p>Опубликовано: <time datetime="${escapeText(material.publishedAt)}">${escapeText(material.publishedAt)}</time>.</p>` : '') +
       (material.revisionLabel ? `<p>Редакция: ${escapeText(material.revisionLabel)}.</p>` : '') +
       '<p>Неполный предварительный просмотр. Полнота переноса не подтверждена.</p>' +
       (registry.snapshot.cutoffAt ? `<p>Срез: ${escapeText(registry.snapshot.cutoffAt)}.</p>` : '<p>Дата среза ещё не согласована.</p>') +
-      (material.contentExtent === 'excerpt' ? '<p>Показан сокращённый фрагмент материала.</p>' : '');
-    const body = `  <main class="site-main container" id="main" tabindex="-1">\n    ${breadcrumb}\n    <header class="page-header"><h1>${escapeText(material.title)}</h1>${status}</header>\n    <div class="prose">${bodyFragments.get(material.id).html}</div>\n    <section class="prose content-section" aria-label="Источники"><h2>Источники</h2><ul>${sources}</ul></section>\n  </main>`;
+      (material.contentExtent === 'excerpt' ? '<p>Показан сокращённый фрагмент материала.</p>' : '') +
+      (material.processingNotes ? `<p>${escapeText(material.processingNotes)}</p>` : '');
+    const home = material.kind === 'home';
+    const mainClass = home ? ' home-page' : material.kind === 'article' ? ' news-article' : material.id === 'news' ? ' news-page' : '';
+    const overview = home ? `<section class="content-section home-sections"><h2>Разделы прототипа</h2><ul class="home-sections__list">${PRIMARY.filter(id => id !== 'home').map(id => {
+      const page = emitted.get(id);
+      return `<li><h3><a href="${RELATIVE(material.targetPath, page.targetPath)}">${escapeText(page.title)}</a></h3></li>`;
+    }).join('')}</ul></section>` : '';
+    const returnLink = material.kind === 'article' && emitted.has('news') ? `<p class="article-return"><a href="${RELATIVE(material.targetPath, emitted.get('news').targetPath)}">К списку новостей</a></p>` : '';
+    const body = `  <main class="site-main container${mainClass}" id="main" tabindex="-1">\n    ${breadcrumb}\n    <header class="page-header"><h1>${escapeText(material.title)}</h1>${status}</header>\n    ${overview}\n    <div class="page-body${home || material.id === 'news' ? '' : ' prose'}">${bodyFragments.get(material.id).html}${returnLink}</div>\n    <section class="prose content-section" aria-label="Источники"><h2>Источники</h2><ul>${sources}</ul></section>\n  </main>`;
     inputs.set(material.targetPath, renderPage(template, { title: `${material.title} — демонстрационный прототип института «Микроб»`,
       rootPrefix: '../'.repeat(material.targetPath.split('/').length - 1) || './', navigation, body, registryPreview: true }));
   }

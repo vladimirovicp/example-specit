@@ -10,7 +10,7 @@ const REFERENCES = {
   sections: { parentId: 'sections?', landingMaterialId: 'materials?', sourceAddressIds: 'addresses[]', childrenOrder: 'sections[]', issueIds: 'issues[]' },
   materials: { sectionId: 'sections', primaryAddressId: 'addresses', sourceAddressIds: 'addresses[]', captureIds: 'captures[]', assetIds: 'assets[]', issueIds: 'issues[]' },
   addresses: { materialId: 'materials?', assetId: 'assets?', discoveredOnCaptureIds: 'captures[]', issueIds: 'issues[]' },
-  captures: { addressId: 'addresses', batchId: 'batches', discoveredAddressIds: 'addresses[]', issueIds: 'issues[]' },
+  captures: { addressId: 'addresses', batchId: 'batches?', discoveredAddressIds: 'addresses[]', issueIds: 'issues[]' },
   assets: { sourceAddressIds: 'addresses[]', captureId: 'captures?', uses: 'uses[]', issueIds: 'issues[]' },
   archives: { sectionId: 'sections', rootAddressIds: 'addresses[]', pageIds: 'archivePages[]', issueIds: 'issues[]' },
   archivePages: { archiveId: 'archives', materialId: 'materials', addressIds: 'addresses[]', entryIds: 'archiveEntries[]', paginationAddressIds: 'addresses[]', captureIds: 'captures[]' },
@@ -173,6 +173,31 @@ export function validateRegistry(data, { mode = 'release', readEvidence = null }
   }
   const verified = new Set(), missingEvidenceIds = [];
   for (const capture of data.captures) {
+    // У старой точечной UTF-8 копии нет позднейшего Batch-контракта. Не выдумываем
+    // бюджет/согласие/точное время: null допустим ТОЛЬКО с проверяемой локальной записью.
+    const historicalPoint = capture.provenanceKind === 'historical-local-point';
+    assert.ok(capture.provenanceKind === undefined || historicalPoint, 'Capture.provenanceKind');
+    if (historicalPoint) {
+      assert.equal(capture.batchId, null, 'Capture: historical point is not a fabricated Batch');
+      assert.equal(capture.representation, 'browser-decoded-utf8', 'Capture: historical decoded representation');
+      assert.equal(capture.retrievedAtPrecision, 'day', 'Capture: historical day precision');
+      assert.match(capture.retrievedAt, /^\d{4}-\d{2}-\d{2}$/, 'Capture: no invented historical time');
+      assert.match(capture.sourceRecordRef ?? '', /^\.migration\/point-imports\/[\w-]+\/metadata\.json$/, 'Capture: historical source record');
+      evidence(capture.sourceRecordRef, 'Capture.sourceRecordRef evidence');
+      assert.equal(capture.localEvidencePath, capture.sourceRecordRef.replace(/metadata\.json$/, 'source.utf8.html'), 'Capture: historical source path');
+      if (readEvidence) {
+        const bytes = readEvidence(capture.sourceRecordRef);
+        assert.ok(Buffer.isBuffer(bytes) && bytes.length <= 65536, 'Capture: bounded historical record');
+        const source = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+        assert.ok(source.schemaVersion === 1 && source.recordKind === 'browser-decoded-local-copy' &&
+          source.originalSourceBytesAvailable === false && source.retrievalTimeHashAvailable === false, 'Capture: historical representation limits');
+        for (const field of ['requestedUrl', 'finalUrl', 'retrievedAt', 'retrievedAtPrecision', 'httpStatus', 'contentType', 'declaredCharset', 'representation', 'localEvidencePath', 'evidenceSize', 'evidenceSha256']) {
+          assert.equal(capture[field], source[field], 'Capture: historical source record mismatch');
+        }
+        evidence(source.approvalRef, 'Capture: historical copy approval evidence');
+        evidence(source.retrievalEvidenceRef, 'Capture: historical retrieval evidence');
+      }
+    } else assert.ok(capture.batchId !== null, 'Capture: Batch required except documented historical local point');
     webUrl(capture.requestedUrl, 'Capture.requestedUrl'); webUrl(capture.finalUrl, 'Capture.finalUrl');
     assert.equal(capture.requestedUrl, maps.addresses.get(capture.addressId).originalUrl, 'Capture.addressId: requested URL mismatch');
     date(capture.retrievedAt, 'Capture.retrievedAt');
@@ -180,7 +205,7 @@ export function validateRegistry(data, { mode = 'release', readEvidence = null }
     text(capture.contentType, 'Capture.contentType');
     if (capture.declaredCharset !== null) text(capture.declaredCharset, 'Capture.declaredCharset');
     choice(capture.representation, ['http-decoded-bytes', 'browser-decoded-utf8', 'redacted'], 'Capture.representation');
-    const path = evidencePath(capture.localEvidencePath, 'Capture.localEvidencePath evidence', '.migration/snapshots/');
+    const path = evidencePath(capture.localEvidencePath, 'Capture.localEvidencePath evidence', historicalPoint ? '.migration/point-imports/' : '.migration/snapshots/');
     assert.ok(Number.isSafeInteger(capture.evidenceSize) && capture.evidenceSize >= 0, 'Capture.evidenceSize');
     assert.match(capture.evidenceSha256, /^[a-f0-9]{64}$/, 'Capture.evidenceSha256');
     text(capture.readMethod, 'Capture.readMethod'); text(capture.verificationScope, 'Capture.verificationScope');

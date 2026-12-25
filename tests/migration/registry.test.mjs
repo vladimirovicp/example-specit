@@ -209,7 +209,7 @@ test('registry: неоднозначная таблица начального �
 });
 
 test('registry: начальный реестр хранит исходные даты и честную неполноту', () => {
-  const data = JSON.parse(readFileSync(new URL('../../src/content/site/registry.json', import.meta.url), 'utf8'));
+  const data = createInitialRegistry();
   const result = validateRegistry(data, { mode: 'preview' });
   assert.ok(result.counts.addresses >= 60);
   assert.equal(result.counts.materials, 5);

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-26",
+  "reviewEvidenceRef": "docs/content-migration/first-reviewed-preview.md",
+  "scope": "five-reviewed-materials-not-complete-site",
+  "sourceRequests": 0,
+  "scientificAccuracyVerified": false,
+  "materials": [
+    {
+      "id": "home",
+      "bodySha256": "21f0f38b0c86234ad42dcb8736485364533ea2f7c3609ae3b56e811f866ff59f",
+      "selectedTextSha256": "167668236200a3134db9ff373d50307619a6e7e23316b3b0b47dde11e9991807",
+      "contentExtent": "excerpt",
+      "normalizedTextCharacters": 1284,
+      "uses": 8
+    },
+    {
+      "id": "news",
+      "bodySha256": "d6dfb589be7d25dd35839f5150b5faab248df843e78f98c73cf0563cf75076e7",
+      "selectedTextSha256": "3629c7c99491f27db4fb6a3479c8be9dcfb86fc82f22dc64c6221b1abdbd0fa4",
+      "contentExtent": "excerpt",
+      "normalizedTextCharacters": 2419,
+      "uses": 32
+    },
+    {
+      "id": "news-kyrgyzstan",
+      "bodySha256": "ca7652b8af55b7a147b6221dd2a2a303fb90defec6b157d9976e1eb025ca66d2",
+      "selectedTextSha256": "0571fe8d8c4babb6c128973ba23b1aa239a6083894674b148221417b17dca7e8",
+      "contentExtent": "excerpt",
+      "normalizedTextCharacters": 970,
+      "uses": 0
+    },
+    {
+      "id": "about",
+      "bodySha256": "2fa6eed110e565f6a9816273b1bc5eb19dc2968268f8e8939801d141fed32547",
+      "selectedTextSha256": "0713ebc4fa4853b721d261c0c4c2de6aabb90a751e154c6edeb6eaa80352bc5a",
+      "contentExtent": "full",
+      "normalizedTextCharacters": 12373,
+      "uses": 0
+    },
+    {
+      "id": "education",
+      "bodySha256": "e8b6f7943f34fef2e8da503942c7cabae3e775b4b85b42409c7976aeb5c53e6f",
+      "selectedTextSha256": "d538800b4533d14f8393bfbf62cd62275ab49c48e5bc4a1098e5feb3df8c23f6",
+      "contentExtent": "excerpt",
+      "normalizedTextCharacters": 1193,
+      "uses": 16
+    }
+  ]
+}

@@ -300,6 +300,8 @@
     gap: t.$space-7 t.$space-6;
 
     > .page-header,
+    > .page-body,
+    > .content-section,
     > .home-introduction {
       grid-column: 1 / -1;
     }

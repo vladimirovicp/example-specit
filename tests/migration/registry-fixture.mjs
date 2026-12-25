@@ -3,11 +3,13 @@ import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fixtureProject } from './helpers.mjs';
 import { PROJECT_ROOT, readProjectFile, ensureDirectory } from '../../tools/site/prepare.mjs';
+import { createInitialRegistry } from '../../tools/site/seed-registry.mjs';
 
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 export function registryFixture() {
   const projectRoot = fixtureProject();
-  const registry = JSON.parse(readProjectFile(PROJECT_ROOT, 'src/content/site/registry.json'));
+  // Синтетика независима от развития реального состава и приватных raw-снимков.
+  const registry = createInitialRegistry();
   function write(path, bytes) {
     const parts = path.split('/'); const name = parts.pop();
     const parent = ensureDirectory(projectRoot, parts.join('/'));

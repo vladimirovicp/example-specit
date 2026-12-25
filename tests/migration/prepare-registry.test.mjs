@@ -22,8 +22,26 @@ test('registry preparation: sources→fresh isolated HTML, additional route, no 
   assert.ok(!existsSync(join(f.projectRoot, 'dist')));
 });
 
-test('registry preparation: actual metadata-only registry refuses before generating pages', async () => {
-  await assert.rejects(() => prepareRegistry({ projectRoot: PROJECT_ROOT, mode: 'preview' }), /reviewed|baseline|ready/);
+test('registry preparation: metadata-only registry refuses before generating pages', async () => {
+  const f = registryFixture();
+  for (const material of f.registry.materials) { material.contentState = 'metadata-only'; material.bodyPath = null; }
+  f.save();
+  await assert.rejects(() => prepareRegistry({ projectRoot: f.projectRoot, mode: 'preview' }), /reviewed|baseline|ready/);
+  assert.ok(!existsSync(join(f.projectRoot, '.generated/site')));
+});
+
+test('registry preparation: visible scope notes, home overview and explicit article return preserve existing presentation', async () => {
+  const f = registryFixture();
+  f.registry.materials[0].processingNotes = 'Synthetic note <not markup> & no files included.';
+  f.save();
+  const prepared = await prepareRegistry({ projectRoot: f.projectRoot, mode: 'preview' });
+  const home = readFileSync(join(prepared.siteRoot, 'index.html'), 'utf8');
+  assert.match(home, /home-page/); assert.match(home, /home-sections__list/);
+  assert.match(home, /Synthetic note &lt;not markup&gt; &amp; no files included/);
+  assert.match(home, /href="\.\/about\/index.html"/);
+  const article = readFileSync(join(prepared.siteRoot, 'news/kyrgyzstan-courses/index.html'), 'utf8');
+  assert.match(article, /class="article-return"/); assert.match(article, /К списку новостей/);
+  assert.ok(!article.includes('history.back'));
 });
 
 for (const [label, change, error] of [

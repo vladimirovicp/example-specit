@@ -10,7 +10,7 @@
     ],
     "discoveryState": "open",
     "specVersionRef": "specs/002-expand-site-content/spec.md",
-    "reviewedAt": "2026-12-24",
+    "reviewedAt": "2026-12-26",
     "claim": "incomplete"
   },
   "sections": [
@@ -138,28 +138,26 @@
       "title": "Главная",
       "sectionId": "institute",
       "targetPath": "index.html",
-      "bodyPath": null,
+      "bodyPath": "src/content/site/bodies/home.html",
       "publishedAt": null,
       "sourceOrder": null,
       "primaryAddressId": "ADDR-001",
       "sourceAddressIds": [
-        "ADDR-001",
-        "ADDR-033",
-        "ADDR-035",
-        "ADDR-036",
-        "ADDR-034"
+        "ADDR-001"
       ],
-      "captureIds": [],
+      "captureIds": [
+        "legacy-point-home-20261224"
+      ],
       "assetIds": [],
       "revisionLabel": null,
-      "contentState": "metadata-only",
+      "contentState": "reviewed",
       "contentExtent": "excerpt",
-      "processingNotes": "Метаданные из manifest функции 001; прежний демонстрационный HTML сохранён отдельно. Полный текст/фрагмент в состав 002 ещё не импортирован, статус полноты не повышен.",
-      "reviewedAt": null,
-      "reviewEvidenceRefs": [],
-      "issueIds": [
-        "content-pending"
-      ]
+      "processingNotes": "Перенесены вводный текст, три новости и три события обновлений из сохранённой главной. Баннеры и внешний информационный блок не включены; остальные разделы ещё переносятся.",
+      "reviewedAt": "2026-12-26",
+      "reviewEvidenceRefs": [
+        "docs/content-migration/first-reviewed-preview.md"
+      ],
+      "issueIds": []
     },
     {
       "id": "news",
@@ -167,28 +165,26 @@
       "title": "Новости",
       "sectionId": "news",
       "targetPath": "news/index.html",
-      "bodyPath": null,
+      "bodyPath": "src/content/site/bodies/news.html",
       "publishedAt": null,
       "sourceOrder": null,
       "primaryAddressId": "ADDR-033",
       "sourceAddressIds": [
-        "ADDR-001",
-        "ADDR-033",
-        "ADDR-035",
-        "ADDR-036",
-        "ADDR-034"
+        "ADDR-033"
       ],
-      "captureIds": [],
+      "captureIds": [
+        "legacy-batch-01-21"
+      ],
       "assetIds": [],
       "revisionLabel": null,
-      "contentState": "metadata-only",
+      "contentState": "reviewed",
       "contentExtent": "excerpt",
-      "processingNotes": "Метаданные из manifest функции 001; прежний демонстрационный HTML сохранён отдельно. Полный текст/фрагмент в состав 002 ещё не импортирован, статус полноты не повышен.",
-      "reviewedAt": null,
-      "reviewEvidenceRefs": [],
-      "issueIds": [
-        "content-pending"
-      ]
+      "processingNotes": "Показаны все 20 записей начальной страницы списка. Это не весь новостной архив. Неперенесённые публикации и страницы архива открываются на исходном сайте и требуют интернета.",
+      "reviewedAt": "2026-12-26",
+      "reviewEvidenceRefs": [
+        "docs/content-migration/first-reviewed-preview.md"
+      ],
+      "issueIds": []
     },
     {
       "id": "news-kyrgyzstan",
@@ -196,25 +192,26 @@
       "title": "О курсах повышения квалификации в Кыргызской Республике",
       "sectionId": "news",
       "targetPath": "news/kyrgyzstan-courses/index.html",
-      "bodyPath": null,
+      "bodyPath": "src/content/site/bodies/news-kyrgyzstan.html",
       "publishedAt": "2026-11-11",
       "sourceOrder": 0,
       "primaryAddressId": "ADDR-035",
       "sourceAddressIds": [
-        "ADDR-001",
         "ADDR-035"
       ],
-      "captureIds": [],
+      "captureIds": [
+        "article-261111-20261226-once-1"
+      ],
       "assetIds": [],
       "revisionLabel": null,
-      "contentState": "metadata-only",
+      "contentState": "reviewed",
       "contentExtent": "excerpt",
-      "processingNotes": "Метаданные из manifest функции 001; прежний демонстрационный HTML сохранён отдельно. Полный текст/фрагмент в состав 002 ещё не импортирован, статус полноты не повышен.",
-      "reviewedAt": null,
-      "reviewEvidenceRefs": [],
-      "issueIds": [
-        "content-pending"
-      ]
+      "processingNotes": "Основной текст сверен с сохранённой статьёй. Иллюстрация ещё не получена и не включена; полный перенос материала не заявляется.",
+      "reviewedAt": "2026-12-26",
+      "reviewEvidenceRefs": [
+        "docs/content-migration/first-reviewed-preview.md"
+      ],
+      "issueIds": []
     },
     {
       "id": "about",
@@ -222,25 +219,26 @@
       "title": "Об институте",
       "sectionId": "about",
       "targetPath": "about/index.html",
-      "bodyPath": null,
+      "bodyPath": "src/content/site/bodies/about.html",
       "publishedAt": null,
       "sourceOrder": null,
       "primaryAddressId": "ADDR-004",
       "sourceAddressIds": [
-        "ADDR-001",
         "ADDR-004"
       ],
-      "captureIds": [],
+      "captureIds": [
+        "legacy-batch-01-01"
+      ],
       "assetIds": [],
       "revisionLabel": null,
-      "contentState": "metadata-only",
-      "contentExtent": "excerpt",
-      "processingNotes": "Метаданные из manifest функции 001; прежний демонстрационный HTML сохранён отдельно. Полный текст/фрагмент в состав 002 ещё не импортирован, статус полноты не повышен.",
-      "reviewedAt": null,
-      "reviewEvidenceRefs": [],
-      "issueIds": [
-        "content-pending"
-      ]
+      "contentState": "reviewed",
+      "contentExtent": "full",
+      "processingNotes": "Основной текст страницы перенесён полностью по сохранённому источнику от 24.12.2026. Числа и формулировки сохранены без исправлений. Их научная, правовая и фактическая актуальность отдельно не подтверждалась.",
+      "reviewedAt": "2026-12-26",
+      "reviewEvidenceRefs": [
+        "docs/content-migration/first-reviewed-preview.md"
+      ],
+      "issueIds": []
     },
     {
       "id": "education",
@@ -248,28 +246,26 @@
       "title": "Сведения об образовательной организации",
       "sectionId": "education",
       "targetPath": "sveden/index.html",
-      "bodyPath": null,
+      "bodyPath": "src/content/site/bodies/education.html",
       "publishedAt": null,
       "sourceOrder": null,
       "primaryAddressId": "ADDR-050",
       "sourceAddressIds": [
-        "ADDR-001",
-        "ADDR-050",
-        "ADDR-053"
+        "ADDR-050"
       ],
-      "captureIds": [],
-      "assetIds": [
-        "DOC-001"
+      "captureIds": [
+        "legacy-batch-01-08"
       ],
+      "assetIds": [],
       "revisionLabel": null,
-      "contentState": "metadata-only",
+      "contentState": "reviewed",
       "contentExtent": "excerpt",
-      "processingNotes": "Метаданные из manifest функции 001; прежний демонстрационный HTML сохранён отдельно. Полный текст/фрагмент в состав 002 ещё не импортирован, статус полноты не повышен.",
-      "reviewedAt": null,
-      "reviewEvidenceRefs": [],
-      "issueIds": [
-        "content-pending"
-      ]
+      "processingNotes": "Перенесён текст образовательного обзора и ссылки на его подразделы. Документы и подразделы пока открываются на исходном сайте, требуют интернета и не являются локально перенесёнными или проверенными на юридическую актуальность.",
+      "reviewedAt": "2026-12-26",
+      "reviewEvidenceRefs": [
+        "docs/content-migration/first-reviewed-preview.md"
+      ],
+      "issueIds": []
     }
   ],
   "addresses": [
@@ -306,7 +302,9 @@
     {
       "id": "ADDR-002",
       "originalUrl": "https://www.microbe.ru/abitur/aspirant/",
-      "discoveredOnCaptureIds": [],
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-08"
+      ],
       "relation": "unresolved",
       "materialId": null,
       "assetId": null,
@@ -324,6 +322,12 @@
           "sourceUrl": "https://www.microbe.ru/abitur/aspirant/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-02-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24T16:51:02.143Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
         }
       ]
     },
@@ -528,7 +532,9 @@
     {
       "id": "ADDR-011",
       "originalUrl": "https://www.microbe.ru/files/Vipiska_License_educ_20may2025.pdf",
-      "discoveredOnCaptureIds": [],
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-08"
+      ],
       "relation": "file",
       "materialId": null,
       "assetId": "DOC-001",
@@ -552,6 +558,12 @@
           "sourceUrl": "https://www.microbe.ru/files/Vipiska_License_educ_20may2025.pdf",
           "retrievedAt": "2026-12-08",
           "evidenceRef": "specs/001-create-site-prototype/sources.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24T16:51:02.143Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
         }
       ]
     },
@@ -1062,7 +1074,9 @@
     {
       "id": "ADDR-033",
       "originalUrl": "https://www.microbe.ru/news/",
-      "discoveredOnCaptureIds": [],
+      "discoveredOnCaptureIds": [
+        "legacy-point-home-20261224"
+      ],
       "relation": "primary",
       "materialId": "news",
       "assetId": null,
@@ -1086,13 +1100,21 @@
           "sourceUrl": "https://www.microbe.ru/news/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-01-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
         }
       ]
     },
     {
       "id": "ADDR-034",
       "originalUrl": "https://www.microbe.ru/news/20261012/",
-      "discoveredOnCaptureIds": [],
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-21"
+      ],
       "relation": "unresolved",
       "materialId": null,
       "assetId": null,
@@ -1110,13 +1132,21 @@
           "sourceUrl": "https://www.microbe.ru/news/20261012/",
           "retrievedAt": "2026-12-02",
           "evidenceRef": "specs/001-create-site-prototype/sources.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
         }
       ]
     },
     {
       "id": "ADDR-035",
       "originalUrl": "https://www.microbe.ru/news/261111_1/",
-      "discoveredOnCaptureIds": [],
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-21"
+      ],
       "relation": "primary",
       "materialId": "news-kyrgyzstan",
       "assetId": null,
@@ -1134,13 +1164,21 @@
           "sourceUrl": "https://www.microbe.ru/news/261111_1/",
           "retrievedAt": "2026-12-02",
           "evidenceRef": "specs/001-create-site-prototype/sources.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
         }
       ]
     },
     {
       "id": "ADDR-036",
       "originalUrl": "https://www.microbe.ru/news/261111_2/",
-      "discoveredOnCaptureIds": [],
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-21"
+      ],
       "relation": "unresolved",
       "materialId": null,
       "assetId": null,
@@ -1158,13 +1196,21 @@
           "sourceUrl": "https://www.microbe.ru/news/261111_2/",
           "retrievedAt": "2026-12-02",
           "evidenceRef": "specs/001-create-site-prototype/sources.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
         }
       ]
     },
     {
       "id": "ADDR-037",
       "originalUrl": "https://www.microbe.ru/news/page1/",
-      "discoveredOnCaptureIds": [],
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-21"
+      ],
       "relation": "unresolved",
       "materialId": null,
       "assetId": null,
@@ -1182,13 +1228,21 @@
           "sourceUrl": "https://www.microbe.ru/news/page1/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-02-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
         }
       ]
     },
     {
       "id": "ADDR-038",
       "originalUrl": "https://www.microbe.ru/news/page11/",
-      "discoveredOnCaptureIds": [],
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-21"
+      ],
       "relation": "unresolved",
       "materialId": null,
       "assetId": null,
@@ -1206,13 +1260,21 @@
           "sourceUrl": "https://www.microbe.ru/news/page11/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-02-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
         }
       ]
     },
     {
       "id": "ADDR-039",
       "originalUrl": "https://www.microbe.ru/news/page2/",
-      "discoveredOnCaptureIds": [],
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-21"
+      ],
       "relation": "unresolved",
       "materialId": null,
       "assetId": null,
@@ -1230,6 +1292,12 @@
           "sourceUrl": "https://www.microbe.ru/news/page2/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-02-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
         }
       ]
     },
@@ -1308,7 +1376,9 @@
     {
       "id": "ADDR-043",
       "originalUrl": "https://www.microbe.ru/npd/opisnie_/",
-      "discoveredOnCaptureIds": [],
+      "discoveredOnCaptureIds": [
+        "legacy-point-home-20261224"
+      ],
       "relation": "unresolved",
       "materialId": null,
       "assetId": null,
@@ -1326,6 +1396,12 @@
           "sourceUrl": "https://www.microbe.ru/npd/opisnie_/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-02-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
         }
       ]
     },
@@ -1506,7 +1582,9 @@
     {
       "id": "ADDR-051",
       "originalUrl": "https://www.microbe.ru/sveden/budget",
-      "discoveredOnCaptureIds": [],
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-08"
+      ],
       "relation": "unresolved",
       "materialId": null,
       "assetId": null,
@@ -1524,13 +1602,21 @@
           "sourceUrl": "https://www.microbe.ru/sveden/budget",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-02-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24T16:51:02.143Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
         }
       ]
     },
     {
       "id": "ADDR-052",
       "originalUrl": "https://www.microbe.ru/sveden/common/",
-      "discoveredOnCaptureIds": [],
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-08"
+      ],
       "relation": "unresolved",
       "materialId": null,
       "assetId": null,
@@ -1548,13 +1634,21 @@
           "sourceUrl": "https://www.microbe.ru/sveden/common/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-02-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24T16:51:02.143Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
         }
       ]
     },
     {
       "id": "ADDR-053",
       "originalUrl": "https://www.microbe.ru/sveden/document/",
-      "discoveredOnCaptureIds": [],
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-08"
+      ],
       "relation": "unresolved",
       "materialId": null,
       "assetId": null,
@@ -1578,13 +1672,21 @@
           "sourceUrl": "https://www.microbe.ru/sveden/document/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-02-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24T16:51:02.143Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
         }
       ]
     },
     {
       "id": "ADDR-054",
       "originalUrl": "https://www.microbe.ru/sveden/eduStand/",
-      "discoveredOnCaptureIds": [],
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-08"
+      ],
       "relation": "unresolved",
       "materialId": null,
       "assetId": null,
@@ -1602,13 +1704,21 @@
           "sourceUrl": "https://www.microbe.ru/sveden/eduStand/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-02-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24T16:51:02.143Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
         }
       ]
     },
     {
       "id": "ADDR-055",
       "originalUrl": "https://www.microbe.ru/sveden/education/",
-      "discoveredOnCaptureIds": [],
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-08"
+      ],
       "relation": "unresolved",
       "materialId": null,
       "assetId": null,
@@ -1626,13 +1736,21 @@
           "sourceUrl": "https://www.microbe.ru/sveden/education/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-02-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24T16:51:02.143Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
         }
       ]
     },
     {
       "id": "ADDR-056",
       "originalUrl": "https://www.microbe.ru/sveden/employees/",
-      "discoveredOnCaptureIds": [],
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-08"
+      ],
       "relation": "unresolved",
       "materialId": null,
       "assetId": null,
@@ -1650,13 +1768,21 @@
           "sourceUrl": "https://www.microbe.ru/sveden/employees/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-02-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24T16:51:02.143Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
         }
       ]
     },
     {
       "id": "ADDR-057",
       "originalUrl": "https://www.microbe.ru/sveden/grants",
-      "discoveredOnCaptureIds": [],
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-08"
+      ],
       "relation": "unresolved",
       "materialId": null,
       "assetId": null,
@@ -1674,13 +1800,21 @@
           "sourceUrl": "https://www.microbe.ru/sveden/grants",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-02-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24T16:51:02.143Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
         }
       ]
     },
     {
       "id": "ADDR-058",
       "originalUrl": "https://www.microbe.ru/sveden/inter/",
-      "discoveredOnCaptureIds": [],
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-08"
+      ],
       "relation": "unresolved",
       "materialId": null,
       "assetId": null,
@@ -1698,13 +1832,21 @@
           "sourceUrl": "https://www.microbe.ru/sveden/inter/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-02-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24T16:51:02.143Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
         }
       ]
     },
     {
       "id": "ADDR-059",
       "originalUrl": "https://www.microbe.ru/sveden/objects/",
-      "discoveredOnCaptureIds": [],
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-08"
+      ],
       "relation": "unresolved",
       "materialId": null,
       "assetId": null,
@@ -1722,13 +1864,21 @@
           "sourceUrl": "https://www.microbe.ru/sveden/objects/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-02-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24T16:51:02.143Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
         }
       ]
     },
     {
       "id": "ADDR-060",
       "originalUrl": "https://www.microbe.ru/sveden/ovz",
-      "discoveredOnCaptureIds": [],
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-08"
+      ],
       "relation": "unresolved",
       "materialId": null,
       "assetId": null,
@@ -1746,13 +1896,21 @@
           "sourceUrl": "https://www.microbe.ru/sveden/ovz",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-02-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24T16:51:02.143Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
         }
       ]
     },
     {
       "id": "ADDR-061",
       "originalUrl": "https://www.microbe.ru/sveden/struct/",
-      "discoveredOnCaptureIds": [],
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-08"
+      ],
       "relation": "unresolved",
       "materialId": null,
       "assetId": null,
@@ -1770,13 +1928,21 @@
           "sourceUrl": "https://www.microbe.ru/sveden/struct/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-02-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24T16:51:02.143Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
         }
       ]
     },
     {
       "id": "ADDR-062",
       "originalUrl": "https://www.microbe.ru/sveden/sveden/paid_edu",
-      "discoveredOnCaptureIds": [],
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-08"
+      ],
       "relation": "unresolved",
       "materialId": null,
       "assetId": null,
@@ -1794,13 +1960,21 @@
           "sourceUrl": "https://www.microbe.ru/sveden/sveden/paid_edu",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-02-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24T16:51:02.143Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
         }
       ]
     },
     {
       "id": "ADDR-063",
       "originalUrl": "https://www.microbe.ru/sveden/vacant",
-      "discoveredOnCaptureIds": [],
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-08"
+      ],
       "relation": "unresolved",
       "materialId": null,
       "assetId": null,
@@ -1818,13 +1992,21 @@
           "sourceUrl": "https://www.microbe.ru/sveden/vacant",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-02-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24T16:51:02.143Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
         }
       ]
     },
     {
       "id": "ADDR-064",
       "originalUrl": "https://www.microbe.ru/update/",
-      "discoveredOnCaptureIds": [],
+      "discoveredOnCaptureIds": [
+        "legacy-point-home-20261224"
+      ],
       "relation": "unresolved",
       "materialId": null,
       "assetId": null,
@@ -1842,6 +2024,12 @@
           "sourceUrl": "https://www.microbe.ru/update/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-01-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
         }
       ]
     },
@@ -1916,9 +2104,849 @@
           "evidenceRef": "docs/content-migration/batch-02-report.md"
         }
       ]
+    },
+    {
+      "id": "ADDR-068",
+      "originalUrl": "https://www.microbe.ru/news/20261224/",
+      "discoveredOnCaptureIds": [
+        "legacy-point-home-20261224",
+        "legacy-batch-01-21"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-069",
+      "originalUrl": "https://www.microbe.ru/news/20261221/",
+      "discoveredOnCaptureIds": [
+        "legacy-point-home-20261224",
+        "legacy-batch-01-21"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-070",
+      "originalUrl": "https://www.microbe.ru/news/20261211/",
+      "discoveredOnCaptureIds": [
+        "legacy-point-home-20261224",
+        "legacy-batch-01-21"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-071",
+      "originalUrl": "https://www.microbe.ru/disser/dissert/",
+      "discoveredOnCaptureIds": [
+        "legacy-point-home-20261224"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-072",
+      "originalUrl": "https://www.microbe.ru/news/20261208/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-21"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-073",
+      "originalUrl": "https://www.microbe.ru/news/20260930/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-21"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-074",
+      "originalUrl": "https://www.microbe.ru/news/260924_1/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-21"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-075",
+      "originalUrl": "https://www.microbe.ru/news/260924_2/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-21"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-076",
+      "originalUrl": "https://www.microbe.ru/news/ob_otkry/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-21"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-077",
+      "originalUrl": "https://www.microbe.ru/news/20260910/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-21"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-078",
+      "originalUrl": "https://www.microbe.ru/news/20260902/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-21"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-079",
+      "originalUrl": "https://www.microbe.ru/news/20260831/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-21"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-080",
+      "originalUrl": "https://www.microbe.ru/news/20260821/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-21"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-081",
+      "originalUrl": "https://www.microbe.ru/news/20260803/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-21"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-082",
+      "originalUrl": "https://www.microbe.ru/news/20260730/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-21"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-083",
+      "originalUrl": "https://www.microbe.ru/news/20260713/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-21"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-084",
+      "originalUrl": "https://www.microbe.ru/news/20260710/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-21"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-085",
+      "originalUrl": "https://www.microbe.ru/news/20260702/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-21"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-086",
+      "originalUrl": "https://www.microbe.ru/news/page3/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-21"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-087",
+      "originalUrl": "https://www.microbe.ru/news/page4/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-21"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-088",
+      "originalUrl": "https://www.microbe.ru/news/page5/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-21"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-089",
+      "originalUrl": "https://www.microbe.ru/news/page6/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-21"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-090",
+      "originalUrl": "https://www.microbe.ru/news/page7/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-21"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-091",
+      "originalUrl": "https://www.microbe.ru/news/page8/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-21"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-092",
+      "originalUrl": "https://www.microbe.ru/news/page9/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-21"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-093",
+      "originalUrl": "https://www.microbe.ru/news/page10/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-21"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/news/",
+          "retrievedAt": "2026-12-24T16:51:42.535Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-094",
+      "originalUrl": "https://www.microbe.ru/files/9_poloj_sp_DPO_n.pdf",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-08"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24T16:51:02.143Z",
+          "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        }
+      ]
     }
   ],
-  "captures": [],
+  "captures": [
+    {
+      "id": "legacy-point-home-20261224",
+      "addressId": "ADDR-001",
+      "batchId": null,
+      "provenanceKind": "historical-local-point",
+      "sourceRecordRef": ".migration/point-imports/legacy-point-home-20261224/metadata.json",
+      "retrievedAtPrecision": "day",
+      "requestedUrl": "https://www.microbe.ru/",
+      "finalUrl": "https://www.microbe.ru/",
+      "retrievedAt": "2026-12-24",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=cp1251",
+      "declaredCharset": "cp1251",
+      "representation": "browser-decoded-utf8",
+      "localEvidencePath": ".migration/point-imports/legacy-point-home-20261224/source.utf8.html",
+      "evidenceSize": 11690,
+      "evidenceSha256": "fd5e4d65700a6984badf33ed4939d826310e8641e5674e49eedee396ced753d9",
+      "readMethod": "Historical CDP browser-decoded text; offline local copy",
+      "verificationScope": "Decoded text equals the saved report body. SHA-256 identifies current local bytes, not original cp1251 bytes or a retrieval-time digest. Precise retrieval time, complete material review, canonical Batch mapping and M2 are not established.",
+      "transportState": "received",
+      "decodeState": "decoded",
+      "issueIds": [],
+      "discoveredAddressIds": [
+        "ADDR-068",
+        "ADDR-069",
+        "ADDR-070",
+        "ADDR-033",
+        "ADDR-071",
+        "ADDR-043",
+        "ADDR-064"
+      ],
+      "linkExtractionState": "pending"
+    },
+    {
+      "id": "legacy-batch-01-21",
+      "addressId": "ADDR-033",
+      "batchId": "batch-01",
+      "requestedUrl": "https://www.microbe.ru/news/",
+      "finalUrl": "https://www.microbe.ru/news/",
+      "retrievedAt": "2026-12-24T16:51:42.535Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=cp1251",
+      "declaredCharset": "cp1251",
+      "representation": "http-decoded-bytes",
+      "localEvidencePath": ".migration/snapshots/legacy-batch-01-21/body.bin",
+      "evidenceSize": 15148,
+      "evidenceSha256": "4419031a05126127e990194ff1a7fb860c689bc540c77f12f581d4cbc65133a5",
+      "readMethod": "Historical CDP response stream; offline Temp adoption",
+      "verificationScope": "Local body/UTF-8 pair and reported size/status verified. Hash computed at adoption, no retrieval-time hash. finalUrl follows the historical fixed request/no-redirect report. M2 browser-wide byte boundary and complete material content not established.",
+      "transportState": "received",
+      "decodeState": "decoded",
+      "issueIds": [],
+      "discoveredAddressIds": [
+        "ADDR-068",
+        "ADDR-069",
+        "ADDR-070",
+        "ADDR-072",
+        "ADDR-035",
+        "ADDR-036",
+        "ADDR-034",
+        "ADDR-073",
+        "ADDR-074",
+        "ADDR-075",
+        "ADDR-076",
+        "ADDR-077",
+        "ADDR-078",
+        "ADDR-079",
+        "ADDR-080",
+        "ADDR-081",
+        "ADDR-082",
+        "ADDR-083",
+        "ADDR-084",
+        "ADDR-085",
+        "ADDR-037",
+        "ADDR-039",
+        "ADDR-086",
+        "ADDR-087",
+        "ADDR-088",
+        "ADDR-089",
+        "ADDR-090",
+        "ADDR-091",
+        "ADDR-092",
+        "ADDR-093",
+        "ADDR-038"
+      ],
+      "linkExtractionState": "pending"
+    },
+    {
+      "id": "article-261111-20261226-once-1",
+      "addressId": "ADDR-035",
+      "batchId": "article-261111-20261226-once",
+      "requestedUrl": "https://www.microbe.ru/news/261111_1/",
+      "finalUrl": "https://www.microbe.ru/news/261111_1/",
+      "retrievedAt": "2026-12-25T20:47:32.584Z",
+      "httpStatus": 200,
+      "contentType": "text/html",
+      "declaredCharset": "cp1251",
+      "representation": "http-decoded-bytes",
+      "localEvidencePath": ".migration/snapshots/article-261111-20261226-once-1/body.bin",
+      "evidenceSize": 7930,
+      "evidenceSha256": "d05f83fdcaf12aa567093ed6418ee9224ff89787636d10405e86db9c2b68cab4",
+      "readMethod": "Yandex CDP Fetch response stream; accepted one-page application-byte exception",
+      "verificationScope": "Exact application-delivered HTTP-decoded bytes; successful EOF/HTTP200 and owned cleanup. Internal browser/network-wide byte limit not guaranteed under the explicitly approved exception. Not scientific/content/rights review.",
+      "transportState": "received",
+      "decodeState": "decoded",
+      "issueIds": [],
+      "discoveredAddressIds": [],
+      "linkExtractionState": "pending"
+    },
+    {
+      "id": "legacy-batch-01-01",
+      "addressId": "ADDR-004",
+      "batchId": "batch-01",
+      "requestedUrl": "https://www.microbe.ru/about/",
+      "finalUrl": "https://www.microbe.ru/about/",
+      "retrievedAt": "2026-12-24T16:50:40.397Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=cp1251",
+      "declaredCharset": "cp1251",
+      "representation": "http-decoded-bytes",
+      "localEvidencePath": ".migration/snapshots/legacy-batch-01-01/body.bin",
+      "evidenceSize": 21292,
+      "evidenceSha256": "529849c05c04a1f06339945d96f006cd4fc56cb5125bf6d9e3dcf4c838d3a982",
+      "readMethod": "Historical CDP response stream; offline Temp adoption",
+      "verificationScope": "Local body/UTF-8 pair and reported size/status verified. Hash computed at adoption, no retrieval-time hash. finalUrl follows the historical fixed request/no-redirect report. M2 browser-wide byte boundary and complete material content not established.",
+      "transportState": "received",
+      "decodeState": "decoded",
+      "issueIds": [],
+      "discoveredAddressIds": [],
+      "linkExtractionState": "pending"
+    },
+    {
+      "id": "legacy-batch-01-08",
+      "addressId": "ADDR-050",
+      "batchId": "batch-01",
+      "requestedUrl": "https://www.microbe.ru/sveden/",
+      "finalUrl": "https://www.microbe.ru/sveden/",
+      "retrievedAt": "2026-12-24T16:51:02.143Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=cp1251",
+      "declaredCharset": "cp1251",
+      "representation": "http-decoded-bytes",
+      "localEvidencePath": ".migration/snapshots/legacy-batch-01-08/body.bin",
+      "evidenceSize": 9807,
+      "evidenceSha256": "38f5a37861e3c34d11a2a58b4fda8a4f674b57d8231266393fa7972d0b448923",
+      "readMethod": "Historical CDP response stream; offline Temp adoption",
+      "verificationScope": "Local body/UTF-8 pair and reported size/status verified. Hash computed at adoption, no retrieval-time hash. finalUrl follows the historical fixed request/no-redirect report. M2 browser-wide byte boundary and complete material content not established.",
+      "transportState": "received",
+      "decodeState": "decoded",
+      "issueIds": [],
+      "discoveredAddressIds": [
+        "ADDR-011",
+        "ADDR-094",
+        "ADDR-052",
+        "ADDR-061",
+        "ADDR-053",
+        "ADDR-055",
+        "ADDR-002",
+        "ADDR-054",
+        "ADDR-056",
+        "ADDR-059",
+        "ADDR-057",
+        "ADDR-062",
+        "ADDR-051",
+        "ADDR-063",
+        "ADDR-060",
+        "ADDR-058"
+      ],
+      "linkExtractionState": "pending"
+    }
+  ],
   "assets": [
     {
       "id": "DOC-001",
@@ -1980,7 +3008,736 @@
   ],
   "archivePages": [],
   "archiveEntries": [],
-  "uses": [],
+  "uses": [
+    {
+      "id": "use-home-1",
+      "materialId": "home",
+      "targetId": "https://www.microbe.ru/news/20261224/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-point-home-20261224",
+      "originalHref": "/news/20261224/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Вторые Российско-Вьетнамские учения по вопросам биологической безопасности и оперативного реагирования",
+      "contentId": "link-home-001",
+      "state": "verified"
+    },
+    {
+      "id": "use-home-2",
+      "materialId": "home",
+      "targetId": "https://www.microbe.ru/news/20261221/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-point-home-20261224",
+      "originalHref": "/news/20261221/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "О завершении III Российско-Венесуэльских учений команд быстрого реагирования и курсов повышения квалификации",
+      "contentId": "link-home-002",
+      "state": "verified"
+    },
+    {
+      "id": "use-home-3",
+      "materialId": "home",
+      "targetId": "https://www.microbe.ru/news/20261211/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-point-home-20261224",
+      "originalHref": "/news/20261211/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Памяти Галины Александровны Ерошенко (15.03.1955-10.12.2026)",
+      "contentId": "link-home-003",
+      "state": "verified"
+    },
+    {
+      "id": "use-home-4",
+      "materialId": "home",
+      "targetId": "news",
+      "targetKind": "material",
+      "sourceCaptureId": "legacy-point-home-20261224",
+      "originalHref": "/news/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Архив новостей",
+      "contentId": "link-home-004",
+      "state": "verified"
+    },
+    {
+      "id": "use-home-5",
+      "materialId": "home",
+      "targetId": "https://www.microbe.ru/disser/dissert/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-point-home-20261224",
+      "originalHref": "/disser/dissert/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Диссертации, поступившие в диссертационный совет 64.1.006.01",
+      "contentId": "link-home-005",
+      "state": "verified"
+    },
+    {
+      "id": "use-home-6",
+      "materialId": "home",
+      "targetId": "https://www.microbe.ru/disser/dissert/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-point-home-20261224",
+      "originalHref": "/disser/dissert/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Диссертации, поступившие в диссертационный совет 64.1.006.01",
+      "contentId": "link-home-006",
+      "state": "verified"
+    },
+    {
+      "id": "use-home-7",
+      "materialId": "home",
+      "targetId": "https://www.microbe.ru/npd/opisnie_/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-point-home-20261224",
+      "originalHref": "/npd/opisnie_/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Научно-производственная деятельность. Описание препаратов",
+      "contentId": "link-home-007",
+      "state": "verified"
+    },
+    {
+      "id": "use-home-8",
+      "materialId": "home",
+      "targetId": "https://www.microbe.ru/update/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-point-home-20261224",
+      "originalHref": "/update/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Архив обновлений",
+      "contentId": "link-home-008",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-1",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/20261224/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/20261224/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Вторые Российско-Вьетнамские учения по вопросам биологической безопасности и оперативного реагирования",
+      "contentId": "link-news-001",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-2",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/20261221/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/20261221/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "О завершении III Российско-Венесуэльских учений команд быстрого реагирования и курсов повышения квалификации",
+      "contentId": "link-news-002",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-3",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/20261211/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/20261211/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Памяти Галины Александровны Ерошенко (15.03.1955-10.12.2026)",
+      "contentId": "link-news-003",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-4",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/20261208/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/20261208/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Об участии в VII Международной научно-практической конференции по вопросам противодействия инфекционным заболеваниям",
+      "contentId": "link-news-004",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-5",
+      "materialId": "news",
+      "targetId": "news-kyrgyzstan",
+      "targetKind": "material",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/261111_1/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "О курсах повышения квалификации в Кыргызской Республике",
+      "contentId": "link-news-005",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-6",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/261111_2/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/261111_2/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "О курсах повышения квалификации в Республике Таджикистан",
+      "contentId": "link-news-006",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-7",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/20261012/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/20261012/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Об участии специалистов института в совместном эпизоотологическом обследовании Кызылкумского пустынного очага чумы в Республике Узбекистан",
+      "contentId": "link-news-007",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-8",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/20260930/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/20260930/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "О командировке в Кыргызскую Республику",
+      "contentId": "link-news-008",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-9",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/260924_1/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/260924_1/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Об участии сотрудника института «Микроб» в международном конгрессе в Республике Казахстан",
+      "contentId": "link-news-009",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-10",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/260924_2/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/260924_2/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Сотрудники института провели курсы повышения квалификации в Гвинее",
+      "contentId": "link-news-010",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-11",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/ob_otkry/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/ob_otkry/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Об открытии «Класса Роспотребнадзора» в Школе №2 с углубленным изучением отдельных предметов им. В.П. Тихонова",
+      "contentId": "link-news-011",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-12",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/20260910/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/20260910/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "О проведении IV школы молодых учёных «Волжский ветерок»",
+      "contentId": "link-news-012",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-13",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/20260902/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/20260902/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Сотрудники института «Микроб» приняли участие в совместных китайско-российских учениях",
+      "contentId": "link-news-013",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-14",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/20260831/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/20260831/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "В Саратове прошли Международные учения команд быстрого реагирования",
+      "contentId": "link-news-014",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-15",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/20260821/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/20260821/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "О проведении обучающего семинара для специалистов, задействованных во Всемирном фестивале молодежи",
+      "contentId": "link-news-015",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-16",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/20260803/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/20260803/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "О международных тренировочных учениях в Республике Кыргызстан",
+      "contentId": "link-news-016",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-17",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/20260730/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/20260730/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "О командировке сотрудников института в Венесуэлу",
+      "contentId": "link-news-017",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-18",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/20260713/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/20260713/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "О работе сотрудников института в Республике Уганда",
+      "contentId": "link-news-018",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-19",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/20260710/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/20260710/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "О завершении курсов повышения квалификации в Республике Намибия",
+      "contentId": "link-news-019",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-20",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/20260702/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/20260702/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Об участии сотрудников института в VI Всероссийской научно-практической конференции",
+      "contentId": "link-news-020",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-21",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/page1/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/page1/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "следующая",
+      "contentId": "link-news-021",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-22",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/page1/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/page1/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "1",
+      "contentId": "link-news-022",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-23",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/page2/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/page2/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "2",
+      "contentId": "link-news-023",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-24",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/page3/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/page3/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "3",
+      "contentId": "link-news-024",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-25",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/page4/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/page4/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "4",
+      "contentId": "link-news-025",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-26",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/page5/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/page5/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "5",
+      "contentId": "link-news-026",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-27",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/page6/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/page6/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "6",
+      "contentId": "link-news-027",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-28",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/page7/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/page7/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "7",
+      "contentId": "link-news-028",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-29",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/page8/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/page8/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "8",
+      "contentId": "link-news-029",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-30",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/page9/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/page9/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "9",
+      "contentId": "link-news-030",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-31",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/page10/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/page10/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "10",
+      "contentId": "link-news-031",
+      "state": "verified"
+    },
+    {
+      "id": "use-news-32",
+      "materialId": "news",
+      "targetId": "https://www.microbe.ru/news/page11/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-21",
+      "originalHref": "/news/page11/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "...",
+      "contentId": "link-news-032",
+      "state": "verified"
+    },
+    {
+      "id": "use-education-1",
+      "materialId": "education",
+      "targetId": "https://www.microbe.ru/files/Vipiska_License_educ_20may2025.pdf",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-08",
+      "originalHref": "/files/Vipiska_License_educ_20may2025.pdf",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Федеральной лицензии № 3074 от 26 июля 2022 года",
+      "contentId": "link-education-001",
+      "state": "verified"
+    },
+    {
+      "id": "use-education-2",
+      "materialId": "education",
+      "targetId": "https://www.microbe.ru/files/9_poloj_sp_DPO_n.pdf",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-08",
+      "originalHref": "/files/9_poloj_sp_DPO_n.pdf",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Положению о подготовке специалистов",
+      "contentId": "link-education-002",
+      "state": "verified"
+    },
+    {
+      "id": "use-education-3",
+      "materialId": "education",
+      "targetId": "https://www.microbe.ru/sveden/common/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-08",
+      "originalHref": "/sveden/common/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Основные сведения",
+      "contentId": "link-education-003",
+      "state": "verified"
+    },
+    {
+      "id": "use-education-4",
+      "materialId": "education",
+      "targetId": "https://www.microbe.ru/sveden/struct/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-08",
+      "originalHref": "/sveden/struct/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Структура и органы управления",
+      "contentId": "link-education-004",
+      "state": "verified"
+    },
+    {
+      "id": "use-education-5",
+      "materialId": "education",
+      "targetId": "https://www.microbe.ru/sveden/document/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-08",
+      "originalHref": "/sveden/document/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Документы",
+      "contentId": "link-education-005",
+      "state": "verified"
+    },
+    {
+      "id": "use-education-6",
+      "materialId": "education",
+      "targetId": "https://www.microbe.ru/sveden/education/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-08",
+      "originalHref": "/sveden/education/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Дополнительное профессиональное образование",
+      "contentId": "link-education-006",
+      "state": "verified"
+    },
+    {
+      "id": "use-education-7",
+      "materialId": "education",
+      "targetId": "https://www.microbe.ru/abitur/aspirant/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-08",
+      "originalHref": "/abitur/aspirant/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Аспирантура",
+      "contentId": "link-education-007",
+      "state": "verified"
+    },
+    {
+      "id": "use-education-8",
+      "materialId": "education",
+      "targetId": "https://www.microbe.ru/sveden/eduStand/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-08",
+      "originalHref": "/sveden/eduStand/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Образовательные стандарты",
+      "contentId": "link-education-008",
+      "state": "verified"
+    },
+    {
+      "id": "use-education-9",
+      "materialId": "education",
+      "targetId": "https://www.microbe.ru/sveden/employees/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-08",
+      "originalHref": "/sveden/employees/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Руководство. Педагогический (научно-педагогический) состав",
+      "contentId": "link-education-009",
+      "state": "verified"
+    },
+    {
+      "id": "use-education-10",
+      "materialId": "education",
+      "targetId": "https://www.microbe.ru/sveden/objects/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-08",
+      "originalHref": "/sveden/objects/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Материально-техническое обеспечение и оснащенность образовательного процесса",
+      "contentId": "link-education-010",
+      "state": "verified"
+    },
+    {
+      "id": "use-education-11",
+      "materialId": "education",
+      "targetId": "https://www.microbe.ru/sveden/grants",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-08",
+      "originalHref": "/sveden/grants",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Стипендии и меры поддержки обучающихся",
+      "contentId": "link-education-011",
+      "state": "verified"
+    },
+    {
+      "id": "use-education-12",
+      "materialId": "education",
+      "targetId": "https://www.microbe.ru/sveden/sveden/paid_edu",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-08",
+      "originalHref": "sveden/paid_edu",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Платные образовательные услуги",
+      "contentId": "link-education-012",
+      "state": "verified"
+    },
+    {
+      "id": "use-education-13",
+      "materialId": "education",
+      "targetId": "https://www.microbe.ru/sveden/budget",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-08",
+      "originalHref": "/sveden/budget",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Финансово-хозяйственная деятельность",
+      "contentId": "link-education-013",
+      "state": "verified"
+    },
+    {
+      "id": "use-education-14",
+      "materialId": "education",
+      "targetId": "https://www.microbe.ru/sveden/vacant",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-08",
+      "originalHref": "/sveden/vacant",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Вакантные места для приема (перевода) обучающихся",
+      "contentId": "link-education-014",
+      "state": "verified"
+    },
+    {
+      "id": "use-education-15",
+      "materialId": "education",
+      "targetId": "https://www.microbe.ru/sveden/ovz",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-08",
+      "originalHref": "/sveden/ovz",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Доступная среда",
+      "contentId": "link-education-015",
+      "state": "verified"
+    },
+    {
+      "id": "use-education-16",
+      "materialId": "education",
+      "targetId": "https://www.microbe.ru/sveden/inter/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-08",
+      "originalHref": "/sveden/inter/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Международное сотрудничество",
+      "contentId": "link-education-016",
+      "state": "verified"
+    }
+  ],
   "issues": [
     {
       "id": "discovery-pending",
@@ -2002,7 +3759,7 @@
       "id": "evidence-not-imported",
       "objectKind": "snapshot",
       "objectId": "initial-002",
-      "reason": "Полные тела и протоколы из Temp не копировались в .migration. Наблюдения из отчётов не являются Capture; даты старых чтений сохранены в Address.observations, attemptIds пока не импортированы.",
+      "reason": "В канонический состав внесены пять сохранённых источников первой проверенной порции. Остальные приватные копии ещё не включены; полная сверка происхождения и извлечение графа всех ссылок остаются открытыми. Историческая точечная главная имеет отдельно описанные ограничения происхождения, не фиктивный Batch.",
       "state": "open",
       "decisionOwnerRole": "пользователь и ассистент",
       "decisionRef": null,
@@ -2017,7 +3774,7 @@
       "id": "content-pending",
       "objectKind": "snapshot",
       "objectId": "initial-002",
-      "reason": "Пять прежних страниц содержат демонстрационные сокращения; новый полный состав body ещё не подготовлен и не проверен.",
+      "reason": "Пять материалов проверены для отдельного предварительного показа: один полный основной текст и четыре явно неполных представления. Остальные материалы, баннеры, иллюстрация статьи, подразделы и документы ещё переносятся. Полнота всего сайта не подтверждена.",
       "state": "open",
       "decisionOwnerRole": "пользователь и ассистент",
       "decisionRef": null,
@@ -2146,9 +3903,40 @@
       "minIntervalMs": 3000,
       "allowRedirects": false,
       "state": "completed",
-      "attemptIds": [],
+      "attemptIds": [
+        "legacy-batch-01-01",
+        "legacy-batch-01-02",
+        "legacy-batch-01-03",
+        "legacy-batch-01-04",
+        "legacy-batch-01-05",
+        "legacy-batch-01-06",
+        "legacy-batch-01-07",
+        "legacy-batch-01-08",
+        "legacy-batch-01-09",
+        "legacy-batch-01-10",
+        "legacy-batch-01-11",
+        "legacy-batch-01-12",
+        "legacy-batch-01-13",
+        "legacy-batch-01-14",
+        "legacy-batch-01-15",
+        "legacy-batch-01-16",
+        "legacy-batch-01-17",
+        "legacy-batch-01-18",
+        "legacy-batch-01-19",
+        "legacy-batch-01-20",
+        "legacy-batch-01-21",
+        "legacy-batch-01-22",
+        "legacy-batch-01-23",
+        "legacy-batch-01-24",
+        "legacy-batch-01-25",
+        "legacy-batch-01-26",
+        "legacy-batch-01-27",
+        "legacy-batch-01-28",
+        "legacy-batch-01-29",
+        "legacy-batch-01-30"
+      ],
       "stopReason": null,
-      "reportPath": "docs/content-migration/batch-01-report.md"
+      "reportPath": ".migration/legacy-imports/batch-01/report.json"
     },
     {
       "id": "batch-02",
@@ -2200,6 +3988,30 @@
       "attemptIds": [],
       "stopReason": null,
       "reportPath": "docs/content-migration/batch-02-report.md"
+    },
+    {
+      "id": "article-261111-20261226-once",
+      "approvalRef": "docs/content-migration/article-once-20261226.md",
+      "approvedAt": "2026-12-25T20:47:31.546Z",
+      "sourceOrigins": [
+        "https://www.microbe.ru"
+      ],
+      "seedAddressIds": [
+        "ADDR-035"
+      ],
+      "allowedKinds": [
+        "html"
+      ],
+      "maxRequests": 1,
+      "maxBodyBytes": 1048576,
+      "minIntervalMs": 3000,
+      "allowRedirects": false,
+      "state": "completed",
+      "attemptIds": [
+        "article-261111-20261226-once-1"
+      ],
+      "stopReason": null,
+      "reportPath": ".migration/batches/article-261111-20261226-once/report.json"
     }
   ],
   "discovery": {
@@ -2272,7 +4084,13 @@
       "ADDR-066",
       "ADDR-067"
     ],
-    "visitedCaptureIds": [],
+    "visitedCaptureIds": [
+      "legacy-point-home-20261224",
+      "legacy-batch-01-21",
+      "article-261111-20261226-once-1",
+      "legacy-batch-01-01",
+      "legacy-batch-01-08"
+    ],
     "frontierAddressIds": [
       "ADDR-001",
       "ADDR-002",
@@ -2340,13 +4158,40 @@
       "ADDR-064",
       "ADDR-065",
       "ADDR-066",
-      "ADDR-067"
+      "ADDR-067",
+      "ADDR-068",
+      "ADDR-069",
+      "ADDR-070",
+      "ADDR-071",
+      "ADDR-072",
+      "ADDR-073",
+      "ADDR-074",
+      "ADDR-075",
+      "ADDR-076",
+      "ADDR-077",
+      "ADDR-078",
+      "ADDR-079",
+      "ADDR-080",
+      "ADDR-081",
+      "ADDR-082",
+      "ADDR-083",
+      "ADDR-084",
+      "ADDR-085",
+      "ADDR-086",
+      "ADDR-087",
+      "ADDR-088",
+      "ADDR-089",
+      "ADDR-090",
+      "ADDR-091",
+      "ADDR-092",
+      "ADDR-093",
+      "ADDR-094"
     ],
     "classifiedAddressIds": [
       "ADDR-001",
+      "ADDR-004",
       "ADDR-033",
       "ADDR-035",
-      "ADDR-004",
       "ADDR-050"
     ],
     "closedArchiveIds": [],
