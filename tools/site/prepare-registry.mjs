@@ -9,12 +9,11 @@ import { reviewedFragment } from './fragment.mjs';
 import { safeRelativePath, readBoundedFile } from '../migration/files.mjs';
 import { renderSectionNavigation } from './sections.mjs';
 import { renderArchiveReturns } from './archives.mjs';
+import { isLocalAssetFormat } from './assets.mjs';
 
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const RELATIVE = (from, to) => { const path = posix.relative(posix.dirname(from), to); return path.startsWith('../') ? path : './' + (path || posix.basename(to)); };
 const PRIMARY = ['home', 'news', 'about', 'education'];
-const IMAGE_FORMATS = new Set(['png', 'jpg', 'jpeg', 'webp']);
-const DOCUMENT_FORMATS = new Set(['pdf', 'doc', 'docx', 'odt', 'rtf', 'xls', 'xlsx', 'ods']);
 const RESERVED_IDS = new Set(['main', 'institute-identity', 'navigation-links']);
 
 export function prepareRegistrySite({ projectRoot = PROJECT_ROOT, mode = 'release' } = {}) {
@@ -39,8 +38,7 @@ export function prepareRegistrySite({ projectRoot = PROJECT_ROOT, mode = 'releas
     const asset = maps.assets.get(id);
     assert.ok(asset && asset.rightsState === 'allowed' && asset.transferState === 'verified', 'prepare registry: Asset not approved/verified');
     assert.ok(['document', 'image'].includes(asset.kind), 'prepare registry: executable/media/unknown Asset not supported');
-    const formats = asset.kind === 'image' ? IMAGE_FORMATS : DOCUMENT_FORMATS;
-    assert.ok(formats.has(asset.format.toLowerCase()), 'prepare registry: unsupported Asset format');
+    assert.ok(isLocalAssetFormat(asset.kind, asset.format), 'prepare registry: unsupported Asset format');
     safeRelativePath(asset.approvedPath);
     assert.ok(asset.approvedPath.startsWith('src/content/site/assets/'), 'prepare registry: approved Asset path');
     assert.equal(posix.extname(asset.approvedPath).slice(1).toLowerCase(), asset.format.toLowerCase(), 'prepare registry: Asset extension mismatch');

@@ -21,3 +21,21 @@ test('report: missing evidence and forged completeness do not produce a success 
 test('report CLI: no publishing/overwriting/complete flags',()=>{
   assert.equal(parseReportArgs([]),'json');for(const a of [['--complete'],['--output=dist/index.html'],['--mode=release'],['--publish']])assert.throws(()=>parseReportArgs(a),/report/);
 });
+
+test('report: blocked registered file has zero local byte checks, no invented copy',()=>{
+  const f=fixture(),r=f.report();assert.equal(r.counts.assets.total,1);assert.equal(r.counts.assets.localBytesChecked,0);
+  assert.equal(r.counts.assets.verifiedWithoutByteRead,0);assert.equal(r.validation.registeredAssetMetadataChecked,true);
+  assert.equal(r.validation.bodyContentChecked,false);assert.equal(r.validation.browserChecked,false);assert.equal(r.validation.releaseAllowed,false);
+});
+
+test('report: separate registered copies are counted without merging equal-byte revisions',()=>{
+  const f=fixture();f.addAsset({id:'synthetic-first'});f.addAsset({id:'synthetic-second'});
+  const before=JSON.stringify(f.registry),r=f.report();assert.equal(r.counts.assets.total,3);assert.equal(r.counts.assets.localBytesChecked,2);
+  assert.equal(r.blockers.assetsNotVerified,1);assert.equal(r.claim,'incomplete');assert.equal(JSON.stringify(f.registry),before);
+  const output=JSON.stringify(r);assert.ok(!output.includes('approvedPath')&&!output.includes('localEvidencePath')&&!output.includes('Synthetic local asset'));
+});
+
+test('report: wrong file metadata cannot pass a registry-only check',()=>{
+  const f=fixture(),a=f.addAsset();a.asset.byteSize++;
+  assert.throws(f.report,/Asset/);
+});

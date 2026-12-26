@@ -1,13 +1,17 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { PROJECT_ROOT, readProjectFile, assertRuntime } from './prepare.mjs';
+import { PROJECT_ROOT, assertRuntime } from './prepare.mjs';
+import { readBoundedFile, safeRelativePath } from '../migration/files.mjs';
 import { assertPagePath } from './render.mjs';
 import { validateSections } from './sections.mjs';
 import { validateArchives } from './archives.mjs';
+import { validateAssets } from './assets.mjs';
 
 const COLLECTIONS = ['sections', 'materials', 'addresses', 'captures', 'assets', 'archives', 'archivePages', 'archiveEntries', 'uses', 'issues', 'batches'];
 const OBJECTS = { section: 'sections', material: 'materials', address: 'addresses', capture: 'captures', asset: 'assets',
   archive: 'archives', archivePage: 'archivePages', archiveEntry: 'archiveEntries', use: 'uses', batch: 'batches' };
+const MATERIAL_FIELDS = 'id kind title sectionId targetPath bodyPath publishedAt sourceOrder primaryAddressId sourceAddressIds captureIds assetIds revisionLabel contentState contentExtent processingNotes reviewedAt reviewEvidenceRefs issueIds'.split(' ').sort();
+const USE_FIELDS = 'id materialId targetId targetKind sourceCaptureId originalHref originalFragment targetFragment label contentId state'.split(' ').sort();
 const REFERENCES = {
   sections: { parentId: 'sections?', landingMaterialId: 'materials?', sourceAddressIds: 'addresses[]', childrenOrder: 'sections[]', issueIds: 'issues[]' },
   materials: { sectionId: 'sections', primaryAddressId: 'addresses', sourceAddressIds: 'addresses[]', captureIds: 'captures[]', assetIds: 'assets[]', issueIds: 'issues[]' },
@@ -170,10 +174,41 @@ export function validateRegistry(data, { mode = 'release', readEvidence = null }
   }
   const targets = new Set();
   for (const material of data.materials) {
+    assert.deepEqual(Object.keys(material).sort(), MATERIAL_FIELDS, 'Material: missing or unknown fields');
+    text(material.title, 'Material.title');
+    assert.ok(!/[\u0000-\u001f\u007f-\u009f]/.test(material.title), 'Material.title: control character');
+    choice(material.kind, ['home', 'section', 'article', 'archive', 'reference'], 'Material.kind');
+    choice(material.contentState, ['metadata-only', 'draft', 'reviewed', 'blocked'], 'Material.contentState');
+    choice(material.contentExtent, ['full', 'excerpt'], 'Material.contentExtent');
+    if (material.publishedAt !== null) date(material.publishedAt, 'Material.publishedAt');
+    assert.ok(material.sourceOrder === null || (Number.isSafeInteger(material.sourceOrder) && material.sourceOrder >= 0), 'Material.sourceOrder');
+    if (material.revisionLabel !== null) text(material.revisionLabel, 'Material.revisionLabel');
+    assert.equal(typeof material.processingNotes, 'string', 'Material.processingNotes');
+    if (material.reviewedAt !== null) date(material.reviewedAt, 'Material.reviewedAt');
+    evidences(material.reviewEvidenceRefs, 'Material.reviewEvidenceRefs evidence');
     assert.ok(material.sourceAddressIds.includes(material.primaryAddressId), 'Material.primaryAddressId: primary address must be in sourceAddressIds');
     try { assertPagePath(material.targetPath); } catch { assert.fail('Material.targetPath: unsafe path'); }
     assert.ok(!targets.has(material.targetPath.toLowerCase()), 'Material.targetPath: duplicate');
     targets.add(material.targetPath.toLowerCase());
+    const primary = maps.addresses.get(material.primaryAddressId);
+    assert.ok(primary.relation === 'primary' && primary.materialId === material.id && primary.assetId === null, 'Material.primaryAddressId: exact primary ownership required');
+    if (material.bodyPath !== null) {
+      try { safeRelativePath(material.bodyPath); } catch { assert.fail('Material.bodyPath: unsafe path'); }
+      assert.ok(material.bodyPath.startsWith('src/content/site/bodies/') && material.bodyPath.endsWith('.html'), 'Material.bodyPath: canonical fragment path required');
+    }
+    if (material.contentState === 'metadata-only') assert.equal(material.bodyPath, null, 'Material.bodyPath: metadata-only cannot supply a body');
+    if (material.contentState === 'blocked') assert.ok(material.issueIds.some(id => maps.issues.get(id).state === 'open'), 'Material: blocked state requires a recorded open issue');
+    if (material.contentState === 'reviewed') {
+      assert.ok(material.bodyPath !== null, 'Material.bodyPath: reviewed body required');
+      assert.ok(material.reviewedAt !== null && material.reviewEvidenceRefs.length, 'Material.review: date and evidence required');
+      assert.ok(!material.issueIds.some(id => maps.issues.get(id).state === 'open'), 'Material: reviewed material has an open issue');
+      const captures = material.captureIds.map(id => maps.captures.get(id));
+      assert.ok(captures.length && captures.some(c => c.addressId === material.primaryAddressId), 'Material.captureIds: primary source capture required');
+      assert.ok(captures.every(c => c.transportState === 'received' && c.httpStatus === 200 && c.decodeState === 'decoded' &&
+        (c.complete === undefined || c.complete === true) && (c.bodyAccounting === undefined || c.bodyAccounting === 'exact') &&
+        (c.representation !== 'redacted' || material.contentExtent === 'excerpt') &&
+        !c.issueIds.some(id => maps.issues.get(id)?.state === 'open')), 'Material.captureIds: reviewed source capture required');
+    }
   }
   const verified = new Set(), missingEvidenceIds = [];
   for (const capture of data.captures) {
@@ -255,10 +290,51 @@ export function validateRegistry(data, { mode = 'release', readEvidence = null }
     evidence(proof.reviewEvidenceRef, 'Address.aliasEvidence: review evidence');
     if (readEvidence) assert.ok(verified.has(primary.id) && verified.has(alias.id), 'Address.aliasEvidence: both saved byte snapshots must be available');
   }
+  for (const material of data.materials) for (const id of material.captureIds) {
+    assert.ok(material.sourceAddressIds.includes(maps.captures.get(id).addressId), 'Material.captureIds: capture outside material sources');
+  }
   for (const use of data.uses) {
     choice(use.targetKind, ['material', 'asset', 'external'], 'Use.targetKind');
     if (use.targetKind === 'external') webUrl(use.targetId, 'Use.targetId');
     else reference(use.targetId, use.targetKind === 'material' ? 'materials' : 'assets', 'Use.targetId');
+  }
+  const assetChecks = validateAssets(data, { readEvidence });
+  const contentIds = new Map();
+  for (const use of data.uses) {
+    assert.deepEqual(Object.keys(use).sort(), USE_FIELDS, 'Use: missing or unknown fields');
+    choice(use.state, ['observed', 'resolved', 'verified', 'blocked'], 'Use.state');
+    text(use.label, 'Use.label');
+    assert.ok(!/[\u0000-\u001f\u007f-\u009f]/.test(use.label), 'Use.label: control character');
+    text(use.contentId, 'Use.contentId');
+    assert.ok(!/[\s"'<>`=]/u.test(use.contentId), 'Use.contentId: invalid page ID');
+    if (!contentIds.has(use.materialId)) contentIds.set(use.materialId, new Set());
+    const ids = contentIds.get(use.materialId);
+    assert.ok(!ids.has(use.contentId), 'Use.contentId: duplicate within material'); ids.add(use.contentId);
+    const material = maps.materials.get(use.materialId), source = maps.captures.get(use.sourceCaptureId);
+    assert.ok(material.captureIds.includes(source.id), 'Use: source capture outside material');
+    text(use.originalHref, 'Use.originalHref');
+    assert.ok(!/[\u0000-\u0020\\]/.test(use.originalHref), 'Use.originalHref: invalid original URL');
+    let original;
+    try { original = webUrl(new URL(use.originalHref, source.finalUrl).href, 'Use.originalHref'); }
+    catch { assert.fail('Use.originalHref: public HTTP(S) original required'); }
+    assert.equal(use.originalFragment, original.hash.slice(1) || null, 'Use.originalFragment: exact source fragment required');
+    if (use.targetFragment !== null) {
+      text(use.targetFragment, 'Use.targetFragment');
+      assert.ok(!/[\s"'<>`=\u0000-\u001f\u007f-\u009f]/u.test(use.targetFragment), 'Use.targetFragment: invalid local ID');
+    }
+    const ready = material.contentState === 'reviewed' || use.state === 'verified';
+    if (material.contentState === 'reviewed') assert.equal(use.state, 'verified', 'Use: reviewed material requires verified links');
+    if (use.targetKind === 'external') {
+      assert.equal(use.targetId, original.href, 'Use: exact external target required');
+      assert.equal(use.targetFragment, null, 'Use.targetFragment: no invented local external anchor');
+      if (ready) assert.equal(original.protocol, 'https:', 'Use: ready external link requires HTTPS');
+    } else if (use.targetKind === 'material' && ready) {
+      const target = maps.materials.get(use.targetId);
+      assert.equal(target.contentState, 'reviewed', 'Use: verified target material must be reviewed');
+      original.hash = '';
+      assert.ok(target.sourceAddressIds.some(id => maps.addresses.get(id).originalUrl === original.href), 'Use: original address does not belong to target material');
+      assert.ok(use.originalFragment === null || use.targetFragment !== null, 'Use.targetFragment: original anchor cannot be discarded');
+    }
   }
   const discovery = data.discovery;
   record(discovery, 'Discovery');
@@ -293,7 +369,7 @@ export function validateRegistry(data, { mode = 'release', readEvidence = null }
   return { stage: 'foundation', mode, claim: 'incomplete', evidenceFilesChecked: Boolean(readEvidence),
     counts: Object.fromEntries(COLLECTIONS.map((name) => [name, data[name].length])),
     frontier: discovery.frontierAddressIds.length, openIssues: discovery.pendingIssueIds.length,
-    verifiedCaptures: verified.size, missingEvidenceIds };
+    verifiedCaptures: verified.size, missingEvidenceIds, assetChecks };
 }
 
 export function parseCheckArgs(args) {
@@ -305,8 +381,9 @@ if (import.meta.main) {
   try {
     assertRuntime();
     const mode = parseCheckArgs(process.argv.slice(2));
-    const data = JSON.parse(readProjectFile(PROJECT_ROOT, 'src/content/site/registry.json').toString('utf8'));
-    console.log(JSON.stringify(validateRegistry(data, { mode, readEvidence: (path) => readProjectFile(PROJECT_ROOT, path) }), null, 2));
+    const read = path => readBoundedFile(PROJECT_ROOT, path, 32 * 1024 * 1024);
+    const data = JSON.parse(read('src/content/site/registry.json').toString('utf8'));
+    console.log(JSON.stringify(validateRegistry(data, { mode, readEvidence: read }), null, 2));
   } catch (error) {
     console.error(`Registry check failed: ${error.message}`);
     process.exitCode = 1;
