@@ -102,3 +102,60 @@
 }
 
 // От 48rem список видим независимо от aria-expanded; кнопка остаётся display:none.
+
+// Каталог рубрик функции 002: нативное раскрытие, без нового JS и фиктивных href.
+.section-directory,
+.section-context {
+  font-size: 1rem;
+  line-height: t.$line-height-body;
+
+  summary {
+    padding-block: t.$space-4;
+    color: t.$color-accent;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover,
+    &:active { text-decoration: underline; }
+  }
+
+  ul {
+    display: grid;
+    gap: t.$space-3;
+    margin-block: 0 t.$space-4;
+    padding-inline-start: t.$space-5;
+  }
+
+  li > ul { margin-block-start: t.$space-3; }
+  a[aria-current='page'] { font-weight: 700; }
+}
+
+.section-directory {
+  border-block-end: 1px solid t.$color-border;
+
+  &__notice,
+  &__status { color: t.$color-muted; }
+
+  &__notice { max-inline-size: t.$text-measure; }
+
+  &__groups { display: grid; gap: t.$space-6; padding-block-end: t.$space-5; }
+
+  &__direction {
+    min-inline-size: 0;
+    h2 { font-size: 1.125rem; line-height: t.$line-height-body; }
+  }
+
+  &__branch > summary { padding-block: t.$space-3; font-weight: 400; }
+}
+
+.registry-page-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: t.$space-6; }
+.section-context { min-inline-size: 0; align-self: start; padding: 0 t.$space-4; background-color: t.$color-page; }
+
+@media (min-width: t.$navigation-breakpoint) {
+  .section-directory__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .registry-page-layout--with-navigation { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+}
+
+.home-page > .registry-page-layout,
+.home-page > .section-parent { grid-column: 1 / -1; }
+.home-page > .registry-page-layout { grid-template-columns: minmax(0, 1fr); }

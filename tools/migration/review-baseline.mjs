@@ -32,13 +32,19 @@ function descendants(root, predicate) {
   visit(root); return found;
 }
 
-// Не общий автоматический approval. Пять изученных границ/рецептов; результат ещё
+// Не общий автоматический approval. Изученные границы/рецепты; результат ещё
 // сверяется с raw источником и повторным inert-разбором до назначения reviewed в registry.
 export function reviewBaselineSelection(parsed, { id, title, sourceUrl, publishedAt = null }) {
-  assert.ok(['home', 'news', 'news-kyrgyzstan', 'about', 'education'].includes(id), 'baseline review: known recipe required');
+  assert.ok(['home', 'news', 'news-kyrgyzstan', 'about', 'education', 'kns-root', 'kspp-root', 'consortium-root'].includes(id), 'baseline review: known recipe required');
   assert.ok(parsed?.root?.tag === 'td' && parsed.activeBodyNodes === 0 && !parsed.issues?.length, 'baseline review: unique inert source required');
   assert.ok(typeof title === 'string' && title.trim(), 'baseline review: title');
-  const root = parsed.root;
+  const originalRoot = parsed.root;
+  let root = originalRoot;
+  if (id === 'kns-root') {
+    const roster = root.children.findIndex(node => node.tag === 'table');
+    assert.ok(roster > 0, 'baseline review: explicit council roster boundary');
+    root = { ...root, children: root.children.slice(0, roster) };
+  }
   if (id === 'home') assert.ok((attrs(root).class ?? '').split(/\s+/).includes('main'), 'baseline review: home boundary');
   else assert.equal(attrs(root).id, 'Main_Text', 'baseline review: Main_Text boundary');
   let selected, expectedText, newsEntries = 0, layoutTablesConverted = 0;
@@ -127,11 +133,12 @@ export function reviewBaselineSelection(parsed, { id, title, sourceUrl, publishe
       selected = [ELEMENT('ul', entries, { class: 'news-list' }), ...pagination];
       assert.ok(newsEntries > 0, 'baseline review: nonempty news page');
     } else selected = selected.map(clean);
-    if (id === 'about') selected = selected.flatMap(node => {
+    if (['about','kns-root','kspp-root','consortium-root'].includes(id)) selected = selected.flatMap(node => {
       if (node.tag !== 'p' || !node.children.some(child => child.tag === 'br')) return [node];
       const groups = [[]]; for (const child of node.children) { if (child.tag === 'br') groups.push([]); else groups.at(-1).push(child); }
       return groups.filter(group => norm(group.map(readableText).join(''))).map(group => ELEMENT('p', group));
     });
+    if (id === 'consortium-root') selected = selected.map(node => node.tag === 'h4' ? { ...node, tag: 'h2' } : node);
   }
   const preparedRoot = ELEMENT('div', selected, id === 'home' ? {} : { id: 'Main_Text' });
   const actualText = norm(readableText(preparedRoot));
@@ -157,6 +164,7 @@ export function reviewBaselineSelection(parsed, { id, title, sourceUrl, publishe
   return { html, uses, contentExtent, expected: { ...parsed, root: preparedRoot },
     audit: { textPreserved: true, normalizedTextCharacters: actualText.length,
       selectedTextSha256: createHash('sha256').update(actualText).digest('hex'), omittedImages,
-      sourceImagesNotIncluded: descendants(root, node => node.tag === 'img').length, newsEntries, layoutTablesConverted,
+      sourceImagesNotIncluded: descendants(originalRoot, node => node.tag === 'img').length,
+      sourceTablesNotIncluded: id === 'kns-root' ? descendants(originalRoot, node => node.tag === 'table').length : 0, newsEntries, layoutTablesConverted,
       excludesLegacyChrome: true, scientificAccuracyVerified: false, newSourceRequests: 0 } };
 }

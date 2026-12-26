@@ -7,6 +7,7 @@ import { validateRegistry, assertIsoDate } from './check.mjs';
 import { renderPage, escapeText, PILOT_ROUTES, assertPagePath } from './render.mjs';
 import { reviewedFragment } from './fragment.mjs';
 import { safeRelativePath, readBoundedFile } from '../migration/files.mjs';
+import { renderSectionNavigation } from './sections.mjs';
 
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const RELATIVE = (from, to) => { const path = posix.relative(posix.dirname(from), to); return path.startsWith('../') ? path : './' + (path || posix.basename(to)); };
@@ -131,18 +132,9 @@ export function prepareRegistrySite({ projectRoot = PROJECT_ROOT, mode = 'releas
   }
   const template = utf8(read('src/templates/page.html')).replaceAll('\r\n', '\n');
   for (const material of ready) {
-    const navigation = PRIMARY.map((id) => {
-      const page = emitted.get(id);
-      return `        <li><a class="site-navigation__link" href="${RELATIVE(material.targetPath, page.targetPath)}"${id === material.id ? ' aria-current="page"' : ''}>${escapeText(page.title)}</a></li>`;
-    }).join('\n');
-    const breadcrumbItems = []; const seenSections = new Set(); let section = maps.sections.get(material.sectionId);
-    while (section) {
-      assert.ok(!seenSections.has(section.id), 'prepare registry: Section parent cycle'); seenSections.add(section.id);
-      const landing = emitted.get(section.landingMaterialId);
-      if (landing && landing.id !== material.id) breadcrumbItems.unshift(`<li><a href="${RELATIVE(material.targetPath, landing.targetPath)}">${escapeText(section.title)}</a></li>`);
-      section = maps.sections.get(section.parentId);
-    }
-    const breadcrumb = breadcrumbItems.length ? `<nav class="breadcrumbs" aria-label="Хлебные крошки"><ol>${breadcrumbItems.join('')}<li aria-current="page">${escapeText(material.title)}</li></ol></nav>` : '';
+    const sectionNavigation = renderSectionNavigation(registry,material.id);
+    const navigation = sectionNavigation.primary;
+    const breadcrumb = sectionNavigation.breadcrumbs;
     const captures = sourceCaptures.get(material.id);
     const sources = captures.map((capture) => {
       external.add(capture.finalUrl);
@@ -161,8 +153,8 @@ export function prepareRegistrySite({ projectRoot = PROJECT_ROOT, mode = 'releas
       const page = emitted.get(id);
       return `<li><h3><a href="${RELATIVE(material.targetPath, page.targetPath)}">${escapeText(page.title)}</a></h3></li>`;
     }).join('')}</ul></section>` : '';
-    const returnLink = material.kind === 'article' && emitted.has('news') ? `<p class="article-return"><a href="${RELATIVE(material.targetPath, emitted.get('news').targetPath)}">К списку новостей</a></p>` : '';
-    const body = `  <main class="site-main container${mainClass}" id="main" tabindex="-1">\n    ${breadcrumb}\n    <header class="page-header"><h1>${escapeText(material.title)}</h1>${status}</header>\n    ${overview}\n    <div class="page-body${home || material.id === 'news' ? '' : ' prose'}">${bodyFragments.get(material.id).html}${returnLink}</div>\n    <section class="prose content-section" aria-label="Источники"><h2>Источники</h2><ul>${sources}</ul></section>\n  </main>`;
+    const returnLink = material.kind === 'article' && material.sectionId === 'news' && emitted.has('news') ? `<p class="article-return"><a href="${RELATIVE(material.targetPath, emitted.get('news').targetPath)}">К списку новостей</a></p>` : '';
+    const body = `${sectionNavigation.directory}\n  <main class="site-main container${mainClass}" id="main" tabindex="-1">\n    ${breadcrumb}\n    <header class="page-header"><h1>${escapeText(material.title)}</h1>${status}</header>\n    ${sectionNavigation.parentLink}\n    ${overview}\n    <div class="registry-page-layout${sectionNavigation.context ? ' registry-page-layout--with-navigation' : ''}">${sectionNavigation.context}<div class="page-body${home || material.id === 'news' ? '' : ' prose'}">${bodyFragments.get(material.id).html}${returnLink}</div></div>\n    <section class="prose content-section" aria-label="Источники"><h2>Источники</h2><ul>${sources}</ul></section>\n  </main>`;
     inputs.set(material.targetPath, renderPage(template, { title: `${material.title} — демонстрационный прототип института «Микроб»`,
       rootPrefix: '../'.repeat(material.targetPath.split('/').length - 1) || './', navigation, body, registryPreview: true }));
   }

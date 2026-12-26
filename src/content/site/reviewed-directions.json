@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-26",
+  "reviewEvidenceRef": "docs/validation/002-navigation.md",
+  "scope": "three-direction-excerpts-and-observed-section-tree",
+  "scientificAccuracyVerified": false,
+  "sourceRequests": 0,
+  "materials": [
+    {
+      "id": "kns-root",
+      "bodySha256": "0630469dfa47bc39a453db65f20d72370ef68e6a3951fd3bbc392e9b8c6d54b5",
+      "selectedTextSha256": "0a7799861175dc2476415aada02ce02f8bc6cab3ba5b1745192638893f78c7b5",
+      "contentExtent": "excerpt",
+      "normalizedTextCharacters": 7953,
+      "omittedRosterTables": 1,
+      "omittedImages": 0
+    },
+    {
+      "id": "kspp-root",
+      "bodySha256": "910894aa6fb56d07a25f27bac24fd8c80117e3e0c35340ceb66b2555878274bb",
+      "selectedTextSha256": "99f86f79852117ab6686faeb15c8f9720612028a51fa3aeb5b1bcefbd9a40684",
+      "contentExtent": "excerpt",
+      "normalizedTextCharacters": 1747,
+      "omittedRosterTables": 0,
+      "omittedImages": 0
+    },
+    {
+      "id": "consortium-root",
+      "bodySha256": "1259fefb425a63c9830c781561cb31149e153421e36248a4384e50f94dde8d01",
+      "selectedTextSha256": "57355a5e7c63928b6dbac79604fe62f88e094047bdf3cb67a6ec51f4a19b4678",
+      "contentExtent": "excerpt",
+      "normalizedTextCharacters": 5190,
+      "omittedRosterTables": 0,
+      "omittedImages": 1
+    }
+  ]
+}

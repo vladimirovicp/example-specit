@@ -3,6 +3,15 @@ import { join } from 'node:path';
 import { prepareRegistry, PROJECT_ROOT } from './prepare.mjs';
 
 // Пока не подключено к npm run dev: рабочий показ сохраняется до T017.
+export function parseDevArgs(args) {
+  assert.ok(Array.isArray(args) && args.length <= 1, 'dev: use only --port=<1..65535>');
+  if (!args.length) return 5173;
+  assert.match(args[0], /^--port=[1-9]\d{0,4}$/, 'dev: use only --port=<1..65535>');
+  const port = Number(args[0].slice(7));
+  assert.ok(port <= 65535, 'dev: valid explicit local port required');
+  return port;
+}
+
 export async function startSiteDev({ projectRoot = PROJECT_ROOT, port = 5173 } = {}) {
   assert.ok(Number.isInteger(port) && port >= 0 && port <= 65535, 'dev: valid local port required');
   const prepared = await prepareRegistry({ projectRoot, mode: 'preview' });
@@ -16,10 +25,10 @@ export async function startSiteDev({ projectRoot = PROJECT_ROOT, port = 5173 } =
 
 if (import.meta.main) {
   try {
-    assert.equal(process.argv.length, 2, 'dev: no extra arguments');
-    const running = await startSiteDev();
+    const port = parseDevArgs(process.argv.slice(2));
+    const running = await startSiteDev({ port });
     const close = async () => { await running.closeOwned(); };
     process.once('SIGINT', close); process.once('SIGTERM', close);
-    console.log('Локальный неполный preview подготовлен. Сервер: http://127.0.0.1:5173/');
+    console.log(`Локальный неполный preview подготовлен. Сервер: http://127.0.0.1:${port}/`);
   } catch { console.error('dev: отказ; проверьте проверенное содержание/свидетельства или занятость порта. Сеть источника не используется.'); process.exitCode = 1; }
 }

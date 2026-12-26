@@ -4,8 +4,13 @@ import { mkdirSync, writeFileSync, readFileSync, renameSync, existsSync } from '
 import { join } from 'node:path';
 import { get } from 'node:http';
 import { buildSite, promoteStaging, parseBuildArgs } from '../../tools/site/build.mjs';
-import { startSiteDev } from '../../tools/site/dev.mjs';
+import { startSiteDev, parseDevArgs } from '../../tools/site/dev.mjs';
 import { registryFixture } from './registry-fixture.mjs';
+
+test('registry dev: explicit local review port, no arbitrary host/flags or silent fallback',()=>{
+  assert.equal(parseDevArgs([]),5173);assert.equal(parseDevArgs(['--port=5174']),5174);
+  for(const args of [['--host=0.0.0.0'],['--port=0'],['--port=65536'],['--port=abc'],['--port=05174'],['--port=5174','--port=5175'],['--open']])assert.throws(()=>parseDevArgs(args),/dev:/);
+});
 
 test('registry build: six-page staging with explicit binary documents and small non-inline image', async () => {
   const f = registryFixture(); f.addMaterial('additional', 'about/deep/index.html');

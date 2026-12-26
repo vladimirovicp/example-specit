@@ -25,9 +25,33 @@
         "ADDR-001"
       ],
       "childrenOrder": [
-        "news",
         "about",
-        "education"
+        "institute-nid",
+        "institute-disser",
+        "institute-gos_kol",
+        "institute-pro_epid",
+        "institute-diag_cent",
+        "institute-npd",
+        "education",
+        "institute-rid",
+        "institute-service",
+        "institute-sovet_mol",
+        "institute-deponir",
+        "institute-sout",
+        "institute-mezdunar",
+        "institute-attestat",
+        "institute-konkurs",
+        "institute-contacts",
+        "news",
+        "updates",
+        "admissions",
+        "medical",
+        "anniversary",
+        "mobile-app",
+        "covid19",
+        "war-history",
+        "site-map",
+        "site-search"
       ],
       "structureState": "observed",
       "issueIds": [
@@ -40,11 +64,14 @@
       "parentId": null,
       "order": 1,
       "kind": "direction",
-      "landingMaterialId": null,
+      "landingMaterialId": "kns-root",
       "sourceAddressIds": [
         "ADDR-013"
       ],
-      "childrenOrder": [],
+      "childrenOrder": [
+        "kns-general",
+        "kns-commissions"
+      ],
       "structureState": "observed",
       "issueIds": [
         "section-structure-pending"
@@ -56,11 +83,19 @@
       "parentId": null,
       "order": 2,
       "kind": "direction",
-      "landingMaterialId": null,
+      "landingMaterialId": "kspp-root",
       "sourceAddressIds": [
         "ADDR-016"
       ],
-      "childrenOrder": [],
+      "childrenOrder": [
+        "kspp-obwie_po",
+        "kspp-mezhgosu",
+        "kspp-normativ",
+        "kspp-konfer",
+        "kspp-analitic2",
+        "kspp-koordsov",
+        "kspp-sng_news"
+      ],
       "structureState": "observed",
       "issueIds": [
         "section-structure-pending"
@@ -72,11 +107,18 @@
       "parentId": null,
       "order": 3,
       "kind": "direction",
-      "landingMaterialId": null,
+      "landingMaterialId": "consortium-root",
       "sourceAddressIds": [
         "ADDR-006"
       ],
-      "childrenOrder": [],
+      "childrenOrder": [
+        "consortium-konspol",
+        "consortium-konsplan",
+        "consortium-konssov",
+        "consortium-novcons",
+        "consortium-othet",
+        "consortium-metodmat"
+      ],
       "structureState": "observed",
       "issueIds": [
         "section-structure-pending"
@@ -86,7 +128,7 @@
       "id": "news",
       "title": "Новости",
       "parentId": "institute",
-      "order": 0,
+      "order": 17,
       "kind": "section",
       "landingMaterialId": "news",
       "sourceAddressIds": [
@@ -102,7 +144,7 @@
       "id": "about",
       "title": "Об институте",
       "parentId": "institute",
-      "order": 1,
+      "order": 0,
       "kind": "section",
       "landingMaterialId": "about",
       "sourceAddressIds": [
@@ -118,11 +160,895 @@
       "id": "education",
       "title": "Сведения об образовательной организации",
       "parentId": "institute",
-      "order": 2,
+      "order": 7,
       "kind": "section",
       "landingMaterialId": "education",
       "sourceAddressIds": [
         "ADDR-050"
+      ],
+      "childrenOrder": [
+        "education-sveden-common",
+        "education-sveden-struct",
+        "education-sveden-document",
+        "education-sveden-education",
+        "education-abitur-aspirant",
+        "education-sveden-eduStand",
+        "education-sveden-employees",
+        "education-sveden-objects",
+        "education-sveden-grants",
+        "education-sveden-sveden-paid_edu",
+        "education-sveden-budget",
+        "education-sveden-vacant",
+        "education-sveden-ovz",
+        "education-sveden-inter"
+      ],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "institute-nid",
+      "title": "Научно-исследовательская деятельность",
+      "parentId": "institute",
+      "order": 1,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-040"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "institute-disser",
+      "title": "Диссертационный совет",
+      "parentId": "institute",
+      "order": 2,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-010"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "institute-gos_kol",
+      "title": "Государственная коллекция патогенных бактерий",
+      "parentId": "institute",
+      "order": 3,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-012"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "institute-pro_epid",
+      "title": "Противоэпидемическая деятельность",
+      "parentId": "institute",
+      "order": 4,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-044"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "institute-diag_cent",
+      "title": "Диагностические центры",
+      "parentId": "institute",
+      "order": 5,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-009"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "institute-npd",
+      "title": "Научно-производственная деятельность",
+      "parentId": "institute",
+      "order": 6,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-041"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "institute-rid",
+      "title": "Редакционно-издательская деятельность",
+      "parentId": "institute",
+      "order": 8,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-045"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "institute-service",
+      "title": "Услуги",
+      "parentId": "institute",
+      "order": 9,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-046"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "institute-sovet_mol",
+      "title": "Совет молодых ученых",
+      "parentId": "institute",
+      "order": 10,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-049"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "institute-deponir",
+      "title": "Базы данных и депонированные работы",
+      "parentId": "institute",
+      "order": 11,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-008"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "institute-sout",
+      "title": "Специальная оценка условий труда",
+      "parentId": "institute",
+      "order": 12,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-048"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "institute-mezdunar",
+      "title": "Международное сотрудничество",
+      "parentId": "institute",
+      "order": 13,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-032"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "institute-attestat",
+      "title": "Аттестация",
+      "parentId": "institute",
+      "order": 14,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-005"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "institute-konkurs",
+      "title": "Конкурсы",
+      "parentId": "institute",
+      "order": 15,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-015"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "institute-contacts",
+      "title": "Контакты",
+      "parentId": "institute",
+      "order": 16,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-007"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "updates",
+      "title": "Обновления",
+      "parentId": "institute",
+      "order": 18,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-064"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "admissions",
+      "title": "Абитуриенту",
+      "parentId": "institute",
+      "order": 19,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-018"
+      ],
+      "childrenOrder": [
+        "education-abitur-celevoe"
+      ],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "medical",
+      "title": "Медицинская деятельность",
+      "parentId": "institute",
+      "order": 20,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-023"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "anniversary",
+      "title": "100-летие РосНИПЧИ «Микроб»",
+      "parentId": "institute",
+      "order": 21,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-095"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "mobile-app",
+      "title": "Mobile Application / Мобильное приложение",
+      "parentId": "institute",
+      "order": 22,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-020"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "covid19",
+      "title": "COVID-19",
+      "parentId": "institute",
+      "order": 23,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-022"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "war-history",
+      "title": "Институт «Микроб» в период Великой Отечественной войны",
+      "parentId": "institute",
+      "order": 24,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-096",
+        "ADDR-097"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "site-map",
+      "title": "Карта сайта",
+      "parentId": "institute",
+      "order": 25,
+      "kind": "service",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-047",
+        "ADDR-098"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "site-search",
+      "title": "Поиск",
+      "parentId": "institute",
+      "order": 26,
+      "kind": "service",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-099",
+        "ADDR-100"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "education-sveden-common",
+      "title": "Основные сведения",
+      "parentId": "education",
+      "order": 0,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-052"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "education-sveden-struct",
+      "title": "Структура и органы управления",
+      "parentId": "education",
+      "order": 1,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-061"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "education-sveden-document",
+      "title": "Документы",
+      "parentId": "education",
+      "order": 2,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-053"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "education-sveden-education",
+      "title": "Дополнительное профессиональное образование",
+      "parentId": "education",
+      "order": 3,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-055"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "education-abitur-aspirant",
+      "title": "Аспирантура",
+      "parentId": "education",
+      "order": 4,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-002"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "education-sveden-eduStand",
+      "title": "Образовательные стандарты",
+      "parentId": "education",
+      "order": 5,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-054"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "education-sveden-employees",
+      "title": "Руководство. Педагогический (научно-педагогический) состав",
+      "parentId": "education",
+      "order": 6,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-056"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "education-sveden-objects",
+      "title": "Материально-техническое обеспечение и оснащенность образовательного процесса",
+      "parentId": "education",
+      "order": 7,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-059"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "education-sveden-grants",
+      "title": "Стипендии и меры поддержки обучающихся",
+      "parentId": "education",
+      "order": 8,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-057"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "education-sveden-sveden-paid_edu",
+      "title": "Платные образовательные услуги",
+      "parentId": "education",
+      "order": 9,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-062"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "education-sveden-budget",
+      "title": "Финансово-хозяйственная деятельность",
+      "parentId": "education",
+      "order": 10,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-051"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "education-sveden-vacant",
+      "title": "Вакантные места для приема (перевода) обучающихся",
+      "parentId": "education",
+      "order": 11,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-063"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "education-sveden-ovz",
+      "title": "Доступная среда",
+      "parentId": "education",
+      "order": 12,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-060"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "education-sveden-inter",
+      "title": "Международное сотрудничество",
+      "parentId": "education",
+      "order": 13,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-058"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "education-abitur-celevoe",
+      "title": "Целевое обучение",
+      "parentId": "admissions",
+      "order": 0,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-003"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "kns-general",
+      "title": "Общие положения",
+      "parentId": "kns",
+      "order": 0,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-101"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "kns-commissions",
+      "title": "Проблемные комиссии",
+      "parentId": "kns",
+      "order": 1,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-014"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "kspp-obwie_po",
+      "title": "Общие положения",
+      "parentId": "kspp",
+      "order": 0,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-102"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "kspp-mezhgosu",
+      "title": "План работы",
+      "parentId": "kspp",
+      "order": 1,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-103"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "kspp-normativ",
+      "title": "Нормативно-методические документы",
+      "parentId": "kspp",
+      "order": 2,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-104"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "kspp-konfer",
+      "title": "Совещания, конференции",
+      "parentId": "kspp",
+      "order": 3,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-105"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "kspp-analitic2",
+      "title": "Аналитические материалы",
+      "parentId": "kspp",
+      "order": 4,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-106"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "kspp-koordsov",
+      "title": "Заседания Координационного совета",
+      "parentId": "kspp",
+      "order": 5,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-107"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "kspp-sng_news",
+      "title": "Новости",
+      "parentId": "kspp",
+      "order": 6,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-108"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "consortium-konspol",
+      "title": "Положение",
+      "parentId": "consortium",
+      "order": 0,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-109"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "consortium-konsplan",
+      "title": "План работы",
+      "parentId": "consortium",
+      "order": 1,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-110"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "consortium-konssov",
+      "title": "Совещания",
+      "parentId": "consortium",
+      "order": 2,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-111"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "consortium-novcons",
+      "title": "Новости",
+      "parentId": "consortium",
+      "order": 3,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-112"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "consortium-othet",
+      "title": "Отчет о работе",
+      "parentId": "consortium",
+      "order": 4,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-113"
+      ],
+      "childrenOrder": [],
+      "structureState": "observed",
+      "issueIds": [
+        "section-structure-pending"
+      ]
+    },
+    {
+      "id": "consortium-metodmat",
+      "title": "Методические материалы проектов",
+      "parentId": "consortium",
+      "order": 5,
+      "kind": "section",
+      "landingMaterialId": null,
+      "sourceAddressIds": [
+        "ADDR-114"
       ],
       "childrenOrder": [],
       "structureState": "observed",
@@ -266,6 +1192,87 @@
         "docs/content-migration/first-reviewed-preview.md"
       ],
       "issueIds": []
+    },
+    {
+      "id": "kns-root",
+      "kind": "section",
+      "title": "Координационный научный совет по санитарно-эпидемиологической охране территории Российской Федерации",
+      "sectionId": "kns",
+      "targetPath": "kns/index.html",
+      "bodyPath": "src/content/site/bodies/kns-root.html",
+      "publishedAt": null,
+      "sourceOrder": null,
+      "primaryAddressId": "ADDR-013",
+      "sourceAddressIds": [
+        "ADDR-013"
+      ],
+      "captureIds": [
+        "legacy-batch-01-18"
+      ],
+      "assetIds": [],
+      "revisionLabel": null,
+      "contentState": "reviewed",
+      "contentExtent": "excerpt",
+      "processingNotes": "Показан текст о совете из сохранённого источника. Таблица персонального состава и остальные подразделы ещё не перенесены. Актуальность исторических формулировок отдельно не подтверждалась.",
+      "reviewedAt": "2026-12-26",
+      "reviewEvidenceRefs": [
+        "docs/validation/002-navigation.md"
+      ],
+      "issueIds": []
+    },
+    {
+      "id": "kspp-root",
+      "kind": "section",
+      "title": "Координационный совет по проблемам санитарной охраны территорий государств-участников СНГ",
+      "sectionId": "kspp",
+      "targetPath": "kspp/index.html",
+      "bodyPath": "src/content/site/bodies/kspp-root.html",
+      "publishedAt": null,
+      "sourceOrder": null,
+      "primaryAddressId": "ADDR-016",
+      "sourceAddressIds": [
+        "ADDR-016"
+      ],
+      "captureIds": [
+        "legacy-batch-01-19"
+      ],
+      "assetIds": [],
+      "revisionLabel": null,
+      "contentState": "reviewed",
+      "contentExtent": "excerpt",
+      "processingNotes": "Показан основной текст сохранённой страницы совета. Сведения о составе и руководстве приводятся по источнику и не объявляются актуальными на сегодня; подразделы и документы ещё переносятся.",
+      "reviewedAt": "2026-12-26",
+      "reviewEvidenceRefs": [
+        "docs/validation/002-navigation.md"
+      ],
+      "issueIds": []
+    },
+    {
+      "id": "consortium-root",
+      "kind": "section",
+      "title": "Научно-образовательный консорциум",
+      "sectionId": "consortium",
+      "targetPath": "consorti/index.html",
+      "bodyPath": "src/content/site/bodies/consortium-root.html",
+      "publishedAt": null,
+      "sourceOrder": null,
+      "primaryAddressId": "ADDR-006",
+      "sourceAddressIds": [
+        "ADDR-006"
+      ],
+      "captureIds": [
+        "legacy-batch-01-20"
+      ],
+      "assetIds": [],
+      "revisionLabel": null,
+      "contentState": "reviewed",
+      "contentExtent": "excerpt",
+      "processingNotes": "Показан основной текст сохранённой страницы консорциума. Перечень участников относится к указанной в источнике дате 08.10.2024; современные изменения не проверялись. Иллюстрация, подразделы и документы ещё не перенесены.",
+      "reviewedAt": "2026-12-26",
+      "reviewEvidenceRefs": [
+        "docs/validation/002-navigation.md"
+      ],
+      "issueIds": []
     }
   ],
   "addresses": [
@@ -328,6 +1335,12 @@
           "sourceUrl": "https://www.microbe.ru/sveden/",
           "retrievedAt": "2026-12-24T16:51:02.143Z",
           "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -352,6 +1365,12 @@
           "sourceUrl": "https://www.microbe.ru/abitur/celevoe/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-02-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/main/abitur/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -382,6 +1401,12 @@
           "sourceUrl": "https://www.microbe.ru/about/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-01-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -406,6 +1431,12 @@
           "sourceUrl": "https://www.microbe.ru/attestat/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-01-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -413,10 +1444,10 @@
       "id": "ADDR-006",
       "originalUrl": "https://www.microbe.ru/consorti/",
       "discoveredOnCaptureIds": [],
-      "relation": "unresolved",
-      "materialId": null,
+      "relation": "primary",
+      "materialId": "consortium-root",
       "assetId": null,
-      "classificationState": "observed",
+      "classificationState": "reviewed",
       "inclusion": "included",
       "decisionRef": null,
       "aliasEvidence": null,
@@ -454,6 +1485,12 @@
           "sourceUrl": "https://www.microbe.ru/contacts/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-01-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -478,6 +1515,12 @@
           "sourceUrl": "https://www.microbe.ru/deponir/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-01-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -502,6 +1545,12 @@
           "sourceUrl": "https://www.microbe.ru/diag_cent/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-01-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -526,6 +1575,12 @@
           "sourceUrl": "https://www.microbe.ru/disser/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-01-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -588,6 +1643,12 @@
           "sourceUrl": "https://www.microbe.ru/gos_kol/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-01-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -595,10 +1656,10 @@
       "id": "ADDR-013",
       "originalUrl": "https://www.microbe.ru/kns/",
       "discoveredOnCaptureIds": [],
-      "relation": "unresolved",
-      "materialId": null,
+      "relation": "primary",
+      "materialId": "kns-root",
       "assetId": null,
-      "classificationState": "observed",
+      "classificationState": "reviewed",
       "inclusion": "included",
       "decisionRef": null,
       "aliasEvidence": null,
@@ -636,6 +1697,12 @@
           "sourceUrl": "https://www.microbe.ru/kns/problemn/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-02-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sitemap/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -660,6 +1727,12 @@
           "sourceUrl": "https://www.microbe.ru/konkurs/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-01-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -667,10 +1740,10 @@
       "id": "ADDR-016",
       "originalUrl": "https://www.microbe.ru/kspp/",
       "discoveredOnCaptureIds": [],
-      "relation": "unresolved",
-      "materialId": null,
+      "relation": "primary",
+      "materialId": "kspp-root",
       "assetId": null,
-      "classificationState": "observed",
+      "classificationState": "reviewed",
       "inclusion": "included",
       "decisionRef": null,
       "aliasEvidence": null,
@@ -732,6 +1805,12 @@
           "sourceUrl": "https://www.microbe.ru/main/abitur/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-01-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sitemap/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -780,6 +1859,12 @@
           "sourceUrl": "https://www.microbe.ru/main/app/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-01-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sitemap/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -828,6 +1913,12 @@
           "sourceUrl": "https://www.microbe.ru/main/covid19/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-01-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sitemap/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -852,6 +1943,12 @@
           "sourceUrl": "https://www.microbe.ru/main/md/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-01-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sitemap/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -1068,6 +2165,12 @@
           "sourceUrl": "https://www.microbe.ru/mezdunar/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-01-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -1322,6 +2425,12 @@
           "sourceUrl": "https://www.microbe.ru/nid/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-01-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -1346,6 +2455,12 @@
           "sourceUrl": "https://www.microbe.ru/npd/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-01-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -1426,6 +2541,12 @@
           "sourceUrl": "https://www.microbe.ru/pro_epid/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-01-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -1450,6 +2571,12 @@
           "sourceUrl": "https://www.microbe.ru/rid/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-01-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -1474,6 +2601,12 @@
           "sourceUrl": "https://www.microbe.ru/service/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-01-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -1498,6 +2631,12 @@
           "sourceUrl": "https://www.microbe.ru/sitemap/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/navigation-inventory.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sitemap/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -1522,6 +2661,12 @@
           "sourceUrl": "https://www.microbe.ru/sout/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-01-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -1546,6 +2691,12 @@
           "sourceUrl": "https://www.microbe.ru/sovet_mol/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-01-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -1576,6 +2727,12 @@
           "sourceUrl": "https://www.microbe.ru/sveden/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/batch-01-report.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -1608,6 +2765,12 @@
           "sourceUrl": "https://www.microbe.ru/sveden/",
           "retrievedAt": "2026-12-24T16:51:02.143Z",
           "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -1640,6 +2803,12 @@
           "sourceUrl": "https://www.microbe.ru/sveden/",
           "retrievedAt": "2026-12-24T16:51:02.143Z",
           "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -1678,6 +2847,12 @@
           "sourceUrl": "https://www.microbe.ru/sveden/",
           "retrievedAt": "2026-12-24T16:51:02.143Z",
           "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -1710,6 +2885,12 @@
           "sourceUrl": "https://www.microbe.ru/sveden/",
           "retrievedAt": "2026-12-24T16:51:02.143Z",
           "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -1742,6 +2923,12 @@
           "sourceUrl": "https://www.microbe.ru/sveden/",
           "retrievedAt": "2026-12-24T16:51:02.143Z",
           "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -1774,6 +2961,12 @@
           "sourceUrl": "https://www.microbe.ru/sveden/",
           "retrievedAt": "2026-12-24T16:51:02.143Z",
           "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -1806,6 +2999,12 @@
           "sourceUrl": "https://www.microbe.ru/sveden/",
           "retrievedAt": "2026-12-24T16:51:02.143Z",
           "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -1838,6 +3037,12 @@
           "sourceUrl": "https://www.microbe.ru/sveden/",
           "retrievedAt": "2026-12-24T16:51:02.143Z",
           "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -1870,6 +3075,12 @@
           "sourceUrl": "https://www.microbe.ru/sveden/",
           "retrievedAt": "2026-12-24T16:51:02.143Z",
           "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -1902,6 +3113,12 @@
           "sourceUrl": "https://www.microbe.ru/sveden/",
           "retrievedAt": "2026-12-24T16:51:02.143Z",
           "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -1934,6 +3151,12 @@
           "sourceUrl": "https://www.microbe.ru/sveden/",
           "retrievedAt": "2026-12-24T16:51:02.143Z",
           "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -1966,6 +3189,12 @@
           "sourceUrl": "https://www.microbe.ru/sveden/",
           "retrievedAt": "2026-12-24T16:51:02.143Z",
           "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -1998,6 +3227,12 @@
           "sourceUrl": "https://www.microbe.ru/sveden/",
           "retrievedAt": "2026-12-24T16:51:02.143Z",
           "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sveden/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -2030,6 +3265,12 @@
           "sourceUrl": "https://www.microbe.ru/",
           "retrievedAt": "2026-12-24",
           "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
+        },
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
         }
       ]
     },
@@ -2773,6 +4014,448 @@
           "evidenceRef": "docs/content-migration/first-reviewed-preview.md"
         }
       ]
+    },
+    {
+      "id": "ADDR-095",
+      "originalUrl": "https://www.microbe.ru/main/100_let/",
+      "discoveredOnCaptureIds": [],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sitemap/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-096",
+      "originalUrl": "https://www.microbe.ru/main/pobeda45/",
+      "discoveredOnCaptureIds": [],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sitemap/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-097",
+      "originalUrl": "https://www.microbe.ru/pobeda45/",
+      "discoveredOnCaptureIds": [],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sitemap/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-098",
+      "originalUrl": "https://www.microbe.ru/main/sitemap/",
+      "discoveredOnCaptureIds": [],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sitemap/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-099",
+      "originalUrl": "https://www.microbe.ru/search/",
+      "discoveredOnCaptureIds": [],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sitemap/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-100",
+      "originalUrl": "https://www.microbe.ru/main/search/",
+      "discoveredOnCaptureIds": [],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/sitemap/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-101",
+      "originalUrl": "https://www.microbe.ru/kns/obwie_po2/",
+      "discoveredOnCaptureIds": [],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/kns/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-102",
+      "originalUrl": "https://www.microbe.ru/kspp/obwie_po/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-19"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/kspp/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-103",
+      "originalUrl": "https://www.microbe.ru/kspp/mezhgosu/",
+      "discoveredOnCaptureIds": [],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/kspp/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-104",
+      "originalUrl": "https://www.microbe.ru/kspp/normativ/",
+      "discoveredOnCaptureIds": [],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/kspp/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-105",
+      "originalUrl": "https://www.microbe.ru/kspp/konfer/",
+      "discoveredOnCaptureIds": [],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/kspp/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-106",
+      "originalUrl": "https://www.microbe.ru/kspp/analitic2/",
+      "discoveredOnCaptureIds": [],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/kspp/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-107",
+      "originalUrl": "https://www.microbe.ru/kspp/koordsov/",
+      "discoveredOnCaptureIds": [],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/kspp/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-108",
+      "originalUrl": "https://www.microbe.ru/kspp/sng_news/",
+      "discoveredOnCaptureIds": [],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/kspp/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-109",
+      "originalUrl": "https://www.microbe.ru/consorti/konspol/",
+      "discoveredOnCaptureIds": [],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/consorti/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-110",
+      "originalUrl": "https://www.microbe.ru/consorti/konsplan/",
+      "discoveredOnCaptureIds": [],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/consorti/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-111",
+      "originalUrl": "https://www.microbe.ru/consorti/konssov/",
+      "discoveredOnCaptureIds": [],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/consorti/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-112",
+      "originalUrl": "https://www.microbe.ru/consorti/novcons/",
+      "discoveredOnCaptureIds": [],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/consorti/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-113",
+      "originalUrl": "https://www.microbe.ru/consorti/othet/",
+      "discoveredOnCaptureIds": [],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/consorti/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
+        }
+      ]
+    },
+    {
+      "id": "ADDR-114",
+      "originalUrl": "https://www.microbe.ru/consorti/metodmat/",
+      "discoveredOnCaptureIds": [],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": [
+        {
+          "kind": "link",
+          "sourceUrl": "https://www.microbe.ru/consorti/",
+          "retrievedAt": "2026-12-24",
+          "evidenceRef": "specs/002-expand-site-content/scope.md"
+        }
+      ]
     }
   ],
   "captures": [
@@ -2944,6 +4627,74 @@
         "ADDR-060",
         "ADDR-058"
       ],
+      "linkExtractionState": "pending"
+    },
+    {
+      "id": "legacy-batch-01-18",
+      "addressId": "ADDR-013",
+      "batchId": "batch-01",
+      "requestedUrl": "https://www.microbe.ru/kns/",
+      "finalUrl": "https://www.microbe.ru/kns/",
+      "retrievedAt": "2026-12-24T16:51:33.217Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=cp1251",
+      "declaredCharset": "cp1251",
+      "representation": "http-decoded-bytes",
+      "localEvidencePath": ".migration/snapshots/legacy-batch-01-18/body.bin",
+      "evidenceSize": 23839,
+      "evidenceSha256": "14b43dafd01c06180f61410fab18de6ea0796c4259650f433484c032fc2f6202",
+      "readMethod": "Historical CDP response stream; offline Temp adoption",
+      "verificationScope": "Local body/UTF-8 pair and reported size/status verified. Hash computed at adoption, no retrieval-time hash. finalUrl follows the historical fixed request/no-redirect report. M2 browser-wide byte boundary and complete material content not established.",
+      "transportState": "received",
+      "decodeState": "decoded",
+      "issueIds": [],
+      "discoveredAddressIds": [],
+      "linkExtractionState": "pending"
+    },
+    {
+      "id": "legacy-batch-01-19",
+      "addressId": "ADDR-016",
+      "batchId": "batch-01",
+      "requestedUrl": "https://www.microbe.ru/kspp/",
+      "finalUrl": "https://www.microbe.ru/kspp/",
+      "retrievedAt": "2026-12-24T16:51:36.320Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=cp1251",
+      "declaredCharset": "cp1251",
+      "representation": "http-decoded-bytes",
+      "localEvidencePath": ".migration/snapshots/legacy-batch-01-19/body.bin",
+      "evidenceSize": 9405,
+      "evidenceSha256": "feb29b02d0e8fdf6f2b4d9f3d45727aedfce96cbfdfd7ab5028c053499e7d22f",
+      "readMethod": "Historical CDP response stream; offline Temp adoption",
+      "verificationScope": "Local body/UTF-8 pair and reported size/status verified. Hash computed at adoption, no retrieval-time hash. finalUrl follows the historical fixed request/no-redirect report. M2 browser-wide byte boundary and complete material content not established.",
+      "transportState": "received",
+      "decodeState": "decoded",
+      "issueIds": [],
+      "discoveredAddressIds": [
+        "ADDR-102"
+      ],
+      "linkExtractionState": "pending"
+    },
+    {
+      "id": "legacy-batch-01-20",
+      "addressId": "ADDR-006",
+      "batchId": "batch-01",
+      "requestedUrl": "https://www.microbe.ru/consorti/",
+      "finalUrl": "https://www.microbe.ru/consorti/",
+      "retrievedAt": "2026-12-24T16:51:39.427Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=cp1251",
+      "declaredCharset": "cp1251",
+      "representation": "http-decoded-bytes",
+      "localEvidencePath": ".migration/snapshots/legacy-batch-01-20/body.bin",
+      "evidenceSize": 13861,
+      "evidenceSha256": "896526a223bb3aa477bf936d4e29a8bf1b535dad2d49c2990bb2b151d585b1e5",
+      "readMethod": "Historical CDP response stream; offline Temp adoption",
+      "verificationScope": "Local body/UTF-8 pair and reported size/status verified. Hash computed at adoption, no retrieval-time hash. finalUrl follows the historical fixed request/no-redirect report. M2 browser-wide byte boundary and complete material content not established.",
+      "transportState": "received",
+      "decodeState": "decoded",
+      "issueIds": [],
+      "discoveredAddressIds": [],
       "linkExtractionState": "pending"
     }
   ],
@@ -3736,6 +5487,19 @@
       "label": "Международное сотрудничество",
       "contentId": "link-education-016",
       "state": "verified"
+    },
+    {
+      "id": "use-kspp-root-1",
+      "materialId": "kspp-root",
+      "targetId": "https://www.microbe.ru/kspp/obwie_po/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-19",
+      "originalHref": "/kspp/obwie_po/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Решением Совета по сотрудничеству в области здравоохранения",
+      "contentId": "link-kspp-root-001",
+      "state": "verified"
     }
   ],
   "issues": [
@@ -3774,7 +5538,7 @@
       "id": "content-pending",
       "objectKind": "snapshot",
       "objectId": "initial-002",
-      "reason": "Пять материалов проверены для отдельного предварительного показа: один полный основной текст и четыре явно неполных представления. Остальные материалы, баннеры, иллюстрация статьи, подразделы и документы ещё переносятся. Полнота всего сайта не подтверждена.",
+      "reason": "Проверены восемь материалов: один полный основной текст и семь явно неполных представлений. Это не полный перенос; остальные тексты, иллюстрации, состав КНС, подразделы и документы остаются работой.",
       "state": "open",
       "decisionOwnerRole": "пользователь и ассистент",
       "decisionRef": null,
@@ -3844,7 +5608,7 @@
       "id": "section-structure-pending",
       "objectKind": "snapshot",
       "objectId": "initial-002",
-      "reason": "Четыре направления и три приоритетные рубрики — только начальные метаданные; остальные пункты scope ещё предстоит внести, меню и страницы не сгенерированы.",
+      "reason": "Внесена наблюдавшаяся иерархия четырёх направлений из исходного scope, но полный состав карты и вложенных рубрик ещё не перенесён/не принят. Только готовые материалы получают локальные ссылки; прочие рубрики показаны как неперенесённые.",
       "state": "open",
       "decisionOwnerRole": "пользователь и ассистент",
       "decisionRef": null,
@@ -4089,7 +5853,10 @@
       "legacy-batch-01-21",
       "article-261111-20261226-once-1",
       "legacy-batch-01-01",
-      "legacy-batch-01-08"
+      "legacy-batch-01-08",
+      "legacy-batch-01-18",
+      "legacy-batch-01-19",
+      "legacy-batch-01-20"
     ],
     "frontierAddressIds": [
       "ADDR-001",
@@ -4185,11 +5952,34 @@
       "ADDR-091",
       "ADDR-092",
       "ADDR-093",
-      "ADDR-094"
+      "ADDR-094",
+      "ADDR-095",
+      "ADDR-096",
+      "ADDR-097",
+      "ADDR-098",
+      "ADDR-099",
+      "ADDR-100",
+      "ADDR-101",
+      "ADDR-102",
+      "ADDR-103",
+      "ADDR-104",
+      "ADDR-105",
+      "ADDR-106",
+      "ADDR-107",
+      "ADDR-108",
+      "ADDR-109",
+      "ADDR-110",
+      "ADDR-111",
+      "ADDR-112",
+      "ADDR-113",
+      "ADDR-114"
     ],
     "classifiedAddressIds": [
       "ADDR-001",
       "ADDR-004",
+      "ADDR-006",
+      "ADDR-013",
+      "ADDR-016",
       "ADDR-033",
       "ADDR-035",
       "ADDR-050"

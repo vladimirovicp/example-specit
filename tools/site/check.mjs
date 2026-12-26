@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { PROJECT_ROOT, readProjectFile, assertRuntime } from './prepare.mjs';
 import { assertPagePath } from './render.mjs';
+import { validateSections } from './sections.mjs';
 
 const COLLECTIONS = ['sections', 'materials', 'addresses', 'captures', 'assets', 'archives', 'archivePages', 'archiveEntries', 'uses', 'issues', 'batches'];
 const OBJECTS = { section: 'sections', material: 'materials', address: 'addresses', capture: 'captures', asset: 'assets',
@@ -94,6 +95,7 @@ export function validateRegistry(data, { mode = 'release', readEvidence = null }
       else reference(item[field], target, `${collection}.${field} reference`, type.endsWith('?'));
     }
   }
+  validateSections(data);
   function evidence(value, label) {
     const path = evidencePath(value, label);
     if (readEvidence) assert.doesNotThrow(() => readEvidence(path), `${label}: unavailable evidence`);

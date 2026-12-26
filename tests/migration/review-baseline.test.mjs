@@ -55,3 +55,15 @@ test('baseline review: simple news layout table becomes dated list, duplicate su
   p.root.children[1].children[0].children[0].children.push(el('td',[text('extra cell')]));
   assert.throws(()=>reviewBaselineSelection(p,{id:'news',title:'News',sourceUrl:'https://www.microbe.ru/news/'}));
 });
+
+test('direction root: KNS explicitly excludes roster table, never claims a full transfer',()=>{
+  const p=parsed([el('h1',[text('Council')]),el('p',[text('History 2005.'),el('br'),text('Five commissions.')]),el('table',[el('tbody',[el('tr',[el('td',[text('Synthetic roster not part of this excerpt')])])])])]);
+  const r=reviewBaselineSelection(p,{id:'kns-root',title:'Council',sourceUrl:'https://www.microbe.ru/kns/'});
+  assert.equal(r.contentExtent,'excerpt');assert.match(r.html,/2005/);assert.ok(!r.html.includes('Synthetic roster'));assert.equal(r.audit.sourceTablesNotIncluded,1);
+});
+
+test('direction root: consortium heading becomes H2 without rewriting label, source H1 remains exact',()=>{
+  const p=parsed([el('h1',[text('Consortium')]),el('h4',[text('Full long source label')]),el('p',[text('Source 2024.')])]);
+  const r=reviewBaselineSelection(p,{id:'consortium-root',title:'Consortium',sourceUrl:'https://www.microbe.ru/consorti/'});
+  assert.match(r.html,/<h2>Full long source label<\/h2>/);assert.equal(r.contentExtent,'excerpt');assert.equal(r.audit.textPreserved,true);
+});
