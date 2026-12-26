@@ -30,13 +30,15 @@ test('registry preparation: metadata-only registry refuses before generating pag
   assert.ok(!existsSync(join(f.projectRoot, '.generated/site')));
 });
 
-test('registry preparation: visible scope notes, home overview and explicit article return preserve existing presentation', async () => {
+test('registry preparation: full scope notes below compact home header and explicit article return', async () => {
   const f = registryFixture();
   f.registry.materials[0].processingNotes = 'Synthetic note <not markup> & no files included.';
   f.save();
   const prepared = await prepareRegistry({ projectRoot: f.projectRoot, mode: 'preview' });
   const home = readFileSync(join(prepared.siteRoot, 'index.html'), 'utf8');
-  assert.match(home, /home-page/); assert.match(home, /home-sections__list/);
+  assert.match(home, /home-page/); assert.match(home, /home-provenance/);
+  assert.doesNotMatch(home, /home-sections__list|class="section-context"/);
+  assert.ok(home.indexOf('Synthetic note') > home.indexOf('class="page-body"'));
   assert.match(home, /Synthetic note &lt;not markup&gt; &amp; no files included/);
   assert.match(home, /href="\.\/about\/index.html"/);
   const article = readFileSync(join(prepared.siteRoot, 'news/kyrgyzstan-courses/index.html'), 'utf8');

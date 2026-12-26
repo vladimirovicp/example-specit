@@ -13,13 +13,14 @@ import { createOfflineBrowserHost } from '../../tools/migration/browser-host.mjs
 // Обычный npm test его НЕ запускает. Единственная сеть — собственный loopback.
 test('real navigation preview: all ready routes, directions, keyboard, native disclosure and no-JS', {timeout:120000}, async t=>{
   const built=await buildSite({mode:'preview'}),files=readOutput(built.buildRoot),registry=JSON.parse(readFileSync(join(PROJECT_ROOT,'src/content/site/registry.json')));
+  const homeSource=readFileSync(join(PROJECT_ROOT,registry.materials.find(m=>m.id==='home').bodyPath),'utf8');
   const tableReceipt=JSON.parse(readFileSync(join(PROJECT_ROOT,'src/content/site/reviewed-tables.json')));
   const referenceReceipt=JSON.parse(readFileSync(join(PROJECT_ROOT,'src/content/site/reviewed-references.json')));
   const complexReceipt=JSON.parse(readFileSync(join(PROJECT_ROOT,'src/content/site/reviewed-complex.json')));
   const tableProofs=[...tableReceipt.materials,...complexReceipt.materials.filter(p=>p.audit.sourceTables>0)];
   const referenceProofs=[...referenceReceipt.materials,...complexReceipt.materials];
   const run=mkdtempSync(join(ensureDirectory(PROJECT_ROOT,'.migration/reviews'),'navigation-ui-'));
-  const prefix='/demo/navigation/',sockets=new Set(),missing=[],foreign=[],measurements=[],referenceChecks=[];
+  const prefix='/demo/navigation/',sockets=new Set(),missing=[],foreign=[],measurements=[],referenceChecks=[],homeChecks=[];
   const mime={html:'text/html; charset=utf-8',css:'text/css; charset=utf-8',js:'text/javascript; charset=utf-8',woff2:'font/woff2',ttf:'font/ttf'};
   const server=createServer((request,response)=>{
     const url=new URL(request.url,'http://127.0.0.1');let path=url.pathname.startsWith(prefix)?decodeURIComponent(url.pathname.slice(prefix.length)):null;
@@ -121,6 +122,31 @@ test('real navigation preview: all ready routes, directions, keyboard, native di
     }
     return {textSha256,plainReferences:result.references.length,retainedLayoutCells:result.flows.reduce((sum,f)=>sum+f.cellTexts.length,0),visibleAndSelectable:true,forbidden:result.forbidden};
   }
+  function inspectHome(originalHtml,bindings){
+    const original=new DOMParser().parseFromString(originalHtml,'text/html'),norm=v=>v.replace(/\s+/gu,' ').trim();
+    const intro=document.querySelector('.home-introduction'),lists=[...document.querySelectorAll('.home-content > .home-news')];
+    const times=root=>[...root.querySelectorAll('time')].map(t=>[t.getAttribute('datetime'),t.textContent]);
+    return{width:innerWidth,newsTop:Math.round(lists[0].getBoundingClientRect().top+scrollY),
+      introAfterUpdates:lists[1].getBoundingClientRect().bottom<=intro.getBoundingClientRect().top,
+      introTextUnchanged:norm(intro.textContent)===norm(original.querySelector('.home-introduction').textContent),
+      datesUnchanged:JSON.stringify(times(document.querySelector('.page-body')))===JSON.stringify(times(original)),
+      titlesUnchanged:[...original.querySelectorAll('a[id]')].every(a=>norm(document.getElementById(a.id)?.textContent??'')===norm(a.textContent)),
+      exactTargets:bindings.every(b=>document.getElementById(b.id)?.href===b.href),
+      newsItems:lists.map(l=>l.querySelectorAll('.news-card').length),headings:[...document.querySelectorAll('main h2')].map(h=>h.textContent),
+      duplicateBlocks:document.querySelectorAll('main .section-context,main .home-sections').length,
+      noticeVisible:document.querySelector('.prototype-notice').getClientRects().length>0&&document.querySelector('.prototype-notice').textContent.includes('Перенос содержания не завершён'),
+      detailsBelowIntro:document.querySelector('.home-provenance').getBoundingClientRect().top>intro.getBoundingClientRect().bottom,
+      externalNotesVisible:[...document.querySelectorAll('.home-news .external-note')].every(n=>n.getClientRects().length>0&&getComputedStyle(n).display==='block'&&getComputedStyle(n).fontWeight==='400')};
+  }
+  const homeBindings=registry.uses.filter(u=>u.materialId==='home').map(u=>({id:u.contentId,
+    href:u.targetKind==='external'?u.targetId:origin+prefix+registry.materials.find(m=>m.id===u.targetId).targetPath}));
+  const homeInspection=`(${inspectHome.toString()})(${JSON.stringify(homeSource)},${JSON.stringify(homeBindings)})`;
+  function verifyHome(result){
+    assert.ok(result.introAfterUpdates&&result.introTextUnchanged&&result.datesUnchanged&&result.titlesUnchanged&&result.exactTargets);
+    assert.deepEqual(result.newsItems,[3,3]);assert.equal(result.duplicateBlocks,0);
+    assert.deepEqual(result.headings,['Новости','Последние обновления','Об институте','О прототипе и источниках']);
+    assert.ok(result.noticeVisible&&result.detailsBelowIntro&&result.externalNotesVisible);
+  }
   try{
     cdp=await host.start();({browserContextId:contextId}=await cdp.send('Target.createBrowserContext',{disposeOnDetach:true}));
     ({targetId}=await cdp.send('Target.createTarget',{url:'about:blank',browserContextId:contextId}));
@@ -130,6 +156,17 @@ test('real navigation preview: all ready routes, directions, keyboard, native di
     const expectedDirections=['index.html','kns/index.html','kspp/index.html','consorti/index.html'].map(p=>prefix+p);
     for(const width of [360,1440]){
       await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
+      await subtest(`home default ${width}px: news first, exact source components, visible limits and no duplicate menus`,async()=>{
+        await navigate('index.html');await evaluate('(async()=>{await document.fonts.ready;scrollTo(0,0);return true;})()');
+        assert.equal(await evaluate(`document.querySelector('.section-directory details').open`),false);
+        const result=await evaluate(homeInspection);verifyHome(result);homeChecks.push({noJs:false,...result});
+        assert.ok(result.newsTop<(width===1440?700:900),'news begins on first viewport, without technical paragraphs');
+        const shot=await send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
+        writeFileSync(join(run,`home-default-${width}.png`),Buffer.from(shot.data,'base64'),{flag:'wx'});
+        await evaluate(`document.querySelector('.home-about').scrollIntoView({block:'start'})`);
+        const about=await send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
+        writeFileSync(join(run,`home-about-${width}.png`),Buffer.from(about.data,'base64'),{flag:'wx'});
+      });
       for(const page of built.pages)await subtest(`${page.id} ${width}px: opened directory and branch, full labels, local fonts and contrast`,async()=>{
         await navigate(page.path);await evaluate(`(async()=>{await document.fonts.ready;for(const item of document.querySelectorAll('.section-directory details'))item.open=true;const branch=document.querySelector('.section-context details');if(branch)branch.open=true;return true;})()`);
         const value=await evaluate(`(${inspect.toString()})()`);
@@ -188,6 +225,22 @@ test('real navigation preview: all ready routes, directions, keyboard, native di
       });
     }
     await send('Emulation.setDeviceMetricsOverride',{width:360,height:900,deviceScaleFactor:1,mobile:false});
+    await subtest('home skip-link and Tab reach first real news link without a duplicated overview',async()=>{
+      await navigate('index.html');await evaluate(`document.querySelector('.skip-link').focus()`);await key('Enter','Enter',13);
+      assert.equal(await evaluate(`document.activeElement.id`),'main');
+      await key('Tab','Tab',9);assert.equal(await evaluate(`document.activeElement.id`),'link-home-001');
+      assert.equal(await evaluate(`document.activeElement.matches(':focus-visible')&&parseFloat(getComputedStyle(document.activeElement).outlineWidth)>=3`),true);
+    });
+    await subtest('home more-about interface link reaches the existing exact local About page',async()=>{
+      await navigate('index.html');await activate(`document.querySelector('.home-about__link a')`);
+      assert.equal(await evaluate('location.pathname'),prefix+'about/index.html');
+    });
+    await subtest('home CSS type scale 200% smoke preserves all content, not native text-only zoom',async()=>{
+      await navigate('index.html');await evaluate(`document.documentElement.style.fontSize='200%'`);
+      assert.equal(await evaluate(`document.documentElement.scrollWidth<=innerWidth`),true);
+      assert.ok(await evaluate(`parseFloat(getComputedStyle(document.querySelector('.home-introduction p')).fontSize)>=32`));
+      verifyHome(await evaluate(homeInspection));await evaluate(`document.documentElement.style.fontSize=''`);
+    });
     await subtest('native directory Enter/Space, Tab/Shift+Tab and unchanged URL',async()=>{
       await navigate('index.html');const before=await evaluate('location.href');
       await evaluate(`document.querySelector('.section-directory summary').focus()`);await key('Enter','Enter',13);
@@ -271,6 +324,7 @@ test('real navigation preview: all ready routes, directions, keyboard, native di
       await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
       for(const page of built.pages)await subtest(`no-JS ${page.id} ${width}px: native directory and identical body`,async()=>{
         await navigate(page.path);const url=await evaluate('location.href');
+        if(page.id==='home'){const home=await evaluate(homeInspection);verifyHome(home);homeChecks.push({noJs:true,...home});}
         await evaluate(`document.querySelector('.section-directory summary').focus()`);await key('Enter','Enter',13);
         assert.equal(await evaluate(`document.querySelector('.section-directory details').open`),true);
         await evaluate(`document.querySelector('.section-directory__branch summary').focus()`);await key('Enter','Enter',13);
@@ -287,7 +341,7 @@ test('real navigation preview: all ready routes, directions, keyboard, native di
     if(cdp&&targetId)try{await cdp.send('Target.closeTarget',{targetId});}catch{}
     if(cdp&&contextId)try{await cdp.send('Target.disposeBrowserContext',{browserContextId:contextId});}catch{}
     cleanup=await host.closeOwned();for(const socket of sockets)socket.destroy();await new Promise(resolve=>server.close(resolve));
-    const summary={pages:built.pages,buildPath:relative(PROJECT_ROOT,built.buildRoot).replaceAll('\\','/'),passedSubtests:passed,measurements,referenceChecks,missing,foreign,sourceRequests:0,cleanup,
+    const summary={pages:built.pages,buildPath:relative(PROJECT_ROOT,built.buildRoot).replaceAll('\\','/'),passedSubtests:passed,measurements,referenceChecks,homeChecks,missing,foreign,sourceRequests:0,cleanup,
       product:host.info().product,childExited:host.info().childExited,deniedProxyRequests:host.info().deniedProxyRequests,nativeTextOnlyZoomVerified:false};
     writeFileSync(join(run,'summary.json'),JSON.stringify(summary,null,2)+'\n',{flag:'wx'});
     console.log(JSON.stringify({summaryPath:relative(PROJECT_ROOT,join(run,'summary.json')).replaceAll('\\','/'),pages:built.pages.length,passedSubtests:passed,

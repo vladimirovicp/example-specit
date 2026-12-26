@@ -10,10 +10,10 @@ import { safeRelativePath, readBoundedFile } from '../migration/files.mjs';
 import { renderSectionNavigation } from './sections.mjs';
 import { renderArchiveReturns } from './archives.mjs';
 import { isLocalAssetFormat } from './assets.mjs';
+import { renderHomeBody } from './home.mjs';
 
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const RELATIVE = (from, to) => { const path = posix.relative(posix.dirname(from), to); return path.startsWith('../') ? path : './' + (path || posix.basename(to)); };
-const PRIMARY = ['home', 'news', 'about', 'education'];
 const RESERVED_IDS = new Set(['main', 'institute-identity', 'navigation-links']);
 
 export function prepareRegistrySite({ projectRoot = PROJECT_ROOT, mode = 'release' } = {}) {
@@ -148,13 +148,14 @@ export function prepareRegistrySite({ projectRoot = PROJECT_ROOT, mode = 'releas
       (material.processingNotes ? `<p>${escapeText(material.processingNotes)}</p>` : '');
     const home = material.kind === 'home';
     const mainClass = home ? ' home-page' : material.kind === 'article' ? ' news-article' : material.id === 'news' ? ' news-page' : '';
-    const overview = home ? `<section class="content-section home-sections"><h2>Разделы прототипа</h2><ul class="home-sections__list">${PRIMARY.filter(id => id !== 'home').map(id => {
-      const page = emitted.get(id);
-      return `<li><h3><a href="${RELATIVE(material.targetPath, page.targetPath)}">${escapeText(page.title)}</a></h3></li>`;
-    }).join('')}</ul></section>` : '';
+    const context = home ? '' : sectionNavigation.context;
+    const content = home ? renderHomeBody(bodyFragments.get(material.id).html) : bodyFragments.get(material.id).html;
+    const sourceSection = home
+      ? `<section class="prose content-section home-provenance" aria-label="О прототипе и источниках"><h2>О прототипе и источниках</h2>${status}<ul>${sources}</ul></section>`
+      : `<section class="prose content-section" aria-label="Источники"><h2>Источники</h2><ul>${sources}</ul></section>`;
     const archiveReturns = !['home','archive'].includes(material.kind) ? renderArchiveReturns(registry,material.id) : '';
     const returnLink = archiveReturns || (material.kind === 'article' && material.sectionId === 'news' && emitted.has('news') ? `<p class="article-return"><a href="${RELATIVE(material.targetPath, emitted.get('news').targetPath)}">К списку новостей</a></p>` : '');
-    const body = `${sectionNavigation.directory}\n  <main class="site-main container${mainClass}" id="main" tabindex="-1">\n    ${breadcrumb}\n    <header class="page-header"><h1>${escapeText(material.title)}</h1>${status}</header>\n    ${sectionNavigation.parentLink}\n    ${overview}\n    <div class="registry-page-layout${sectionNavigation.context ? ' registry-page-layout--with-navigation' : ''}">${sectionNavigation.context}<div class="page-body${home || material.id === 'news' ? '' : ' prose'}">${bodyFragments.get(material.id).html}${returnLink}</div></div>\n    <section class="prose content-section" aria-label="Источники"><h2>Источники</h2><ul>${sources}</ul></section>\n  </main>`;
+    const body = `${sectionNavigation.directory}\n  <main class="site-main container${mainClass}" id="main" tabindex="-1">\n    ${breadcrumb}\n    <header class="page-header"><h1>${escapeText(home ? 'Институт «Микроб»' : material.title)}</h1>${home ? '' : status}</header>\n    ${sectionNavigation.parentLink}\n    \n    <div class="registry-page-layout${context ? ' registry-page-layout--with-navigation' : ''}">${context}<div class="page-body${home || material.id === 'news' ? '' : ' prose'}">${content}${returnLink}</div></div>\n    ${sourceSection}\n  </main>`;
     inputs.set(material.targetPath, renderPage(template, { title: `${material.title} — демонстрационный прототип института «Микроб»`,
       rootPrefix: '../'.repeat(material.targetPath.split('/').length - 1) || './', navigation, body, registryPreview: true }));
   }

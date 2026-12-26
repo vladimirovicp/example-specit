@@ -292,6 +292,30 @@
       margin-block-start: t.$space-5;
     }
   }
+
+  // Новый registry-показ: порядок в HTML совпадает с порядком чтения и Tab.
+  .home-content {
+    display: grid;
+    gap: t.$space-7;
+
+    > .content-section {
+      margin-block: 0;
+      min-inline-size: 0;
+    }
+  }
+
+  .home-about__link {
+    margin-block: t.$space-4 0;
+  }
+
+  .home-content .news-card__title > .external-note {
+    display: block;
+    margin-block-start: t.$space-1;
+    color: t.$color-muted;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: t.$line-height-body;
+  }
 }
 
 @media (min-width: t.$navigation-breakpoint) {
