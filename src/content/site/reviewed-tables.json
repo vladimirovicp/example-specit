@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-26",
+  "reviewEvidenceRef": "docs/validation/002-tables.md",
+  "sourceRequests": 0,
+  "scientificAccuracyVerified": false,
+  "materials": [
+    {
+      "id": "tables-institute-disser",
+      "sourceUrl": "https://www.microbe.ru/disser/",
+      "captureId": "legacy-batch-01-03",
+      "retrievedAt": "2026-12-24T16:50:46.615Z",
+      "contentExtent": "full",
+      "bodySha256": "5272475a6bc507df6a11656191c5e49299e9e1aa999998753c564c265008d950",
+      "oldBodySha256": null,
+      "uses": 0,
+      "audit": {
+        "sourceTables": 1,
+        "sourceRows": 22,
+        "tables": [
+          {
+            "rows": 22,
+            "columns": 3,
+            "headerRows": 1,
+            "groupRows": [],
+            "addedColumnLabels": 0
+          }
+        ],
+        "textPreserved": true,
+        "sourceTextSha256": "602796bf6ac132949bc8d291998a50f24899b8e814de40b8f2043bc1ead7ed22",
+        "normalizedTextCharacters": 3149,
+        "cellProjectionPreserved": true,
+        "sourceCellProjectionSha256": "7dd3269cdb654945835ae2478748b6e9fbb77a4f232547300c1cc54ba20486c7",
+        "addedInterfaceColumnLabels": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "tables-education-budget",
+      "sourceUrl": "https://www.microbe.ru/sveden/budget",
+      "captureId": "legacy-batch-02-11",
+      "retrievedAt": "2026-12-24T17:04:42.135Z",
+      "contentExtent": "full",
+      "bodySha256": "ce68f2aea33e9cb5ae0af0715510cf8a5fdbc133cf7b3319287ad869a69dd856",
+      "oldBodySha256": null,
+      "uses": 0,
+      "audit": {
+        "sourceTables": 2,
+        "sourceRows": 11,
+        "tables": [
+          {
+            "rows": 3,
+            "columns": 3,
+            "headerRows": 2,
+            "groupRows": [],
+            "addedColumnLabels": 0
+          },
+          {
+            "rows": 8,
+            "columns": 7,
+            "headerRows": 2,
+            "groupRows": [
+              2,
+              4,
+              6
+            ],
+            "addedColumnLabels": 0
+          }
+        ],
+        "textPreserved": true,
+        "sourceTextSha256": "a2ea12174caa0679205f7bba29571b76fe04011fa4008f5ad0e0be15e138e741",
+        "normalizedTextCharacters": 1686,
+        "cellProjectionPreserved": true,
+        "sourceCellProjectionSha256": "3fc3e16731aff2e2725b30a2d6bb843ae09e247c28d9f303845e3dde26daff03",
+        "addedInterfaceColumnLabels": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "tables-education-inter",
+      "sourceUrl": "https://www.microbe.ru/sveden/inter/",
+      "captureId": "legacy-batch-02-14",
+      "retrievedAt": "2026-12-24T17:04:51.456Z",
+      "contentExtent": "excerpt",
+      "bodySha256": "638b76245a10a44f19bdf7766c8cfb354ce6c221edb7401e6fb29ead64bcab92",
+      "oldBodySha256": null,
+      "uses": 1,
+      "audit": {
+        "sourceTables": 1,
+        "sourceRows": 13,
+        "tables": [
+          {
+            "rows": 13,
+            "columns": 7,
+            "headerRows": 1,
+            "groupRows": [],
+            "addedColumnLabels": 0
+          }
+        ],
+        "textPreserved": true,
+        "sourceTextSha256": "013e9c0db6cf8dfc6a354314b99be68eb12a31570af3dbf26ee0472217d41c0f",
+        "normalizedTextCharacters": 3855,
+        "cellProjectionPreserved": true,
+        "sourceCellProjectionSha256": "98efe531d97b9490d401de485574a89c10fce8cabc4c8b11e22bb9be10c09649",
+        "addedInterfaceColumnLabels": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "tables-kns-commissions",
+      "sourceUrl": "https://www.microbe.ru/kns/problemn/",
+      "captureId": "legacy-batch-02-16",
+      "retrievedAt": "2026-12-24T17:04:57.672Z",
+      "contentExtent": "full",
+      "bodySha256": "21aabf287265c456d91a924a97111ea37c5b447517b08f7d8301b7b20876e453",
+      "oldBodySha256": null,
+      "uses": 0,
+      "audit": {
+        "sourceTables": 5,
+        "sourceRows": 155,
+        "tables": [
+          {
+            "rows": 29,
+            "columns": 3,
+            "headerRows": 0,
+            "groupRows": [
+              0,
+              2,
+              4,
+              6
+            ],
+            "addedColumnLabels": 3
+          },
+          {
+            "rows": 31,
+            "columns": 3,
+            "headerRows": 0,
+            "groupRows": [
+              0,
+              2,
+              4,
+              6
+            ],
+            "addedColumnLabels": 3
+          },
+          {
+            "rows": 28,
+            "columns": 3,
+            "headerRows": 0,
+            "groupRows": [
+              0,
+              2,
+              4,
+              6
+            ],
+            "addedColumnLabels": 3
+          },
+          {
+            "rows": 34,
+            "columns": 3,
+            "headerRows": 0,
+            "groupRows": [
+              0,
+              2,
+              4,
+              6
+            ],
+            "addedColumnLabels": 3
+          },
+          {
+            "rows": 33,
+            "columns": 3,
+            "headerRows": 0,
+            "groupRows": [
+              0,
+              2,
+              4,
+              6
+            ],
+            "addedColumnLabels": 3
+          }
+        ],
+        "textPreserved": true,
+        "sourceTextSha256": "e7ef6895563ac3e3ea2951df839f0cc4ee65c53f5640e59c54de028b79b973c0",
+        "normalizedTextCharacters": 32435,
+        "cellProjectionPreserved": true,
+        "sourceCellProjectionSha256": "edb296e6178ebd45a50f32c97e0bbd26f33ff195b25c0a60309039ae425d1c7e",
+        "addedInterfaceColumnLabels": 15,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "kns-root",
+      "sourceUrl": "https://www.microbe.ru/kns/",
+      "captureId": "legacy-batch-01-18",
+      "retrievedAt": "2026-12-24T16:51:33.217Z",
+      "contentExtent": "full",
+      "bodySha256": "c23022e8ba2f2c68fd8aceb97792cc1296a1526a67be50e8bbae27b01b62336d",
+      "oldBodySha256": "0630469dfa47bc39a453db65f20d72370ef68e6a3951fd3bbc392e9b8c6d54b5",
+      "uses": 0,
+      "audit": {
+        "sourceTables": 1,
+        "sourceRows": 21,
+        "tables": [
+          {
+            "rows": 21,
+            "columns": 3,
+            "headerRows": 0,
+            "groupRows": [
+              0,
+              1,
+              3,
+              6,
+              8,
+              13
+            ],
+            "addedColumnLabels": 3
+          }
+        ],
+        "textPreserved": true,
+        "sourceTextSha256": "f7be76a041258bd0ae958ace3c1728c1c350465d80d7c9a9d737638b1bf8363a",
+        "normalizedTextCharacters": 10702,
+        "cellProjectionPreserved": true,
+        "sourceCellProjectionSha256": "68ab6bfe8d072fede89490599e9abf0078eb70a7145a3e7510f08beaaf46e37b",
+        "addedInterfaceColumnLabels": 3,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    }
+  ],
+  "aliases": [
+    {
+      "addressId": "ADDR-027",
+      "sourceUrl": "https://www.microbe.ru/main/sveden/budget/",
+      "materialId": "tables-education-budget",
+      "method": "identical-snapshot-and-resolved-material-references",
+      "snapshotSha256": "977081770e2deabeb2a97e0538238017deaab9338fd701fd02429a5189358d09",
+      "resolvedReferencesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "resolvedReferenceCount": 0,
+      "canonicalCaptureId": "legacy-batch-02-11",
+      "aliasCaptureId": "legacy-batch-02-27",
+      "reviewEvidenceRef": "docs/validation/002-tables.md"
+    }
+  ]
+}

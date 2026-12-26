@@ -81,7 +81,7 @@ test('gov-design: токены типографики/ритма и прежня
 });
 
 test('gov-design: нет обрезания, фиксированных текстовых высот и декоративной анимации', () => {
-  const css = ['_base.scss', '_layout.scss', 'components/_navigation.scss', 'components/_news.scss', 'components/_documents.scss']
+  const css = ['_base.scss', '_layout.scss', 'components/_navigation.scss', 'components/_news.scss', 'components/_documents.scss', 'components/_tables.scss']
     .map((path) => read(`src/styles/${path}`).replace(/\/\/[^\n]*/g, '')).join('\n');
   assert.doesNotMatch(css, /line-clamp|text-overflow|overflow(?:-x)?:\s*hidden|(?:^|[;{}\s])height\s*:|\banimation\s*:|\btransition\s*:/);
 });

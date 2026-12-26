@@ -1,0 +1,504 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-26",
+  "reviewEvidenceRef": "docs/validation/002-reference-pages.md",
+  "sourceRequests": 0,
+  "scientificAccuracyVerified": false,
+  "materials": [
+    {
+      "id": "reference-institute-rid",
+      "sourceUrl": "https://www.microbe.ru/rid/",
+      "captureId": "legacy-batch-01-09",
+      "retrievedAt": "2026-12-24T16:51:05.254Z",
+      "contentExtent": "excerpt",
+      "sourceTreeSha256": "15fad90aa3b50abe219a78729814e2defe8c874bcad81be7560c2b3d34aeebf9",
+      "bodySha256": "884076d453e92f16855e95a62d730e78c5d5749ddb89a122047b9108a82f0aa9",
+      "uses": 1,
+      "audit": {
+        "textPreserved": true,
+        "sourceTextSha256": "9c9fb6b3cfa78b9933d5eff7db7066ae7c48849240adaa17ca039a783aac616b",
+        "normalizedTextCharacters": 749,
+        "webLinks": 1,
+        "emptyDuplicateLinksRemoved": 0,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false,
+        "omittedForms": 0,
+        "retainedSourceTextSha256": "c455bf6ac41fa798e0c794bac2aa85514378f3efd337b69855a16d34b8070cf9",
+        "retainedSourceTextCharacters": 622,
+        "retainedSourceTextPreserved": true,
+        "inertMailReferences": 0,
+        "inertHttpReferences": 1,
+        "omissions": [],
+        "interfaceIds": [
+          "reference-note-reference-institute-rid-2",
+          "reference-note-reference-institute-rid-3"
+        ],
+        "interfaceNamedLinks": 0,
+        "protocolAllowlistExpanded": false
+      },
+      "inertReferences": [
+        {
+          "contentId": "source-reference-reference-institute-rid-1",
+          "kind": "http",
+          "sourcePath": [
+            11,
+            8
+          ],
+          "sourceNodeSha256": "36e295d75ab7202b56472bf819624d366911305f240dbcd25f04ecddcb09456a",
+          "targetSha256": "281b5cafa1f13bccda5536a8f9248250bf89de1a03d4341d8cfcba3274f4b896",
+          "renderedTextSha256": "7dfaa4f6c538917f8dc8ab4b998fe6abd19ed930b6b41900c1fae626a6afb089",
+          "targetVisible": true,
+          "activated": false
+        }
+      ],
+      "namedLinks": [],
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "reference-institute-contacts",
+      "sourceUrl": "https://www.microbe.ru/contacts/",
+      "captureId": "legacy-batch-01-17",
+      "retrievedAt": "2026-12-24T16:51:30.107Z",
+      "contentExtent": "excerpt",
+      "sourceTreeSha256": "521a647a73d55a76b388c857df08624a470eb2b68c11498d280ca7a76122daf4",
+      "bodySha256": "1587c69c4f150e09e9009ced04a3695c9a0063422ba40e838ecf2cb3ac9c05d2",
+      "uses": 0,
+      "audit": {
+        "textPreserved": true,
+        "sourceTextSha256": "a655aa1ee5fc2d4ffb1b0e19dfd459bab0a990d1ba0ab3595ab613c4a88253cb",
+        "normalizedTextCharacters": 1648,
+        "webLinks": 0,
+        "emptyDuplicateLinksRemoved": 0,
+        "omittedImages": 1,
+        "omittedTables": 2,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false,
+        "omittedForms": 1,
+        "retainedSourceTextSha256": "53718f43909072572cf2972a4d60bafda6eda2312a715bf6d2b0d587b570e899",
+        "retainedSourceTextCharacters": 1450,
+        "retainedSourceTextPreserved": true,
+        "inertMailReferences": 10,
+        "inertHttpReferences": 0,
+        "omissions": [
+          {
+            "kind": "form",
+            "path": [
+              11
+            ],
+            "sourceNodeSha256": "7af2b42e4449bd38fbd6039cb90f6d7e8212ed023dff7a5a35038d923e396aff",
+            "sourceTagCounts": {
+              "form": 1,
+              "p": 5,
+              "span": 4,
+              "table": 2,
+              "tbody": 2,
+              "tr": 6,
+              "td": 13,
+              "input": 4,
+              "textarea": 1,
+              "img": 1
+            }
+          }
+        ],
+        "interfaceIds": [
+          "reference-note-reference-institute-contacts-11",
+          "reference-note-reference-institute-contacts-12"
+        ],
+        "interfaceNamedLinks": 0,
+        "protocolAllowlistExpanded": false
+      },
+      "inertReferences": [
+        {
+          "contentId": "source-reference-reference-institute-contacts-1",
+          "kind": "mail",
+          "sourcePath": [
+            3,
+            11
+          ],
+          "sourceNodeSha256": "0d89589baf99cc551b56a720bc829ab796f750794f0284d466975cefd2ee678a",
+          "targetSha256": "9cdc6e9cb8c2501ba1499f900c948f8450f114bcb78361cfdb02fd0964ea582f",
+          "renderedTextSha256": "9cdc6e9cb8c2501ba1499f900c948f8450f114bcb78361cfdb02fd0964ea582f",
+          "targetVisible": true,
+          "activated": false
+        },
+        {
+          "contentId": "source-reference-reference-institute-contacts-2",
+          "kind": "mail",
+          "sourcePath": [
+            5,
+            10
+          ],
+          "sourceNodeSha256": "0d89589baf99cc551b56a720bc829ab796f750794f0284d466975cefd2ee678a",
+          "targetSha256": "9cdc6e9cb8c2501ba1499f900c948f8450f114bcb78361cfdb02fd0964ea582f",
+          "renderedTextSha256": "9cdc6e9cb8c2501ba1499f900c948f8450f114bcb78361cfdb02fd0964ea582f",
+          "targetVisible": true,
+          "activated": false
+        },
+        {
+          "contentId": "source-reference-reference-institute-contacts-3",
+          "kind": "mail",
+          "sourcePath": [
+            7,
+            11
+          ],
+          "sourceNodeSha256": "0d89589baf99cc551b56a720bc829ab796f750794f0284d466975cefd2ee678a",
+          "targetSha256": "9cdc6e9cb8c2501ba1499f900c948f8450f114bcb78361cfdb02fd0964ea582f",
+          "renderedTextSha256": "9cdc6e9cb8c2501ba1499f900c948f8450f114bcb78361cfdb02fd0964ea582f",
+          "targetVisible": true,
+          "activated": false
+        },
+        {
+          "contentId": "source-reference-reference-institute-contacts-4",
+          "kind": "mail",
+          "sourcePath": [
+            9,
+            12
+          ],
+          "sourceNodeSha256": "0d89589baf99cc551b56a720bc829ab796f750794f0284d466975cefd2ee678a",
+          "targetSha256": "9cdc6e9cb8c2501ba1499f900c948f8450f114bcb78361cfdb02fd0964ea582f",
+          "renderedTextSha256": "9cdc6e9cb8c2501ba1499f900c948f8450f114bcb78361cfdb02fd0964ea582f",
+          "targetVisible": true,
+          "activated": false
+        },
+        {
+          "contentId": "source-reference-reference-institute-contacts-5",
+          "kind": "mail",
+          "sourcePath": [
+            9,
+            24
+          ],
+          "sourceNodeSha256": "0d89589baf99cc551b56a720bc829ab796f750794f0284d466975cefd2ee678a",
+          "targetSha256": "9cdc6e9cb8c2501ba1499f900c948f8450f114bcb78361cfdb02fd0964ea582f",
+          "renderedTextSha256": "9cdc6e9cb8c2501ba1499f900c948f8450f114bcb78361cfdb02fd0964ea582f",
+          "targetVisible": true,
+          "activated": false
+        },
+        {
+          "contentId": "source-reference-reference-institute-contacts-6",
+          "kind": "mail",
+          "sourcePath": [
+            9,
+            39
+          ],
+          "sourceNodeSha256": "0d89589baf99cc551b56a720bc829ab796f750794f0284d466975cefd2ee678a",
+          "targetSha256": "9cdc6e9cb8c2501ba1499f900c948f8450f114bcb78361cfdb02fd0964ea582f",
+          "renderedTextSha256": "9cdc6e9cb8c2501ba1499f900c948f8450f114bcb78361cfdb02fd0964ea582f",
+          "targetVisible": true,
+          "activated": false
+        },
+        {
+          "contentId": "source-reference-reference-institute-contacts-7",
+          "kind": "mail",
+          "sourcePath": [
+            9,
+            54
+          ],
+          "sourceNodeSha256": "0d89589baf99cc551b56a720bc829ab796f750794f0284d466975cefd2ee678a",
+          "targetSha256": "9cdc6e9cb8c2501ba1499f900c948f8450f114bcb78361cfdb02fd0964ea582f",
+          "renderedTextSha256": "9cdc6e9cb8c2501ba1499f900c948f8450f114bcb78361cfdb02fd0964ea582f",
+          "targetVisible": true,
+          "activated": false
+        },
+        {
+          "contentId": "source-reference-reference-institute-contacts-8",
+          "kind": "mail",
+          "sourcePath": [
+            9,
+            57
+          ],
+          "sourceNodeSha256": "b2004fe37052e5b4964ed92675fce0a049002358261b021687a40fc3adef7e56",
+          "targetSha256": "b53221923339146af984c1d97f86112bf6e50299e76810c5efd306665c65e830",
+          "renderedTextSha256": "b53221923339146af984c1d97f86112bf6e50299e76810c5efd306665c65e830",
+          "targetVisible": true,
+          "activated": false
+        },
+        {
+          "contentId": "source-reference-reference-institute-contacts-9",
+          "kind": "mail",
+          "sourcePath": [
+            9,
+            72
+          ],
+          "sourceNodeSha256": "0d89589baf99cc551b56a720bc829ab796f750794f0284d466975cefd2ee678a",
+          "targetSha256": "9cdc6e9cb8c2501ba1499f900c948f8450f114bcb78361cfdb02fd0964ea582f",
+          "renderedTextSha256": "9cdc6e9cb8c2501ba1499f900c948f8450f114bcb78361cfdb02fd0964ea582f",
+          "targetVisible": true,
+          "activated": false
+        },
+        {
+          "contentId": "source-reference-reference-institute-contacts-10",
+          "kind": "mail",
+          "sourcePath": [
+            9,
+            84
+          ],
+          "sourceNodeSha256": "0d89589baf99cc551b56a720bc829ab796f750794f0284d466975cefd2ee678a",
+          "targetSha256": "9cdc6e9cb8c2501ba1499f900c948f8450f114bcb78361cfdb02fd0964ea582f",
+          "renderedTextSha256": "9cdc6e9cb8c2501ba1499f900c948f8450f114bcb78361cfdb02fd0964ea582f",
+          "targetVisible": true,
+          "activated": false
+        }
+      ],
+      "namedLinks": [],
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "reference-education-common",
+      "sourceUrl": "https://www.microbe.ru/sveden/common/",
+      "captureId": "legacy-batch-02-01",
+      "retrievedAt": "2026-12-24T17:04:11.072Z",
+      "contentExtent": "excerpt",
+      "sourceTreeSha256": "514febf47117f57e9d9a6274af23d2221d246a2db03b3ca327084c405496340b",
+      "bodySha256": "1ab674adf22b05b2aec7a263bc732fb5016041c2eff795b312a0ad8208d6b663",
+      "uses": 1,
+      "audit": {
+        "textPreserved": true,
+        "sourceTextSha256": "166fd4b323bf16516270132dc25449bf093908a698e52e3ccd7a40e1151b3fe4",
+        "normalizedTextCharacters": 1347,
+        "webLinks": 1,
+        "emptyDuplicateLinksRemoved": 0,
+        "omittedImages": 1,
+        "omittedTables": 1,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false,
+        "omittedForms": 0,
+        "retainedSourceTextSha256": "002b608547ec15d5ee0f5f4eafa26ae24cf60dd5065387f578d5bba8371f0b95",
+        "retainedSourceTextCharacters": 1159,
+        "retainedSourceTextPreserved": true,
+        "inertMailReferences": 2,
+        "inertHttpReferences": 1,
+        "omissions": [
+          {
+            "kind": "decorative-layout",
+            "path": [
+              6
+            ],
+            "sourceNodeSha256": "752b1ad1a31c1871169e53c4172b824f0c77b323684992065951ec9068030a4a",
+            "sourceTagCounts": {
+              "table": 1,
+              "tbody": 1,
+              "tr": 1,
+              "td": 1,
+              "img": 1
+            }
+          }
+        ],
+        "interfaceIds": [
+          "reference-note-reference-education-common-4"
+        ],
+        "interfaceNamedLinks": 0,
+        "protocolAllowlistExpanded": false
+      },
+      "inertReferences": [
+        {
+          "contentId": "source-reference-reference-education-common-1",
+          "kind": "http",
+          "sourcePath": [
+            3,
+            46
+          ],
+          "sourceNodeSha256": "e6037b9445c0dbfc30ce2efe50f5b5f0fe90251e911940b55e04ade7faf85e2c",
+          "targetSha256": "ef368b473ddf559dc75c3f7a7be14370e73f3abe9d571bdf576dd27c4c69197c",
+          "renderedTextSha256": "ef368b473ddf559dc75c3f7a7be14370e73f3abe9d571bdf576dd27c4c69197c",
+          "targetVisible": true,
+          "activated": false
+        },
+        {
+          "contentId": "source-reference-reference-education-common-2",
+          "kind": "mail",
+          "sourcePath": [
+            3,
+            72
+          ],
+          "sourceNodeSha256": "cd1964d17436e920a3837f205d8775d4d94b64d483a157e448757357ff2bab7e",
+          "targetSha256": "b53221923339146af984c1d97f86112bf6e50299e76810c5efd306665c65e830",
+          "renderedTextSha256": "b53221923339146af984c1d97f86112bf6e50299e76810c5efd306665c65e830",
+          "targetVisible": true,
+          "activated": false
+        },
+        {
+          "contentId": "source-reference-reference-education-common-3",
+          "kind": "mail",
+          "sourcePath": [
+            3,
+            75
+          ],
+          "sourceNodeSha256": "0d89589baf99cc551b56a720bc829ab796f750794f0284d466975cefd2ee678a",
+          "targetSha256": "9cdc6e9cb8c2501ba1499f900c948f8450f114bcb78361cfdb02fd0964ea582f",
+          "renderedTextSha256": "9cdc6e9cb8c2501ba1499f900c948f8450f114bcb78361cfdb02fd0964ea582f",
+          "targetVisible": true,
+          "activated": false
+        }
+      ],
+      "namedLinks": [],
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "reference-education-education",
+      "sourceUrl": "https://www.microbe.ru/sveden/education/",
+      "captureId": "legacy-batch-02-04",
+      "retrievedAt": "2026-12-24T17:04:20.388Z",
+      "contentExtent": "excerpt",
+      "sourceTreeSha256": "0c3caebb959bc9f8d1a8740797fcbcc30e5e1832288530c4237b10e83616ed6b",
+      "bodySha256": "08a35cd08e09bd0d58c1212e1e0afff3734f4d87cfbde8aab1c3f028e114405c",
+      "uses": 10,
+      "audit": {
+        "textPreserved": true,
+        "sourceTextSha256": "d2c9e2b47df7d652180ac16cc5c05b5f03076dd766a5123efe3b7da68e02faae",
+        "normalizedTextCharacters": 3540,
+        "webLinks": 10,
+        "emptyDuplicateLinksRemoved": 0,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false,
+        "omittedForms": 0,
+        "retainedSourceTextSha256": "4ac618d62396d3cde1e81adf54cdc9246f63e4f654adbe034dba99dda3a7e37a",
+        "retainedSourceTextCharacters": 3356,
+        "retainedSourceTextPreserved": true,
+        "inertMailReferences": 2,
+        "inertHttpReferences": 0,
+        "omissions": [],
+        "interfaceIds": [
+          "reference-note-reference-education-education-2",
+          "reference-note-reference-education-education-5"
+        ],
+        "interfaceNamedLinks": 1,
+        "protocolAllowlistExpanded": false
+      },
+      "inertReferences": [
+        {
+          "contentId": "source-reference-reference-education-education-3",
+          "kind": "mail",
+          "sourcePath": [
+            3,
+            106
+          ],
+          "sourceNodeSha256": "0d89589baf99cc551b56a720bc829ab796f750794f0284d466975cefd2ee678a",
+          "targetSha256": "9cdc6e9cb8c2501ba1499f900c948f8450f114bcb78361cfdb02fd0964ea582f",
+          "renderedTextSha256": "9cdc6e9cb8c2501ba1499f900c948f8450f114bcb78361cfdb02fd0964ea582f",
+          "targetVisible": true,
+          "activated": false
+        },
+        {
+          "contentId": "source-reference-reference-education-education-4",
+          "kind": "mail",
+          "sourcePath": [
+            3,
+            109
+          ],
+          "sourceNodeSha256": "b2004fe37052e5b4964ed92675fce0a049002358261b021687a40fc3adef7e56",
+          "targetSha256": "b53221923339146af984c1d97f86112bf6e50299e76810c5efd306665c65e830",
+          "renderedTextSha256": "b53221923339146af984c1d97f86112bf6e50299e76810c5efd306665c65e830",
+          "targetVisible": true,
+          "activated": false
+        }
+      ],
+      "namedLinks": [
+        {
+          "contentId": "source-unnamed-link-reference-education-education-1",
+          "sourcePath": [
+            3,
+            29
+          ],
+          "sourceNodeSha256": "f90785ac4a0602b34346bb1c93255c8362e414429757a8f0b9ba8aec95d0be8a",
+          "targetSha256": "cd248de6e348604adca5ae6d0f322182c5b358bb53670d2546de883a3384ddf4"
+        }
+      ],
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "reference-education-celevoe",
+      "sourceUrl": "https://www.microbe.ru/abitur/celevoe/",
+      "captureId": "legacy-batch-02-15",
+      "retrievedAt": "2026-12-24T17:04:54.563Z",
+      "contentExtent": "excerpt",
+      "sourceTreeSha256": "237442b8e9234cd0295e14e03812dc2b4a2df9d267d21ec38ebfbbb886c3a085",
+      "bodySha256": "b5970e903963355e91146aa24fbfebd977dceae6f2564f87fe9b107a9e281b12",
+      "uses": 4,
+      "audit": {
+        "textPreserved": true,
+        "sourceTextSha256": "c6b46411b89798d91feddd2442b687a9c9d8861763bab966cd9380bc3496bf37",
+        "normalizedTextCharacters": 746,
+        "webLinks": 4,
+        "emptyDuplicateLinksRemoved": 0,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false,
+        "omittedForms": 0,
+        "retainedSourceTextSha256": "c11bbe1d578063198f04fbf7aaa3d54e2d2a9157a630689fd98e7b842a4e94f5",
+        "retainedSourceTextCharacters": 639,
+        "retainedSourceTextPreserved": true,
+        "inertMailReferences": 1,
+        "inertHttpReferences": 0,
+        "omissions": [],
+        "interfaceIds": [
+          "reference-note-reference-education-celevoe-2"
+        ],
+        "interfaceNamedLinks": 0,
+        "protocolAllowlistExpanded": false
+      },
+      "inertReferences": [
+        {
+          "contentId": "source-reference-reference-education-celevoe-1",
+          "kind": "mail",
+          "sourcePath": [
+            3,
+            7
+          ],
+          "sourceNodeSha256": "91bc19e513d73f8cc28df41a393e8c1247621070bcebe732975b77a607bc07d7",
+          "targetSha256": "c52705c04eac59214c8d282e05d892ec9f20f99eb7df3ce778aaa56f834ce9ca",
+          "renderedTextSha256": "c52705c04eac59214c8d282e05d892ec9f20f99eb7df3ce778aaa56f834ce9ca",
+          "targetVisible": true,
+          "activated": false
+        }
+      ],
+      "namedLinks": [],
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    }
+  ],
+  "aliases": [],
+  "unmergedVariants": [
+    {
+      "addressId": "ADDR-021",
+      "sourceUrl": "https://www.microbe.ru/main/contacts/",
+      "canonicalUrl": "https://www.microbe.ru/contacts/",
+      "issueId": "variant-ADDR-021",
+      "merged": false,
+      "comparisonFailure": "variant: exact snapshot bytes differ"
+    }
+  ]
+}

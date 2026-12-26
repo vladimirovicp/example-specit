@@ -7,6 +7,7 @@ import { reviewedFragment } from '../../tools/site/fragment.mjs';
 const read=p=>readProjectFile(PROJECT_ROOT,p);
 const registry=JSON.parse(read('src/content/site/registry.json'));
 const receipt=JSON.parse(read('src/content/site/reviewed-directions.json'));
+const tableRevision=JSON.parse(read('src/content/site/reviewed-tables.json'));
 
 test('real navigation: observed source scope, four genuine direction landings and ready-only local hrefs',()=>{
   const graph=validateSections(registry);assert.equal(graph.roots.length,4);assert.equal(graph.sections.size,61);
@@ -26,11 +27,13 @@ test('real navigation: observed source scope, four genuine direction landings an
   assert.equal(registry.snapshot.claim,'incomplete');assert.equal(registry.snapshot.cutoffAt,null);
 });
 
-for(const proof of receipt.materials)test(`real direction ${proof.id}: reviewed excerpt bound to public receipt, no raw dependency`,()=>{
-  const m=registry.materials.find(m=>m.id===proof.id);assert.ok(m);assert.equal(m.contentExtent,'excerpt');assert.equal(m.contentState,'reviewed');
+for(const proof of receipt.materials)test(`real direction ${proof.id}: current reviewed version bound to its receipt, no raw dependency`,()=>{
+  const revision=tableRevision.materials.find(p=>p.id===proof.id),current=revision??proof;
+  if(revision){assert.equal(revision.oldBodySha256,proof.bodySha256);assert.ok(registry.materials.find(m=>m.id===proof.id).reviewEvidenceRefs.includes(tableRevision.reviewEvidenceRef));}
+  const m=registry.materials.find(m=>m.id===proof.id);assert.ok(m);assert.equal(m.contentExtent,current.contentExtent);assert.equal(m.contentState,'reviewed');
   assert.ok(m.reviewEvidenceRefs.includes(receipt.reviewEvidenceRef));read(receipt.reviewEvidenceRef);
   const bytes=read(m.bodyPath),html=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
-  assert.equal(createHash('sha256').update(bytes).digest('hex'),proof.bodySha256);assert.ok(!/<h1\b|<img\b|<script\b|mailto:|tel:/.test(html));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),current.bodySha256);assert.ok(!/<h1\b|<img\b|<script\b|mailto:|tel:/.test(html));
   reviewedFragment(html,node=>({href:node.attrs.href}));
   const source=registry.captures.find(c=>m.captureIds.includes(c.id));assert.ok(source&&source.batchId==='batch-01'&&source.retrievedAt.startsWith('2026-12-24'));
 });

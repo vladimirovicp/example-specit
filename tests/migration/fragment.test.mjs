@@ -35,3 +35,17 @@ test('reviewed fragment: external note is generated text, image dimensions canno
   assert.match(link.html, /\(внешний сайт\)/);
   assert.throws(() => reviewedFragment('<img src="./image.png" alt="Image">', () => ({ src: './image.png' })), /dimensions/);
 });
+
+const tableRegion=(headers='h')=>`<div class="table-scroll" role="group" tabindex="0" aria-labelledby="cap"><table><caption id="cap">Source table</caption><thead><tr><th id="h" scope="col">Value</th></tr></thead><tbody><tr><td headers="${headers}">42</td></tr></tbody></table></div>`;
+test('reviewed fragment: narrow named table scroll group and same-table header references accepted',()=>{
+  assert.equal(reviewedFragment(tableRegion()).html,tableRegion());
+});
+for(const [label,html]of[
+  ['missing header',tableRegion('missing')],
+  ['header points to caption',tableRegion('cap')],
+  ['cross table header',tableRegion().replace('</div>','<table><tr><td headers="h">Other</td></tr></table></div>')],
+  ['bad scope',tableRegion().replace('scope="col"','scope="bad"')],
+  ['missing scroll label',tableRegion().replace('aria-labelledby="cap"','aria-labelledby="missing"')],
+  ['arbitrary focusable div','<div tabindex="0">Not table scroll</div>'],
+  ['false role',tableRegion().replace('role="group"','role="button"')],
+])test('reviewed fragment refuses table '+label,()=>assert.throws(()=>reviewedFragment(html),/fragment:/));

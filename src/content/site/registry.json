@@ -209,7 +209,7 @@
       "parentId": "institute",
       "order": 2,
       "kind": "section",
-      "landingMaterialId": null,
+      "landingMaterialId": "tables-institute-disser",
       "sourceAddressIds": [
         "ADDR-010"
       ],
@@ -289,7 +289,7 @@
       "parentId": "institute",
       "order": 8,
       "kind": "section",
-      "landingMaterialId": null,
+      "landingMaterialId": "reference-institute-rid",
       "sourceAddressIds": [
         "ADDR-045"
       ],
@@ -417,7 +417,7 @@
       "parentId": "institute",
       "order": 16,
       "kind": "section",
-      "landingMaterialId": null,
+      "landingMaterialId": "reference-institute-contacts",
       "sourceAddressIds": [
         "ADDR-007"
       ],
@@ -582,7 +582,7 @@
       "parentId": "education",
       "order": 0,
       "kind": "section",
-      "landingMaterialId": null,
+      "landingMaterialId": "reference-education-common",
       "sourceAddressIds": [
         "ADDR-052"
       ],
@@ -630,7 +630,7 @@
       "parentId": "education",
       "order": 3,
       "kind": "section",
-      "landingMaterialId": null,
+      "landingMaterialId": "reference-education-education",
       "sourceAddressIds": [
         "ADDR-055"
       ],
@@ -742,7 +742,7 @@
       "parentId": "education",
       "order": 10,
       "kind": "section",
-      "landingMaterialId": null,
+      "landingMaterialId": "tables-education-budget",
       "sourceAddressIds": [
         "ADDR-051"
       ],
@@ -790,7 +790,7 @@
       "parentId": "education",
       "order": 13,
       "kind": "section",
-      "landingMaterialId": null,
+      "landingMaterialId": "tables-education-inter",
       "sourceAddressIds": [
         "ADDR-058"
       ],
@@ -806,7 +806,7 @@
       "parentId": "admissions",
       "order": 0,
       "kind": "section",
-      "landingMaterialId": null,
+      "landingMaterialId": "reference-education-celevoe",
       "sourceAddressIds": [
         "ADDR-003"
       ],
@@ -838,7 +838,7 @@
       "parentId": "kns",
       "order": 1,
       "kind": "section",
-      "landingMaterialId": null,
+      "landingMaterialId": "tables-kns-commissions",
       "sourceAddressIds": [
         "ADDR-014"
       ],
@@ -1214,11 +1214,12 @@
       "assetIds": [],
       "revisionLabel": null,
       "contentState": "reviewed",
-      "contentExtent": "excerpt",
-      "processingNotes": "Показан текст о совете из сохранённого источника. Таблица персонального состава и остальные подразделы ещё не перенесены. Актуальность исторических формулировок отдельно не подтверждалась.",
+      "contentExtent": "full",
+      "processingNotes": "Основной текст и таблицы сохранённой страницы перенесены с сохранением исходных ячеек, чисел, ролей и объединений. Достоверность и актуальность сведений отдельно не подтверждались. Таблицы доступны с горизонтальной прокруткой; связи заголовков добавлены для чтения. Названия колонок «№», «Участник», «Должность и организация» — интерфейсные пояснения, не цитата исходной шапки. Полнота относится к основному содержимому этой страницы, не ко всем материалам направления.",
       "reviewedAt": "2026-12-26",
       "reviewEvidenceRefs": [
-        "docs/validation/002-navigation.md"
+        "docs/validation/002-navigation.md",
+        "docs/validation/002-tables.md"
       ],
       "issueIds": []
     },
@@ -2095,13 +2096,260 @@
         "docs/validation/002-archives.md"
       ],
       "issueIds": []
+    },
+    {
+      "id": "tables-institute-disser",
+      "kind": "section",
+      "title": "Диссертационный совет",
+      "sectionId": "institute-disser",
+      "targetPath": "disser/index.html",
+      "bodyPath": "src/content/site/bodies/tables-institute-disser.html",
+      "publishedAt": null,
+      "sourceOrder": null,
+      "primaryAddressId": "ADDR-010",
+      "sourceAddressIds": [
+        "ADDR-010"
+      ],
+      "captureIds": [
+        "legacy-batch-01-03"
+      ],
+      "assetIds": [],
+      "revisionLabel": null,
+      "contentState": "reviewed",
+      "contentExtent": "full",
+      "processingNotes": "Основной текст и таблицы сохранённой страницы перенесены с сохранением исходных ячеек, чисел, ролей и объединений. Достоверность и актуальность сведений отдельно не подтверждались. Таблицы доступны с горизонтальной прокруткой; связи заголовков добавлены для чтения. Полнота относится к основному содержимому этой страницы, не ко всем материалам направления.",
+      "reviewedAt": "2026-12-26",
+      "reviewEvidenceRefs": [
+        "docs/validation/002-tables.md"
+      ],
+      "issueIds": []
+    },
+    {
+      "id": "tables-education-budget",
+      "kind": "section",
+      "title": "Финансово-хозяйственная деятельность",
+      "sectionId": "education-sveden-budget",
+      "targetPath": "sveden/budget/index.html",
+      "bodyPath": "src/content/site/bodies/tables-education-budget.html",
+      "publishedAt": null,
+      "sourceOrder": null,
+      "primaryAddressId": "ADDR-051",
+      "sourceAddressIds": [
+        "ADDR-051",
+        "ADDR-027"
+      ],
+      "captureIds": [
+        "legacy-batch-02-11",
+        "legacy-batch-02-27"
+      ],
+      "assetIds": [],
+      "revisionLabel": null,
+      "contentState": "reviewed",
+      "contentExtent": "full",
+      "processingNotes": "Основной текст и таблицы сохранённой страницы перенесены с сохранением исходных ячеек, чисел, ролей и объединений. Достоверность и актуальность сведений отдельно не подтверждались. Таблицы доступны с горизонтальной прокруткой; связи заголовков добавлены для чтения. Полнота относится к основному содержимому этой страницы, не ко всем материалам направления.",
+      "reviewedAt": "2026-12-26",
+      "reviewEvidenceRefs": [
+        "docs/validation/002-tables.md"
+      ],
+      "issueIds": []
+    },
+    {
+      "id": "tables-education-inter",
+      "kind": "section",
+      "title": "Международное сотрудничество",
+      "sectionId": "education-sveden-inter",
+      "targetPath": "sveden/inter/index.html",
+      "bodyPath": "src/content/site/bodies/tables-education-inter.html",
+      "publishedAt": null,
+      "sourceOrder": null,
+      "primaryAddressId": "ADDR-058",
+      "sourceAddressIds": [
+        "ADDR-058"
+      ],
+      "captureIds": [
+        "legacy-batch-02-14"
+      ],
+      "assetIds": [],
+      "revisionLabel": null,
+      "contentState": "reviewed",
+      "contentExtent": "excerpt",
+      "processingNotes": "Основной текст и таблицы сохранённой страницы перенесены с сохранением исходных ячеек, чисел, ролей и объединений. Достоверность и актуальность сведений отдельно не подтверждались. Таблицы доступны с горизонтальной прокруткой; связи заголовков добавлены для чтения. Ссылка на документ остаётся внешней; файл и остальные материалы раздела не считаются перенесёнными.",
+      "reviewedAt": "2026-12-26",
+      "reviewEvidenceRefs": [
+        "docs/validation/002-tables.md"
+      ],
+      "issueIds": []
+    },
+    {
+      "id": "tables-kns-commissions",
+      "kind": "section",
+      "title": "Проблемные комиссии",
+      "sectionId": "kns-commissions",
+      "targetPath": "kns/problemn/index.html",
+      "bodyPath": "src/content/site/bodies/tables-kns-commissions.html",
+      "publishedAt": null,
+      "sourceOrder": null,
+      "primaryAddressId": "ADDR-014",
+      "sourceAddressIds": [
+        "ADDR-014"
+      ],
+      "captureIds": [
+        "legacy-batch-02-16"
+      ],
+      "assetIds": [],
+      "revisionLabel": null,
+      "contentState": "reviewed",
+      "contentExtent": "full",
+      "processingNotes": "Основной текст и таблицы сохранённой страницы перенесены с сохранением исходных ячеек, чисел, ролей и объединений. Достоверность и актуальность сведений отдельно не подтверждались. Таблицы доступны с горизонтальной прокруткой; связи заголовков добавлены для чтения. Названия колонок «№», «Участник», «Должность и организация» — интерфейсные пояснения, не цитата исходной шапки. Полнота относится к основному содержимому этой страницы, не ко всем материалам направления.",
+      "reviewedAt": "2026-12-26",
+      "reviewEvidenceRefs": [
+        "docs/validation/002-tables.md"
+      ],
+      "issueIds": []
+    },
+    {
+      "id": "reference-institute-rid",
+      "kind": "section",
+      "title": "Редакционно-издательская деятельность",
+      "sectionId": "institute-rid",
+      "targetPath": "rid/index.html",
+      "bodyPath": "src/content/site/bodies/reference-institute-rid.html",
+      "publishedAt": null,
+      "sourceOrder": null,
+      "primaryAddressId": "ADDR-045",
+      "sourceAddressIds": [
+        "ADDR-045"
+      ],
+      "captureIds": [
+        "legacy-batch-01-09"
+      ],
+      "assetIds": [],
+      "revisionLabel": null,
+      "contentState": "reviewed",
+      "contentExtent": "excerpt",
+      "processingNotes": "Перенесён исторический основной текст сохранённой страницы; актуальность сведений, контактов и расписаний отдельно не подтверждалась. Электронные адреса показаны текстом для копирования, без открытия почтовой программы; HTTP-цели сохранены текстом без активации и замены протокола. Документы и цели внешних ссылок не получены автоматически. Представление excerpt; полнота раздела не заявляется.",
+      "reviewedAt": "2026-12-26",
+      "reviewEvidenceRefs": [
+        "docs/validation/002-reference-pages.md"
+      ],
+      "issueIds": []
+    },
+    {
+      "id": "reference-institute-contacts",
+      "kind": "section",
+      "title": "Контакты",
+      "sectionId": "institute-contacts",
+      "targetPath": "contacts/index.html",
+      "bodyPath": "src/content/site/bodies/reference-institute-contacts.html",
+      "publishedAt": null,
+      "sourceOrder": null,
+      "primaryAddressId": "ADDR-007",
+      "sourceAddressIds": [
+        "ADDR-007"
+      ],
+      "captureIds": [
+        "legacy-batch-01-17"
+      ],
+      "assetIds": [],
+      "revisionLabel": null,
+      "contentState": "reviewed",
+      "contentExtent": "excerpt",
+      "processingNotes": "Перенесён исторический основной текст сохранённой страницы; актуальность сведений, контактов и расписаний отдельно не подтверждалась. Электронные адреса показаны текстом для копирования, без открытия почтовой программы; HTTP-цели сохранены текстом без активации и замены протокола. Старая форма целиком исключена; отправка сообщений и капча недоступны, исходный сервис не вызывается. Документы и цели внешних ссылок не получены автоматически. Представление excerpt; полнота раздела не заявляется.",
+      "reviewedAt": "2026-12-26",
+      "reviewEvidenceRefs": [
+        "docs/validation/002-reference-pages.md"
+      ],
+      "issueIds": []
+    },
+    {
+      "id": "reference-education-common",
+      "kind": "section",
+      "title": "Основные сведения",
+      "sectionId": "education-sveden-common",
+      "targetPath": "sveden/common/index.html",
+      "bodyPath": "src/content/site/bodies/reference-education-common.html",
+      "publishedAt": null,
+      "sourceOrder": null,
+      "primaryAddressId": "ADDR-052",
+      "sourceAddressIds": [
+        "ADDR-052"
+      ],
+      "captureIds": [
+        "legacy-batch-02-01"
+      ],
+      "assetIds": [],
+      "revisionLabel": null,
+      "contentState": "reviewed",
+      "contentExtent": "excerpt",
+      "processingNotes": "Перенесён исторический основной текст сохранённой страницы; актуальность сведений, контактов и расписаний отдельно не подтверждалась. Электронные адреса показаны текстом для копирования, без открытия почтовой программы; HTTP-цели сохранены текстом без активации и замены протокола. Исключена пустая оформительская таблица с декоративной линией, не таблица данных. Документы и цели внешних ссылок не получены автоматически. Представление excerpt; полнота раздела не заявляется.",
+      "reviewedAt": "2026-12-26",
+      "reviewEvidenceRefs": [
+        "docs/validation/002-reference-pages.md"
+      ],
+      "issueIds": []
+    },
+    {
+      "id": "reference-education-education",
+      "kind": "section",
+      "title": "Образование",
+      "sectionId": "education-sveden-education",
+      "targetPath": "sveden/education/index.html",
+      "bodyPath": "src/content/site/bodies/reference-education-education.html",
+      "publishedAt": null,
+      "sourceOrder": null,
+      "primaryAddressId": "ADDR-055",
+      "sourceAddressIds": [
+        "ADDR-055"
+      ],
+      "captureIds": [
+        "legacy-batch-02-04"
+      ],
+      "assetIds": [],
+      "revisionLabel": null,
+      "contentState": "reviewed",
+      "contentExtent": "excerpt",
+      "processingNotes": "Перенесён исторический основной текст сохранённой страницы; актуальность сведений, контактов и расписаний отдельно не подтверждалась. Электронные адреса показаны текстом для копирования, без открытия почтовой программы; HTTP-цели сохранены текстом без активации и замены протокола. Ссылка без исходной подписи сохранена с явно интерфейсным именем файла, не с вымышленным названием документа. Документы и цели внешних ссылок не получены автоматически. Представление excerpt; полнота раздела не заявляется.",
+      "reviewedAt": "2026-12-26",
+      "reviewEvidenceRefs": [
+        "docs/validation/002-reference-pages.md"
+      ],
+      "issueIds": []
+    },
+    {
+      "id": "reference-education-celevoe",
+      "kind": "section",
+      "title": "Целевое обучение",
+      "sectionId": "education-abitur-celevoe",
+      "targetPath": "abitur/celevoe/index.html",
+      "bodyPath": "src/content/site/bodies/reference-education-celevoe.html",
+      "publishedAt": null,
+      "sourceOrder": null,
+      "primaryAddressId": "ADDR-003",
+      "sourceAddressIds": [
+        "ADDR-003"
+      ],
+      "captureIds": [
+        "legacy-batch-02-15"
+      ],
+      "assetIds": [],
+      "revisionLabel": null,
+      "contentState": "reviewed",
+      "contentExtent": "excerpt",
+      "processingNotes": "Перенесён исторический основной текст сохранённой страницы; актуальность сведений, контактов и расписаний отдельно не подтверждалась. Электронные адреса показаны текстом для копирования, без открытия почтовой программы; HTTP-цели сохранены текстом без активации и замены протокола. Документы и цели внешних ссылок не получены автоматически. Представление excerpt; полнота раздела не заявляется.",
+      "reviewedAt": "2026-12-26",
+      "reviewEvidenceRefs": [
+        "docs/validation/002-reference-pages.md"
+      ],
+      "issueIds": []
     }
   ],
   "addresses": [
     {
       "id": "ADDR-001",
       "originalUrl": "https://www.microbe.ru/",
-      "discoveredOnCaptureIds": [],
+      "discoveredOnCaptureIds": [
+        "legacy-batch-02-01"
+      ],
       "relation": "primary",
       "materialId": "home",
       "assetId": null,
@@ -2173,10 +2421,10 @@
       "discoveredOnCaptureIds": [
         "legacy-batch-01-27"
       ],
-      "relation": "unresolved",
-      "materialId": null,
+      "relation": "primary",
+      "materialId": "reference-education-celevoe",
       "assetId": null,
-      "classificationState": "observed",
+      "classificationState": "reviewed",
       "inclusion": "included",
       "decisionRef": null,
       "aliasEvidence": null,
@@ -2293,10 +2541,10 @@
       "id": "ADDR-007",
       "originalUrl": "https://www.microbe.ru/contacts/",
       "discoveredOnCaptureIds": [],
-      "relation": "unresolved",
-      "materialId": null,
+      "relation": "primary",
+      "materialId": "reference-institute-contacts",
       "assetId": null,
-      "classificationState": "observed",
+      "classificationState": "reviewed",
       "inclusion": "included",
       "decisionRef": null,
       "aliasEvidence": null,
@@ -2383,10 +2631,10 @@
       "id": "ADDR-010",
       "originalUrl": "https://www.microbe.ru/disser/",
       "discoveredOnCaptureIds": [],
-      "relation": "unresolved",
-      "materialId": null,
+      "relation": "primary",
+      "materialId": "tables-institute-disser",
       "assetId": null,
-      "classificationState": "observed",
+      "classificationState": "reviewed",
       "inclusion": "included",
       "decisionRef": null,
       "aliasEvidence": null,
@@ -2506,10 +2754,10 @@
       "id": "ADDR-014",
       "originalUrl": "https://www.microbe.ru/kns/problemn/",
       "discoveredOnCaptureIds": [],
-      "relation": "unresolved",
-      "materialId": null,
+      "relation": "primary",
+      "materialId": "tables-kns-commissions",
       "assetId": null,
-      "classificationState": "observed",
+      "classificationState": "reviewed",
       "inclusion": "included",
       "decisionRef": null,
       "aliasEvidence": null,
@@ -2715,7 +2963,8 @@
       "aliasEvidence": null,
       "fragmentMap": {},
       "issueIds": [
-        "discovery-pending"
+        "discovery-pending",
+        "variant-ADDR-021"
       ],
       "observations": [
         {
@@ -2871,13 +3120,21 @@
       "id": "ADDR-027",
       "originalUrl": "https://www.microbe.ru/main/sveden/budget/",
       "discoveredOnCaptureIds": [],
-      "relation": "unresolved",
-      "materialId": null,
+      "relation": "alias",
+      "materialId": "tables-education-budget",
       "assetId": null,
-      "classificationState": "observed",
+      "classificationState": "reviewed",
       "inclusion": "included",
       "decisionRef": null,
-      "aliasEvidence": null,
+      "aliasEvidence": {
+        "method": "identical-snapshot-and-resolved-material-references",
+        "snapshotSha256": "977081770e2deabeb2a97e0538238017deaab9338fd701fd02429a5189358d09",
+        "resolvedReferencesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "resolvedReferenceCount": 0,
+        "canonicalCaptureId": "legacy-batch-02-11",
+        "aliasCaptureId": "legacy-batch-02-27",
+        "reviewEvidenceRef": "docs/validation/002-tables.md"
+      },
       "fragmentMap": {},
       "issueIds": [
         "discovery-pending"
@@ -3446,10 +3703,10 @@
       "discoveredOnCaptureIds": [
         "legacy-batch-01-10"
       ],
-      "relation": "unresolved",
-      "materialId": null,
+      "relation": "primary",
+      "materialId": "reference-institute-rid",
       "assetId": null,
-      "classificationState": "observed",
+      "classificationState": "reviewed",
       "inclusion": "included",
       "decisionRef": null,
       "aliasEvidence": null,
@@ -3636,10 +3893,10 @@
       "discoveredOnCaptureIds": [
         "legacy-batch-01-08"
       ],
-      "relation": "unresolved",
-      "materialId": null,
+      "relation": "primary",
+      "materialId": "tables-education-budget",
       "assetId": null,
-      "classificationState": "observed",
+      "classificationState": "reviewed",
       "inclusion": "included",
       "decisionRef": null,
       "aliasEvidence": null,
@@ -3674,10 +3931,10 @@
       "discoveredOnCaptureIds": [
         "legacy-batch-01-08"
       ],
-      "relation": "unresolved",
-      "materialId": null,
+      "relation": "primary",
+      "materialId": "reference-education-common",
       "assetId": null,
-      "classificationState": "observed",
+      "classificationState": "reviewed",
       "inclusion": "included",
       "decisionRef": null,
       "aliasEvidence": null,
@@ -3794,10 +4051,10 @@
       "discoveredOnCaptureIds": [
         "legacy-batch-01-08"
       ],
-      "relation": "unresolved",
-      "materialId": null,
+      "relation": "primary",
+      "materialId": "reference-education-education",
       "assetId": null,
-      "classificationState": "observed",
+      "classificationState": "reviewed",
       "inclusion": "included",
       "decisionRef": null,
       "aliasEvidence": null,
@@ -3908,10 +4165,10 @@
       "discoveredOnCaptureIds": [
         "legacy-batch-01-08"
       ],
-      "relation": "unresolved",
-      "materialId": null,
+      "relation": "primary",
+      "materialId": "tables-education-inter",
       "assetId": null,
-      "classificationState": "observed",
+      "classificationState": "reviewed",
       "inclusion": "included",
       "decisionRef": null,
       "aliasEvidence": null,
@@ -7004,7 +7261,8 @@
       "id": "ADDR-209",
       "originalUrl": "https://www.microbe.ru/files/9_poloj_sp_DPO.pdf",
       "discoveredOnCaptureIds": [
-        "legacy-batch-02-03"
+        "legacy-batch-02-03",
+        "legacy-batch-02-04"
       ],
       "relation": "unresolved",
       "materialId": null,
@@ -7345,7 +7603,8 @@
       "id": "ADDR-229",
       "originalUrl": "https://www.microbe.ru/files/Spravka_mat_teh_obr_deyat.pdf",
       "discoveredOnCaptureIds": [
-        "legacy-batch-02-08"
+        "legacy-batch-02-08",
+        "legacy-batch-02-04"
       ],
       "relation": "unresolved",
       "materialId": null,
@@ -8559,6 +8818,278 @@
       "assetId": null,
       "classificationState": "observed",
       "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": []
+    },
+    {
+      "id": "ADDR-300",
+      "originalUrl": "https://www.microbe.ru/mezdunar",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-02-14"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": []
+    },
+    {
+      "id": "ADDR-301",
+      "originalUrl": "https://journal.microbe.ru/jour",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-09"
+      ],
+      "relation": "external",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "external-reference",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": []
+    },
+    {
+      "id": "ADDR-302",
+      "originalUrl": "http://elibrary.ru/defaultx.asp",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-01-09"
+      ],
+      "relation": "external",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "external-reference",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": []
+    },
+    {
+      "id": "ADDR-303",
+      "originalUrl": "http://www.rospotrebnadzor.ru/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-02-01"
+      ],
+      "relation": "external",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "external-reference",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": []
+    },
+    {
+      "id": "ADDR-304",
+      "originalUrl": "https://www.microbe.ru/files/sved_progrDPO_24.pdf",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-02-04"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": []
+    },
+    {
+      "id": "ADDR-305",
+      "originalUrl": "https://www.microbe.ru/sveden/pr_tipov/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-02-04"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": []
+    },
+    {
+      "id": "ADDR-306",
+      "originalUrl": "https://www.microbe.ru/files/courses_regul.pdf",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-02-04"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": []
+    },
+    {
+      "id": "ADDR-307",
+      "originalUrl": "https://www.microbe.ru/files/pravila_inostran_DPO_.pdf",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-02-04"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": []
+    },
+    {
+      "id": "ADDR-308",
+      "originalUrl": "https://www.microbe.ru/sveden/plan2026",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-02-04"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": []
+    },
+    {
+      "id": "ADDR-309",
+      "originalUrl": "https://www.microbe.ru/sveden/prkvalif/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-02-04"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": []
+    },
+    {
+      "id": "ADDR-310",
+      "originalUrl": "https://www.microbe.ru/sveden/pr_prof/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-02-04"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": []
+    },
+    {
+      "id": "ADDR-311",
+      "originalUrl": "https://www.microbe.ru/files/zayavka_na_kur_n.pdf",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-02-04"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": []
+    },
+    {
+      "id": "ADDR-312",
+      "originalUrl": "https://priemvuz.ru/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-02-15"
+      ],
+      "relation": "external",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "external-reference",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": []
+    },
+    {
+      "id": "ADDR-313",
+      "originalUrl": "https://www.microbe.ru/files/Pamiatka_celevoe.pdf",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-02-15"
+      ],
+      "relation": "unresolved",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "included",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": []
+    },
+    {
+      "id": "ADDR-314",
+      "originalUrl": "https://minobrnauki.gov.ru/action/targeted_training/",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-02-15"
+      ],
+      "relation": "external",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "external-reference",
+      "decisionRef": null,
+      "aliasEvidence": null,
+      "fragmentMap": {},
+      "issueIds": [],
+      "observations": []
+    },
+    {
+      "id": "ADDR-315",
+      "originalUrl": "https://minobrnauki.gov.ru/action/targeted_training/2025-2026/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D1%80%D0%B5%D0%BA%D0%BE%D0%BC%D0%B5%D0%BD%D0%B4%D0%B0%D1%86%D0%B8%D0%B8%20%D1%86%D0%B5%D0%BB%D0%B5%D0%B2%D0%BE%D0%B5%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5.pdf",
+      "discoveredOnCaptureIds": [
+        "legacy-batch-02-15"
+      ],
+      "relation": "external",
+      "materialId": null,
+      "assetId": null,
+      "classificationState": "observed",
+      "inclusion": "external-reference",
       "decisionRef": null,
       "aliasEvidence": null,
       "fragmentMap": {},
@@ -9907,6 +10438,272 @@
         "ADDR-298",
         "ADDR-299"
       ],
+      "linkExtractionState": "pending"
+    },
+    {
+      "id": "legacy-batch-01-03",
+      "addressId": "ADDR-010",
+      "batchId": "batch-01",
+      "requestedUrl": "https://www.microbe.ru/disser/",
+      "finalUrl": "https://www.microbe.ru/disser/",
+      "retrievedAt": "2026-12-24T16:50:46.615Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=cp1251",
+      "declaredCharset": "cp1251",
+      "representation": "http-decoded-bytes",
+      "localEvidencePath": ".migration/snapshots/legacy-batch-01-03/body.bin",
+      "evidenceSize": 15783,
+      "evidenceSha256": "d4bde3c092cc3ab31e64ecabf07142ac540485e17eb1c0dd989b2ab5c3719ca5",
+      "readMethod": "Historical CDP response stream; offline Temp adoption",
+      "verificationScope": "Local body/UTF-8 pair and reported size/status verified. Hash computed at adoption, no retrieval-time hash. finalUrl follows the historical fixed request/no-redirect report. M2 browser-wide byte boundary and complete material content not established.",
+      "transportState": "received",
+      "decodeState": "decoded",
+      "issueIds": [],
+      "discoveredAddressIds": [],
+      "linkExtractionState": "pending"
+    },
+    {
+      "id": "legacy-batch-02-11",
+      "addressId": "ADDR-051",
+      "batchId": "batch-02",
+      "requestedUrl": "https://www.microbe.ru/sveden/budget",
+      "finalUrl": "https://www.microbe.ru/sveden/budget",
+      "retrievedAt": "2026-12-24T17:04:42.135Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=cp1251",
+      "declaredCharset": "cp1251",
+      "representation": "http-decoded-bytes",
+      "localEvidencePath": ".migration/snapshots/legacy-batch-02-11/body.bin",
+      "evidenceSize": 12839,
+      "evidenceSha256": "977081770e2deabeb2a97e0538238017deaab9338fd701fd02429a5189358d09",
+      "readMethod": "Historical CDP response stream; offline Temp adoption",
+      "verificationScope": "Local body/UTF-8 pair and reported size/status verified. Hash computed at adoption, no retrieval-time hash. finalUrl follows the historical fixed request/no-redirect report. M2 browser-wide byte boundary and complete material content not established.",
+      "transportState": "received",
+      "decodeState": "decoded",
+      "issueIds": [],
+      "discoveredAddressIds": [],
+      "linkExtractionState": "pending"
+    },
+    {
+      "id": "legacy-batch-02-14",
+      "addressId": "ADDR-058",
+      "batchId": "batch-02",
+      "requestedUrl": "https://www.microbe.ru/sveden/inter/",
+      "finalUrl": "https://www.microbe.ru/sveden/inter/",
+      "retrievedAt": "2026-12-24T17:04:51.456Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=cp1251",
+      "declaredCharset": "cp1251",
+      "representation": "http-decoded-bytes",
+      "localEvidencePath": ".migration/snapshots/legacy-batch-02-14/body.bin",
+      "evidenceSize": 16009,
+      "evidenceSha256": "2bc591893e839c17c12b10f2c8193594519dd9fb6d33d0c81d4a256784e6f711",
+      "readMethod": "Historical CDP response stream; offline Temp adoption",
+      "verificationScope": "Local body/UTF-8 pair and reported size/status verified. Hash computed at adoption, no retrieval-time hash. finalUrl follows the historical fixed request/no-redirect report. M2 browser-wide byte boundary and complete material content not established.",
+      "transportState": "received",
+      "decodeState": "decoded",
+      "issueIds": [],
+      "discoveredAddressIds": [
+        "ADDR-300"
+      ],
+      "linkExtractionState": "pending"
+    },
+    {
+      "id": "legacy-batch-02-16",
+      "addressId": "ADDR-014",
+      "batchId": "batch-02",
+      "requestedUrl": "https://www.microbe.ru/kns/problemn/",
+      "finalUrl": "https://www.microbe.ru/kns/problemn/",
+      "retrievedAt": "2026-12-24T17:04:57.672Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=cp1251",
+      "declaredCharset": "cp1251",
+      "representation": "http-decoded-bytes",
+      "localEvidencePath": ".migration/snapshots/legacy-batch-02-16/body.bin",
+      "evidenceSize": 71369,
+      "evidenceSha256": "e95498ac255e6f8bfc6ac77cdaf09e1633271afda40908d165c65ff6a5b48eec",
+      "readMethod": "Historical CDP response stream; offline Temp adoption",
+      "verificationScope": "Local body/UTF-8 pair and reported size/status verified. Hash computed at adoption, no retrieval-time hash. finalUrl follows the historical fixed request/no-redirect report. M2 browser-wide byte boundary and complete material content not established.",
+      "transportState": "received",
+      "decodeState": "decoded",
+      "issueIds": [],
+      "discoveredAddressIds": [],
+      "linkExtractionState": "pending"
+    },
+    {
+      "id": "legacy-batch-02-27",
+      "addressId": "ADDR-027",
+      "batchId": "batch-02",
+      "requestedUrl": "https://www.microbe.ru/main/sveden/budget/",
+      "finalUrl": "https://www.microbe.ru/main/sveden/budget/",
+      "retrievedAt": "2026-12-24T17:05:31.837Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=cp1251",
+      "declaredCharset": "cp1251",
+      "representation": "http-decoded-bytes",
+      "localEvidencePath": ".migration/snapshots/legacy-batch-02-27/body.bin",
+      "evidenceSize": 12839,
+      "evidenceSha256": "977081770e2deabeb2a97e0538238017deaab9338fd701fd02429a5189358d09",
+      "readMethod": "Historical CDP response stream; offline Temp adoption",
+      "verificationScope": "Local body/UTF-8 pair and reported size/status verified. Hash computed at adoption, no retrieval-time hash. finalUrl follows the historical fixed request/no-redirect report. M2 browser-wide byte boundary and complete material content not established.",
+      "transportState": "received",
+      "decodeState": "decoded",
+      "issueIds": [],
+      "discoveredAddressIds": [],
+      "linkExtractionState": "pending"
+    },
+    {
+      "id": "legacy-batch-01-09",
+      "addressId": "ADDR-045",
+      "batchId": "batch-01",
+      "requestedUrl": "https://www.microbe.ru/rid/",
+      "finalUrl": "https://www.microbe.ru/rid/",
+      "retrievedAt": "2026-12-24T16:51:05.254Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=cp1251",
+      "declaredCharset": "cp1251",
+      "representation": "http-decoded-bytes",
+      "localEvidencePath": ".migration/snapshots/legacy-batch-01-09/body.bin",
+      "evidenceSize": 8285,
+      "evidenceSha256": "d03b15e3c9a733d26c4f8afcd230938a9354eab1f37d1815a65b4ff93d00f983",
+      "readMethod": "Historical CDP response stream; offline Temp adoption",
+      "verificationScope": "Local body/UTF-8 pair and reported size/status verified. Hash computed at adoption, no retrieval-time hash. finalUrl follows the historical fixed request/no-redirect report. M2 browser-wide byte boundary and complete material content not established.",
+      "transportState": "received",
+      "decodeState": "decoded",
+      "issueIds": [],
+      "discoveredAddressIds": [
+        "ADDR-301",
+        "ADDR-302"
+      ],
+      "linkExtractionState": "pending"
+    },
+    {
+      "id": "legacy-batch-01-17",
+      "addressId": "ADDR-007",
+      "batchId": "batch-01",
+      "requestedUrl": "https://www.microbe.ru/contacts/",
+      "finalUrl": "https://www.microbe.ru/contacts/",
+      "retrievedAt": "2026-12-24T16:51:30.107Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=cp1251",
+      "declaredCharset": "cp1251",
+      "representation": "http-decoded-bytes",
+      "localEvidencePath": ".migration/snapshots/legacy-batch-01-17/body.bin",
+      "evidenceSize": 10347,
+      "evidenceSha256": "637b38ba096bc588df66265649265eeab400f1169761f70a8290b6659dac0d70",
+      "readMethod": "Historical CDP response stream; offline Temp adoption",
+      "verificationScope": "Local body/UTF-8 pair and reported size/status verified. Hash computed at adoption, no retrieval-time hash. finalUrl follows the historical fixed request/no-redirect report. M2 browser-wide byte boundary and complete material content not established.",
+      "transportState": "received",
+      "decodeState": "decoded",
+      "issueIds": [],
+      "discoveredAddressIds": [],
+      "linkExtractionState": "pending"
+    },
+    {
+      "id": "legacy-batch-02-01",
+      "addressId": "ADDR-052",
+      "batchId": "batch-02",
+      "requestedUrl": "https://www.microbe.ru/sveden/common/",
+      "finalUrl": "https://www.microbe.ru/sveden/common/",
+      "retrievedAt": "2026-12-24T17:04:11.072Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=cp1251",
+      "declaredCharset": "cp1251",
+      "representation": "http-decoded-bytes",
+      "localEvidencePath": ".migration/snapshots/legacy-batch-02-01/body.bin",
+      "evidenceSize": 9474,
+      "evidenceSha256": "cf2ff40278ecfc972fddd89e5b09a54c1f2695fa14829052f162501063a54064",
+      "readMethod": "Historical CDP response stream; offline Temp adoption",
+      "verificationScope": "Local body/UTF-8 pair and reported size/status verified. Hash computed at adoption, no retrieval-time hash. finalUrl follows the historical fixed request/no-redirect report. M2 browser-wide byte boundary and complete material content not established.",
+      "transportState": "received",
+      "decodeState": "decoded",
+      "issueIds": [],
+      "discoveredAddressIds": [
+        "ADDR-001",
+        "ADDR-303"
+      ],
+      "linkExtractionState": "pending"
+    },
+    {
+      "id": "legacy-batch-02-04",
+      "addressId": "ADDR-055",
+      "batchId": "batch-02",
+      "requestedUrl": "https://www.microbe.ru/sveden/education/",
+      "finalUrl": "https://www.microbe.ru/sveden/education/",
+      "retrievedAt": "2026-12-24T17:04:20.388Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=cp1251",
+      "declaredCharset": "cp1251",
+      "representation": "http-decoded-bytes",
+      "localEvidencePath": ".migration/snapshots/legacy-batch-02-04/body.bin",
+      "evidenceSize": 12140,
+      "evidenceSha256": "be715e03d4ff3e8fd1d92087cf12b56878063a3791364aaf884e4a54edf5be9c",
+      "readMethod": "Historical CDP response stream; offline Temp adoption",
+      "verificationScope": "Local body/UTF-8 pair and reported size/status verified. Hash computed at adoption, no retrieval-time hash. finalUrl follows the historical fixed request/no-redirect report. M2 browser-wide byte boundary and complete material content not established.",
+      "transportState": "received",
+      "decodeState": "decoded",
+      "issueIds": [],
+      "discoveredAddressIds": [
+        "ADDR-304",
+        "ADDR-305",
+        "ADDR-209",
+        "ADDR-306",
+        "ADDR-307",
+        "ADDR-308",
+        "ADDR-309",
+        "ADDR-310",
+        "ADDR-311",
+        "ADDR-229"
+      ],
+      "linkExtractionState": "pending"
+    },
+    {
+      "id": "legacy-batch-02-15",
+      "addressId": "ADDR-003",
+      "batchId": "batch-02",
+      "requestedUrl": "https://www.microbe.ru/abitur/celevoe/",
+      "finalUrl": "https://www.microbe.ru/abitur/celevoe/",
+      "retrievedAt": "2026-12-24T17:04:54.563Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=cp1251",
+      "declaredCharset": "cp1251",
+      "representation": "http-decoded-bytes",
+      "localEvidencePath": ".migration/snapshots/legacy-batch-02-15/body.bin",
+      "evidenceSize": 8449,
+      "evidenceSha256": "b93a74ecdc5ed637e60777df18ac4a4db65e34a7e03e64d047b179dc023bc029",
+      "readMethod": "Historical CDP response stream; offline Temp adoption",
+      "verificationScope": "Local body/UTF-8 pair and reported size/status verified. Hash computed at adoption, no retrieval-time hash. finalUrl follows the historical fixed request/no-redirect report. M2 browser-wide byte boundary and complete material content not established.",
+      "transportState": "received",
+      "decodeState": "decoded",
+      "issueIds": [],
+      "discoveredAddressIds": [
+        "ADDR-312",
+        "ADDR-313",
+        "ADDR-314",
+        "ADDR-315"
+      ],
+      "linkExtractionState": "pending"
+    },
+    {
+      "id": "legacy-batch-01-26",
+      "addressId": "ADDR-021",
+      "batchId": "batch-01",
+      "requestedUrl": "https://www.microbe.ru/main/contacts/",
+      "finalUrl": "https://www.microbe.ru/main/contacts/",
+      "retrievedAt": "2026-12-24T16:51:58.087Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=cp1251",
+      "declaredCharset": "cp1251",
+      "representation": "http-decoded-bytes",
+      "localEvidencePath": ".migration/snapshots/legacy-batch-01-26/body.bin",
+      "evidenceSize": 10347,
+      "evidenceSha256": "3d438497b545f6429e155926ba62b719a53c017ae712ae9410d981b36e8c6223",
+      "readMethod": "Historical CDP response stream; offline Temp adoption",
+      "verificationScope": "Local body/UTF-8 pair and reported size/status verified. Hash computed at adoption, no retrieval-time hash. finalUrl follows the historical fixed request/no-redirect report. M2 browser-wide byte boundary and complete material content not established.",
+      "transportState": "received",
+      "decodeState": "decoded",
+      "issueIds": [],
+      "discoveredAddressIds": [],
       "linkExtractionState": "pending"
     }
   ],
@@ -13319,8 +14116,8 @@
     {
       "id": "use-education-3",
       "materialId": "education",
-      "targetId": "https://www.microbe.ru/sveden/common/",
-      "targetKind": "external",
+      "targetId": "reference-education-common",
+      "targetKind": "material",
       "sourceCaptureId": "legacy-batch-01-08",
       "originalHref": "/sveden/common/",
       "originalFragment": null,
@@ -13358,8 +14155,8 @@
     {
       "id": "use-education-6",
       "materialId": "education",
-      "targetId": "https://www.microbe.ru/sveden/education/",
-      "targetKind": "external",
+      "targetId": "reference-education-education",
+      "targetKind": "material",
       "sourceCaptureId": "legacy-batch-01-08",
       "originalHref": "/sveden/education/",
       "originalFragment": null,
@@ -13449,8 +14246,8 @@
     {
       "id": "use-education-13",
       "materialId": "education",
-      "targetId": "https://www.microbe.ru/sveden/budget",
-      "targetKind": "external",
+      "targetId": "tables-education-budget",
+      "targetKind": "material",
       "sourceCaptureId": "legacy-batch-01-08",
       "originalHref": "/sveden/budget",
       "originalFragment": null,
@@ -13488,8 +14285,8 @@
     {
       "id": "use-education-16",
       "materialId": "education",
-      "targetId": "https://www.microbe.ru/sveden/inter/",
-      "targetKind": "external",
+      "targetId": "tables-education-inter",
+      "targetKind": "material",
       "sourceCaptureId": "legacy-batch-01-08",
       "originalHref": "/sveden/inter/",
       "originalFragment": null,
@@ -13592,8 +14389,8 @@
     {
       "id": "use-text-institute-service-3",
       "materialId": "text-institute-service",
-      "targetId": "https://www.microbe.ru/rid/",
-      "targetKind": "external",
+      "targetId": "reference-institute-rid",
+      "targetKind": "material",
       "sourceCaptureId": "legacy-batch-01-10",
       "originalHref": "/rid/",
       "originalFragment": null,
@@ -14762,8 +15559,8 @@
     {
       "id": "use-text-admissions-2",
       "materialId": "text-admissions",
-      "targetId": "https://www.microbe.ru/abitur/celevoe/",
-      "targetKind": "external",
+      "targetId": "reference-education-celevoe",
+      "targetKind": "material",
       "sourceCaptureId": "legacy-batch-01-27",
       "originalHref": "/abitur/celevoe/",
       "originalFragment": null,
@@ -18099,6 +18896,227 @@
       "label": "...",
       "contentId": "link-news-033",
       "state": "verified"
+    },
+    {
+      "id": "use-tables-education-inter-1",
+      "materialId": "tables-education-inter",
+      "targetId": "https://www.microbe.ru/mezdunar",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-02-14",
+      "originalHref": "/mezdunar",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Международное сотрудничество",
+      "contentId": "link-tables-education-inter-001",
+      "state": "verified"
+    },
+    {
+      "id": "use-reference-institute-rid-1",
+      "materialId": "reference-institute-rid",
+      "targetId": "https://journal.microbe.ru/jour",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-01-09",
+      "originalHref": "https://journal.microbe.ru/jour",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Проблемы особо опасных инфекций",
+      "contentId": "link-reference-institute-rid-001",
+      "state": "verified"
+    },
+    {
+      "id": "use-reference-education-common-1",
+      "materialId": "reference-education-common",
+      "targetId": "home",
+      "targetKind": "material",
+      "sourceCaptureId": "legacy-batch-02-01",
+      "originalHref": "/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "http://www.microbe.ru/",
+      "contentId": "link-reference-education-common-001",
+      "state": "verified"
+    },
+    {
+      "id": "use-reference-education-education-1",
+      "materialId": "reference-education-education",
+      "targetId": "https://www.microbe.ru/files/sved_progrDPO_24.pdf",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-02-04",
+      "originalHref": "/files/sved_progrDPO_24.pdf",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "программ повышения квалификации и программ профессиональной переподготовки",
+      "contentId": "link-reference-education-education-001",
+      "state": "verified"
+    },
+    {
+      "id": "use-reference-education-education-2",
+      "materialId": "reference-education-education",
+      "targetId": "https://www.microbe.ru/sveden/pr_tipov/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-02-04",
+      "originalHref": "/sveden/pr_tipov/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "типовых программ",
+      "contentId": "link-reference-education-education-002",
+      "state": "verified"
+    },
+    {
+      "id": "use-reference-education-education-3",
+      "materialId": "reference-education-education",
+      "targetId": "https://www.microbe.ru/files/9_poloj_sp_DPO.pdf",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-02-04",
+      "originalHref": "/files/9_poloj_sp_DPO.pdf",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Положением о подготовке специалистов",
+      "contentId": "link-reference-education-education-003",
+      "state": "verified"
+    },
+    {
+      "id": "use-reference-education-education-4",
+      "materialId": "reference-education-education",
+      "targetId": "https://www.microbe.ru/files/courses_regul.pdf",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-02-04",
+      "originalHref": "/files/courses_regul.pdf",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Документ без подписи в источнике: courses_regul.pdf (содержимое не получено).",
+      "contentId": "source-unnamed-link-reference-education-education-1",
+      "state": "verified"
+    },
+    {
+      "id": "use-reference-education-education-5",
+      "materialId": "reference-education-education",
+      "targetId": "https://www.microbe.ru/files/pravila_inostran_DPO_.pdf",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-02-04",
+      "originalHref": "/files/pravila_inostran_DPO_.pdf",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Правилами обучения иностранных граждан",
+      "contentId": "link-reference-education-education-005",
+      "state": "verified"
+    },
+    {
+      "id": "use-reference-education-education-6",
+      "materialId": "reference-education-education",
+      "targetId": "https://www.microbe.ru/sveden/plan2026",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-02-04",
+      "originalHref": "/sveden/plan2026",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Планом проведения курсов",
+      "contentId": "link-reference-education-education-006",
+      "state": "verified"
+    },
+    {
+      "id": "use-reference-education-education-7",
+      "materialId": "reference-education-education",
+      "targetId": "https://www.microbe.ru/sveden/prkvalif/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-02-04",
+      "originalHref": "/sveden/prkvalif/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "повышения квалификации",
+      "contentId": "link-reference-education-education-007",
+      "state": "verified"
+    },
+    {
+      "id": "use-reference-education-education-8",
+      "materialId": "reference-education-education",
+      "targetId": "https://www.microbe.ru/sveden/pr_prof/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-02-04",
+      "originalHref": "/sveden/pr_prof/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "профессиональной переподготовки",
+      "contentId": "link-reference-education-education-008",
+      "state": "verified"
+    },
+    {
+      "id": "use-reference-education-education-9",
+      "materialId": "reference-education-education",
+      "targetId": "https://www.microbe.ru/files/zayavka_na_kur_n.pdf",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-02-04",
+      "originalHref": "/files/zayavka_na_kur_n.pdf",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "заявкам",
+      "contentId": "link-reference-education-education-009",
+      "state": "verified"
+    },
+    {
+      "id": "use-reference-education-education-10",
+      "materialId": "reference-education-education",
+      "targetId": "https://www.microbe.ru/files/Spravka_mat_teh_obr_deyat.pdf",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-02-04",
+      "originalHref": "/files/Spravka_mat_teh_obr_deyat.pdf",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Справка о материально-техническом обеспечении и оснащенности образовательного процесса ФКУН Российский противочумный институт «Микроб» Роспотребнадзора",
+      "contentId": "link-reference-education-education-010",
+      "state": "verified"
+    },
+    {
+      "id": "use-reference-education-celevoe-1",
+      "materialId": "reference-education-celevoe",
+      "targetId": "https://priemvuz.ru/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-02-15",
+      "originalHref": "https://priemvuz.ru/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Сайт ЕКЦ «Приём в вуз»",
+      "contentId": "link-reference-education-celevoe-001",
+      "state": "verified"
+    },
+    {
+      "id": "use-reference-education-celevoe-2",
+      "materialId": "reference-education-celevoe",
+      "targetId": "https://www.microbe.ru/files/Pamiatka_celevoe.pdf",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-02-15",
+      "originalHref": "/files/Pamiatka_celevoe.pdf",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Памятка абитуриенту по целевому обучению",
+      "contentId": "link-reference-education-celevoe-002",
+      "state": "verified"
+    },
+    {
+      "id": "use-reference-education-celevoe-3",
+      "materialId": "reference-education-celevoe",
+      "targetId": "https://minobrnauki.gov.ru/action/targeted_training/",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-02-15",
+      "originalHref": "https://minobrnauki.gov.ru/action/targeted_training/",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Презентация о механизме целевого обучения",
+      "contentId": "link-reference-education-celevoe-003",
+      "state": "verified"
+    },
+    {
+      "id": "use-reference-education-celevoe-4",
+      "materialId": "reference-education-celevoe",
+      "targetId": "https://minobrnauki.gov.ru/action/targeted_training/2025-2026/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D1%80%D0%B5%D0%BA%D0%BE%D0%BC%D0%B5%D0%BD%D0%B4%D0%B0%D1%86%D0%B8%D0%B8%20%D1%86%D0%B5%D0%BB%D0%B5%D0%B2%D0%BE%D0%B5%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5.pdf",
+      "targetKind": "external",
+      "sourceCaptureId": "legacy-batch-02-15",
+      "originalHref": "https://minobrnauki.gov.ru/action/targeted_training/2025-2026/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D1%80%D0%B5%D0%BA%D0%BE%D0%BC%D0%B5%D0%BD%D0%B4%D0%B0%D1%86%D0%B8%D0%B8%20%D1%86%D0%B5%D0%BB%D0%B5%D0%B2%D0%BE%D0%B5%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5.pdf",
+      "originalFragment": null,
+      "targetFragment": null,
+      "label": "Методические рекомендации по организации приема на целевое обучение по образовательным программам высшего образования",
+      "contentId": "link-reference-education-celevoe-004",
+      "state": "verified"
     }
   ],
   "issues": [
@@ -18228,6 +19246,20 @@
       "scopeImpact": "Адресный вариант не объединён с основным материалом; полный перенос не заявляется.",
       "evidenceRefs": [
         "docs/validation/002-materials.md"
+      ],
+      "resolvedAt": null
+    },
+    {
+      "id": "variant-ADDR-021",
+      "objectKind": "address",
+      "objectId": "ADDR-021",
+      "reason": "Контактные снимки различаются байтами и ссылкой ресурса старой формы. Действующий метод alias требует точного совпадения всего снимка и целей; объединение не доказано. Форма не включена в статический excerpt основной страницы.",
+      "state": "open",
+      "decisionOwnerRole": "ассистент: офлайн-сверка; новые источники только по согласованию",
+      "decisionRef": null,
+      "scopeImpact": "Адресный вариант не объединён; полный перенос не заявляется.",
+      "evidenceRefs": [
+        "docs/validation/002-reference-pages.md"
       ],
       "resolvedAt": null
     }
@@ -18506,7 +19538,18 @@
       "legacy-batch-01-22",
       "legacy-batch-02-22",
       "legacy-batch-02-23",
-      "legacy-batch-02-24"
+      "legacy-batch-02-24",
+      "legacy-batch-01-03",
+      "legacy-batch-02-11",
+      "legacy-batch-02-14",
+      "legacy-batch-02-16",
+      "legacy-batch-02-27",
+      "legacy-batch-01-09",
+      "legacy-batch-01-17",
+      "legacy-batch-02-01",
+      "legacy-batch-02-04",
+      "legacy-batch-02-15",
+      "legacy-batch-01-26"
     ],
     "frontierAddressIds": [
       "ADDR-001",
@@ -18807,16 +19850,30 @@
       "ADDR-296",
       "ADDR-297",
       "ADDR-298",
-      "ADDR-299"
+      "ADDR-299",
+      "ADDR-300",
+      "ADDR-304",
+      "ADDR-305",
+      "ADDR-306",
+      "ADDR-307",
+      "ADDR-308",
+      "ADDR-309",
+      "ADDR-310",
+      "ADDR-311",
+      "ADDR-313"
     ],
     "classifiedAddressIds": [
       "ADDR-001",
+      "ADDR-003",
       "ADDR-004",
       "ADDR-005",
       "ADDR-006",
+      "ADDR-007",
       "ADDR-008",
       "ADDR-009",
+      "ADDR-010",
       "ADDR-013",
+      "ADDR-014",
       "ADDR-015",
       "ADDR-016",
       "ADDR-018",
@@ -18824,6 +19881,7 @@
       "ADDR-020",
       "ADDR-023",
       "ADDR-024",
+      "ADDR-027",
       "ADDR-028",
       "ADDR-029",
       "ADDR-030",
@@ -18837,14 +19895,19 @@
       "ADDR-040",
       "ADDR-041",
       "ADDR-044",
+      "ADDR-045",
       "ADDR-046",
       "ADDR-048",
       "ADDR-049",
       "ADDR-050",
+      "ADDR-051",
+      "ADDR-052",
       "ADDR-053",
       "ADDR-054",
+      "ADDR-055",
       "ADDR-056",
       "ADDR-057",
+      "ADDR-058",
       "ADDR-059",
       "ADDR-060",
       "ADDR-061",
@@ -18866,7 +19929,8 @@
       "file-pending",
       "cutoff-pending",
       "section-structure-pending",
-      "variant-ADDR-026"
+      "variant-ADDR-026",
+      "variant-ADDR-021"
     ]
   }
 }

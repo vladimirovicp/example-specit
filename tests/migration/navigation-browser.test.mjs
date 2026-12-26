@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -12,8 +13,10 @@ import { createOfflineBrowserHost } from '../../tools/migration/browser-host.mjs
 // Обычный npm test его НЕ запускает. Единственная сеть — собственный loopback.
 test('real navigation preview: all ready routes, directions, keyboard, native disclosure and no-JS', {timeout:120000}, async t=>{
   const built=await buildSite({mode:'preview'}),files=readOutput(built.buildRoot),registry=JSON.parse(readFileSync(join(PROJECT_ROOT,'src/content/site/registry.json')));
+  const tableReceipt=JSON.parse(readFileSync(join(PROJECT_ROOT,'src/content/site/reviewed-tables.json')));
+  const referenceReceipt=JSON.parse(readFileSync(join(PROJECT_ROOT,'src/content/site/reviewed-references.json')));
   const run=mkdtempSync(join(ensureDirectory(PROJECT_ROOT,'.migration/reviews'),'navigation-ui-'));
-  const prefix='/demo/navigation/',sockets=new Set(),missing=[],foreign=[],measurements=[];
+  const prefix='/demo/navigation/',sockets=new Set(),missing=[],foreign=[],measurements=[],referenceChecks=[];
   const mime={html:'text/html; charset=utf-8',css:'text/css; charset=utf-8',js:'text/javascript; charset=utf-8',woff2:'font/woff2',ttf:'font/ttf'};
   const server=createServer((request,response)=>{
     const url=new URL(request.url,'http://127.0.0.1');let path=url.pathname.startsWith(prefix)?decodeURIComponent(url.pathname.slice(prefix.length)):null;
@@ -48,19 +51,60 @@ test('real navigation preview: all ready routes, directions, keyboard, native di
   function inspect(){
     const pairs=new Map();const rgb=v=>v.match(/[\d.]+/g)?.map(Number);const lum=c=>c.slice(0,3).map(v=>{v/=255;return v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4;}).reduce((s,v,i)=>s+v*[0.2126,0.7152,0.0722][i],0);
     let unknown=0;
-    for(const node of document.querySelectorAll('h1,h2,h3,p,a,span,summary,button,time')){
+    for(const node of document.querySelectorAll('h1,h2,h3,p,a,span,summary,button,time,th,td,caption')){
       if(!node.textContent.trim()||!node.getClientRects().length)continue;const fg=rgb(getComputedStyle(node).color);let el=node,bg;
       while(el){const c=rgb(getComputedStyle(el).backgroundColor);if(c&&(c.length===3||c[3]===1)){bg=c;break;}if(c&&c[3]!==0){unknown++;break;}el=el.parentElement;}
       bg??=[255,255,255];if(!fg||fg.length>3&&fg[3]!==1){unknown++;continue;}const a=lum(fg),b=lum(bg);pairs.set(fg.slice(0,3).join(',')+'/'+bg.slice(0,3).join(','),(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05));
     }
     const layout=document.querySelector('.registry-page-layout'),context=layout?.querySelector('.section-context'),body=layout?.querySelector('.page-body');
     const geometry=context&&body?{columns:getComputedStyle(layout).gridTemplateColumns.split(/\s+/).length,contextRight:context.getBoundingClientRect().right,bodyLeft:body.getBoundingClientRect().left,contextTop:context.getBoundingClientRect().top,bodyTop:body.getBoundingClientRect().top}:null;
+    const blocks=new Set('div p table tr td th h1 h2 h3 h4 h5 h6 li'.split(' '));
+    const readable=n=>{if(n.nodeType===3)return n.data;if(n.localName==='br')return '\n';const s=[...n.childNodes].map(readable).join('');return blocks.has(n.localName)?'\n'+s+'\n':s;};
+    const tableProjection=[...document.querySelectorAll('.content-table')].map(table=>[...table.rows].filter(row=>!row.closest('.table-added-headings')).map(row=>[...row.cells].map(cell=>({text:readable(cell).replace(/\s+/gu,' ').trim(),colspan:Number(cell.getAttribute('colspan')??'1'),rowspan:Number(cell.getAttribute('rowspan')??'1')}))));
+    const tableRegions=[...document.querySelectorAll('.table-scroll')].map(region=>({clientWidth:region.clientWidth,scrollWidth:region.scrollWidth,role:region.getAttribute('role'),tabindex:region.tabIndex,named:document.getElementById(region.getAttribute('aria-labelledby'))?.localName==='caption',tableDisplay:getComputedStyle(region.querySelector('table')).display}));
+    const brokenHeaders=[...document.querySelectorAll('th[headers],td[headers]')].filter(cell=>cell.getAttribute('headers').split(/\s+/).some(id=>{const h=document.getElementById(id);return h?.localName!=='th'||h.closest('table')!==cell.closest('table');})).length;
+    const oversizedCellHeadings=[...document.querySelectorAll('.content-table :is(h2,h3,h4,h5,h6)')].filter(h=>parseFloat(getComputedStyle(h).fontSize)>parseFloat(getComputedStyle(h.closest('table')).fontSize)).length;
+    const wrappingRowKeys=[...document.querySelectorAll('.content-table th[scope="row"]')].filter(h=>getComputedStyle(h).whiteSpace!=='nowrap').length;
     return{width:innerWidth,scrollWidth:document.documentElement.scrollWidth,h1:document.querySelectorAll('h1').length,main:document.querySelectorAll('main').length,geometry,
+      tableProjection,tableRegions,brokenHeaders,oversizedCellHeadings,wrappingRowKeys,
       directions:[...document.querySelectorAll('.section-directory__direction h2 a')].map(a=>new URL(a.href).pathname),pending:document.querySelectorAll('.section-directory__pending').length,
       pendingAnchors:document.querySelectorAll('.section-directory__pending a').length,fonts:document.fonts.check('16px "Golos Text"'),
-      clipped:[...document.querySelectorAll('a,summary,h1,h2,h3')].filter(n=>n.getClientRects().length&&(getComputedStyle(n).textOverflow==='ellipsis'||getComputedStyle(n).overflow==='hidden')).length,
+      clipped:[...document.querySelectorAll('a,summary,h1,h2,h3,th,td,caption')].filter(n=>n.getClientRects().length&&(getComputedStyle(n).textOverflow==='ellipsis'||getComputedStyle(n).overflow==='hidden')).length,
       textCharacters:document.querySelector('.page-body').textContent.replace(/\s+/gu,' ').trim().length,
       minimumContrast:Math.min(...pairs.values()),pairs:[...pairs],unknownContrast:unknown};
+  }
+  function inspectReferences(proof){
+    const root=document.querySelector('.page-body #Main_Text'),notes=new Set(proof.audit.interfaceIds);
+    const blocks=new Set('div p h1 h2 h3 h4 h5 h6 li dt dd blockquote pre'.split(' '));
+    const norm=value=>value.replace(/\s+/gu,' ').trim();
+    function readable(node){
+      // Пробел прямо перед external-note добавлен нашим render, не источником.
+      if(node.nodeType===3)return node.data===' '&&node.nextSibling?.classList?.contains('external-note')&&node.previousSibling?.localName==='a'?'':node.data;
+      if(notes.has(node.id)||node.classList.contains('external-note'))return '';
+      if(node.localName==='br')return '\n';
+      const value=[...node.childNodes].map(readable).join('');return blocks.has(node.localName)?'\n'+value+'\n':value;
+    }
+    const references=proof.inertReferences.map(ref=>{
+      const node=document.getElementById(ref.contentId),selection=window.getSelection(),range=document.createRange();
+      selection.removeAllRanges();range.selectNodeContents(node);selection.addRange(range);
+      const selected=norm(selection.toString()),rendered=norm(node.textContent);selection.removeAllRanges();
+      return {id:ref.contentId,text:rendered,selectedSame:selected===rendered,
+        plain:node.localName==='span'&&node.tabIndex===-1&&!node.closest('a,button,[role="button"],[role="link"]'),
+        visible:node.getClientRects().length>0&&getComputedStyle(node).visibility==='visible'&&getComputedStyle(node).userSelect!=='none'};
+    });
+    return {text:norm(readable(root)),references,forbidden:root.querySelectorAll('form,input,textarea,button,iframe,img,video,a[href^="mailto:"],a[href^="http:"]').length,
+      interfaceNodes:proof.audit.interfaceIds.every(id=>document.getElementById(id)?.getClientRects().length>0),
+      namedLinks:proof.namedLinks.every(ref=>document.getElementById(ref.contentId)?.localName==='a'&&document.getElementById(ref.contentId).textContent.includes('Документ без подписи в источнике:'))};
+  }
+  function verifyReferences(proof,result){
+    const textSha256=createHash('sha256').update(result.text).digest('hex');
+    assert.equal(textSha256,proof.audit.retainedSourceTextSha256,'retained source text in real DOM, without separately recorded interface additions');
+    assert.equal(result.forbidden,0);assert.ok(result.interfaceNodes&&result.namedLinks);
+    for(const [index,ref]of result.references.entries()){
+      assert.ok(ref.plain&&ref.visible&&ref.selectedSame,'visible/selectable text, no false contact action');
+      assert.equal(createHash('sha256').update(ref.text).digest('hex'),proof.inertReferences[index].renderedTextSha256);
+    }
+    return {textSha256,plainReferences:result.references.length,visibleAndSelectable:true,forbidden:result.forbidden};
   }
   try{
     cdp=await host.start();({browserContextId:contextId}=await cdp.send('Target.createBrowserContext',{disposeOnDetach:true}));
@@ -73,11 +117,20 @@ test('real navigation preview: all ready routes, directions, keyboard, native di
       await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
       for(const page of built.pages)await subtest(`${page.id} ${width}px: opened directory and branch, full labels, local fonts and contrast`,async()=>{
         await navigate(page.path);await evaluate(`(async()=>{await document.fonts.ready;for(const item of document.querySelectorAll('.section-directory details'))item.open=true;const branch=document.querySelector('.section-context details');if(branch)branch.open=true;return true;})()`);
-        const value=await evaluate(`(${inspect.toString()})()`);measurements.push({id:page.id,...value});
+        const value=await evaluate(`(${inspect.toString()})()`);
+        value.tableCellProjectionSha256=createHash('sha256').update(JSON.stringify(value.tableProjection)).digest('hex');delete value.tableProjection;
         assert.ok(value.scrollWidth<=width&&value.h1===1&&value.main===1&&value.fonts&&value.clipped===0);
         assert.deepEqual(value.directions,expectedDirections);assert.equal(value.pendingAnchors,0);assert.ok(value.pending>0);
         assert.ok(value.minimumContrast>=4.5&&value.unknownContrast===0);assert.ok(value.textCharacters>0);
         if(width===1440&&page.id!=='home'&&value.geometry){assert.equal(value.geometry.columns,2,'no implicit grid columns inherited from pilot');assert.ok(value.geometry.bodyLeft>value.geometry.contextRight&&Math.abs(value.geometry.bodyTop-value.geometry.contextTop)<2,'desktop branch beside main body');}
+        const tableProof=tableReceipt.materials.find(p=>p.id===page.id);
+        if(tableProof){assert.equal(value.tableCellProjectionSha256,tableProof.audit.sourceCellProjectionSha256,'all source cells/spans in real DOM');assert.equal(value.tableRegions.length,tableProof.audit.sourceTables);assert.equal(value.brokenHeaders,0);assert.equal(value.oversizedCellHeadings,0);assert.equal(value.wrappingRowKeys,0);assert.ok(value.tableRegions.every(r=>r.named&&r.tabindex===0&&r.role==='group'&&r.tableDisplay==='table'&&(width!==360||r.scrollWidth>r.clientWidth)),'native named table scroll groups');}
+        const referenceProof=referenceReceipt.materials.find(p=>p.id===page.id);
+        if(referenceProof){
+          const result=await evaluate(`(${inspectReferences.toString()})(${JSON.stringify(referenceProof)})`);
+          referenceChecks.push({id:page.id,width,noJs:false,...verifyReferences(referenceProof,result)});
+        }
+        measurements.push({id:page.id,...value});
         await evaluate(`for(const item of document.querySelectorAll('.section-directory__branch'))item.open=false;scrollTo(0,document.querySelector('.section-directory').getBoundingClientRect().top+scrollY-16)`);
         const screenshot=await send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
         writeFileSync(join(run,`${page.id.replace(/[^\w-]/g,'_')}-${width}.png`),Buffer.from(screenshot.data,'base64'),{flag:'wx'});
@@ -85,6 +138,21 @@ test('real navigation preview: all ready routes, directions, keyboard, native di
           await evaluate(`document.querySelector('.section-directory details').open=false;const c=document.querySelector('.section-context details');if(c)c.open=false;scrollTo(0,document.querySelector('main').getBoundingClientRect().top+scrollY)`);
           const content=await send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
           writeFileSync(join(run,`body-${page.id.replace(/[^\w-]/g,'_')}-${width}.png`),Buffer.from(content.data,'base64'),{flag:'wx'});
+        }
+        if(tableProof){
+          await evaluate(`document.querySelector('.section-directory details').open=false;const c=document.querySelector('.section-context details');if(c)c.open=false;document.querySelector('.table-scroll').scrollIntoView({block:'start'});scrollBy(0,-80)`);
+          const content=await send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
+          writeFileSync(join(run,`table-${page.id.replace(/[^\w-]/g,'_')}-${width}.png`),Buffer.from(content.data,'base64'),{flag:'wx'});
+        }
+        if(referenceProof){
+          await evaluate(`document.querySelector('.section-directory details').open=false;const c=document.querySelector('.section-context details');if(c)c.open=false;document.querySelector('.page-body #Main_Text').scrollIntoView({block:'start'});scrollBy(0,-16)`);
+          const content=await send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
+          writeFileSync(join(run,`reference-${page.id.replace(/[^\w-]/g,'_')}-${width}.png`),Buffer.from(content.data,'base64'),{flag:'wx'});
+          if(referenceProof.audit.omittedForms){
+            await evaluate(`document.querySelector('.page-body #Main_Text').lastElementChild.scrollIntoView({block:'center'})`);
+            const end=await send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
+            writeFileSync(join(run,`reference-end-${page.id.replace(/[^\w-]/g,'_')}-${width}.png`),Buffer.from(end.data,'base64'),{flag:'wx'});
+          }
         }
       });
     }
@@ -118,7 +186,8 @@ test('real navigation preview: all ready routes, directions, keyboard, native di
       await evaluate(`document.querySelector('.section-parent a').focus()`);await key('Enter','Enter',13);
       assert.equal(await evaluate('location.pathname'),prefix+'news/index.html');
     });
-    const transitions=[['education','text-education-sveden-document'],['text-institute-service','education'],['archive-news-2','archive-news-11'],['archive-updates-0','archive-updates-2']];
+    const transitions=[['education','text-education-sveden-document'],['text-institute-service','education'],['archive-news-2','archive-news-11'],['archive-updates-0','archive-updates-2'],
+      ['education','reference-education-common'],['education','reference-education-education'],['text-institute-service','reference-institute-rid'],['text-admissions','reference-education-celevoe']];
     for(const[from,to]of transitions){
       const source=registry.materials.find(m=>m.id===from),target=registry.materials.find(m=>m.id===to);if(!source&&!target)continue;
       await subtest('real local content link '+from+' -> '+to,async()=>{
@@ -133,6 +202,31 @@ test('real navigation preview: all ready routes, directions, keyboard, native di
       const use=registry.uses.find(u=>u.materialId==='archive-news-1'&&u.targetKind==='material'&&u.targetId==='news-kyrgyzstan');assert.ok(use);
       await activate(`document.getElementById(${JSON.stringify(use.contentId)})`);assert.equal(await evaluate('location.pathname'),prefix+'news/kyrgyzstan-courses/index.html');
     });
+    for(const proof of tableReceipt.materials){
+      const m=registry.materials.find(m=>m.id===proof.id);
+      await subtest('table native keyboard scroll and Tab exit '+proof.id,async()=>{
+        await navigate(m.targetPath);const before=await evaluate('location.href');
+        await evaluate(`document.querySelector('.table-scroll').focus();document.querySelector('.table-scroll').scrollLeft=0`);
+        await key('ArrowRight','ArrowRight',39);
+        await send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
+        assert.ok(await evaluate(`document.querySelector('.table-scroll').scrollLeft>0`),'native arrow scroll');
+        assert.equal(await evaluate(`document.activeElement.matches('.table-scroll:focus-visible')&&parseFloat(getComputedStyle(document.activeElement).outlineWidth)>=3`),true);
+        await key('Tab','Tab',9);assert.equal(await evaluate(`document.activeElement===document.querySelector('.table-scroll')`),false);
+        assert.equal(await evaluate('location.href'),before);
+      });
+      await subtest('table CSS type scale 200% smoke, not native text-only '+proof.id,async()=>{
+        await navigate(m.targetPath);await evaluate(`document.documentElement.style.fontSize='200%'`);
+        assert.equal(await evaluate(`document.documentElement.scrollWidth<=innerWidth`),true);
+        assert.ok(await evaluate(`parseFloat(getComputedStyle(document.querySelector('.content-table td,.content-table th')).fontSize)>=32`));
+        await evaluate(`document.documentElement.style.fontSize=''`);
+      });
+    }
+    for(const proof of referenceReceipt.materials)await subtest('reference CSS type scale 200% smoke, not native text-only '+proof.id,async()=>{
+      const m=registry.materials.find(m=>m.id===proof.id);await navigate(m.targetPath);await evaluate(`document.documentElement.style.fontSize='200%'`);
+      assert.equal(await evaluate(`document.documentElement.scrollWidth<=innerWidth`),true);
+      assert.ok(await evaluate(`parseFloat(getComputedStyle(document.querySelector('.page-body p')).fontSize)>=32`));
+      await evaluate(`document.documentElement.style.fontSize=''`);
+    });
     await send('Emulation.setScriptExecutionDisabled',{value:true});
     for(const width of [360,1440]){
       await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
@@ -143,7 +237,9 @@ test('real navigation preview: all ready routes, directions, keyboard, native di
         await evaluate(`document.querySelector('.section-directory__branch summary').focus()`);await key('Enter','Enter',13);
         assert.equal(await evaluate(`document.querySelector('.section-directory__branch').open`),true);
         const result=await evaluate(`({enhanced:document.querySelector('.site-navigation').hasAttribute('data-enhanced'),links:[...document.querySelectorAll('.site-navigation__link')].every(a=>a.getClientRects().length>0),scroll:document.documentElement.scrollWidth,text:document.querySelector('.page-body').textContent.replace(/\\s+/gu,' ').trim().length})`);
-        assert.ok(!result.enhanced&&result.links&&result.scroll<=width);assert.equal(result.text,measurements.find(m=>m.id===page.id&&m.width===width).textCharacters);
+         assert.ok(!result.enhanced&&result.links&&result.scroll<=width);assert.equal(result.text,measurements.find(m=>m.id===page.id&&m.width===width).textCharacters);
+         const proof=referenceReceipt.materials.find(p=>p.id===page.id);
+         if(proof)referenceChecks.push({id:page.id,width,noJs:true,...verifyReferences(proof,await evaluate(`(${inspectReferences.toString()})(${JSON.stringify(proof)})`))});
         assert.equal(await evaluate('location.href'),url);
       });
     }
@@ -152,7 +248,7 @@ test('real navigation preview: all ready routes, directions, keyboard, native di
     if(cdp&&targetId)try{await cdp.send('Target.closeTarget',{targetId});}catch{}
     if(cdp&&contextId)try{await cdp.send('Target.disposeBrowserContext',{browserContextId:contextId});}catch{}
     cleanup=await host.closeOwned();for(const socket of sockets)socket.destroy();await new Promise(resolve=>server.close(resolve));
-    const summary={pages:built.pages,buildPath:relative(PROJECT_ROOT,built.buildRoot).replaceAll('\\','/'),passedSubtests:passed,measurements,missing,foreign,sourceRequests:0,cleanup,
+    const summary={pages:built.pages,buildPath:relative(PROJECT_ROOT,built.buildRoot).replaceAll('\\','/'),passedSubtests:passed,measurements,referenceChecks,missing,foreign,sourceRequests:0,cleanup,
       product:host.info().product,childExited:host.info().childExited,deniedProxyRequests:host.info().deniedProxyRequests,nativeTextOnlyZoomVerified:false};
     writeFileSync(join(run,'summary.json'),JSON.stringify(summary,null,2)+'\n',{flag:'wx'});
     console.log(JSON.stringify({summaryPath:relative(PROJECT_ROOT,join(run,'summary.json')).replaceAll('\\','/'),pages:built.pages.length,passedSubtests:passed,

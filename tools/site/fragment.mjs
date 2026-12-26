@@ -5,6 +5,7 @@ const TAGS = new Set('div span section article p h2 h3 h4 h5 h6 ul ol li dl dt d
 const VOID = new Set(['br', 'hr', 'col', 'img']);
 const GLOBAL = new Set(['id', 'class', 'title', 'lang', 'dir']);
 const ATTRS = { a: ['href'], img: ['src', 'alt', 'width', 'height', 'loading', 'decoding'],
+  div: ['role', 'tabindex', 'aria-labelledby'],
   td: ['headers', 'colspan', 'rowspan'], th: ['headers', 'colspan', 'rowspan', 'scope'],
   col: ['span'], colgroup: ['span'], ol: ['start', 'reversed'], li: ['value'], time: ['datetime'] };
 
@@ -34,7 +35,8 @@ function url(value, source = false) {
 // Raw импортируется только через inert-parser. Здесь неизвестная грамматика отвергается, а не исправляется.
 export function reviewedFragment(html, resolveResource = null) {
   assert.ok(typeof html === 'string' && html.length > 0 && html.length <= 1000000, 'fragment: bounded nonempty content required');
-  const stack = []; const ids = new Set(); const output = []; const references = []; let position = 0; let nodes = 0;
+  const stack = []; const ids = new Set(); const output = []; const references = [];
+  const elementIds = new Map(), headerReferences = [], scrollLabels = []; let position = 0; let nodes = 0;
   while (position < html.length) {
     const rest = html.slice(position);
     if (!rest.startsWith('<')) {
@@ -64,6 +66,23 @@ export function reviewedFragment(html, resolveResource = null) {
         assert.ok(attrs.id && !/[\s"'<>`=]/u.test(attrs.id) && !ids.has(attrs.id), 'fragment: invalid/duplicate id'); ids.add(attrs.id);
       }
     }
+    const parent = stack.at(-1);
+    const frame = { tag, tableToken: tag === 'table' ? nodes : parent?.tableToken ?? null, groupToken: parent?.groupToken ?? null };
+    if (['role', 'tabindex', 'aria-labelledby'].some(name => Object.hasOwn(attrs, name))) {
+      assert.ok(tag === 'div' && attrs.class === 'table-scroll' && attrs.role === 'group' && attrs.tabindex === '0' &&
+        attrs['aria-labelledby'] && !/\s/.test(attrs['aria-labelledby']), 'fragment: only named table scroll groups may be focusable');
+      frame.groupToken = nodes; scrollLabels.push({ id: attrs['aria-labelledby'], groupToken: nodes });
+    }
+    if (attrs.scope !== undefined) assert.ok(tag === 'th' && ['col', 'row', 'colgroup', 'rowgroup'].includes(attrs.scope), 'fragment: table header scope');
+    for (const name of ['rowspan', 'colspan', 'span']) if (attrs[name] !== undefined) {
+      assert.ok(/^[1-9]\d{0,2}$/.test(attrs[name]), 'fragment: positive bounded table span');
+    }
+    if (attrs.headers !== undefined) {
+      assert.ok(frame.tableToken !== null && attrs.headers.trim() === attrs.headers && attrs.headers.length, 'fragment: table headers');
+      const values = attrs.headers.split(/\s+/); assert.equal(new Set(values).size, values.length, 'fragment: duplicate table header reference');
+      for (const id of values) headerReferences.push({ id, tableToken: frame.tableToken });
+    }
+    if (attrs.id) elementIds.set(attrs.id, { tag, tableToken: frame.tableToken, groupToken: frame.groupToken });
     const resources = ['href', 'src'].filter((name) => Object.hasOwn(attrs, name));
     let externalNote = false;
     if (resources.length) {
@@ -84,9 +103,17 @@ export function reviewedFragment(html, resolveResource = null) {
       assert.ok(['width', 'height'].every((name) => /^\d+$/.test(attrs[name] ?? '') && Number(attrs[name]) > 0 && Number(attrs[name]) <= 100000), 'fragment: reviewed image dimensions required');
     }
     if (tag === 'a') assert.ok(Object.hasOwn(attrs, 'href'), 'fragment: anchor requires href; use span for an ID');
-    if (!VOID.has(tag)) stack.push({ tag, externalNote });
+    if (!VOID.has(tag)) stack.push({ ...frame, externalNote });
     position += opening[0].length;
   }
   assert.equal(stack.length, 0, 'fragment: unclosed element');
+  for (const reference of headerReferences) {
+    const header = elementIds.get(reference.id);
+    assert.ok(header?.tag === 'th' && header.tableToken === reference.tableToken, 'fragment: headers must refer to th in the same table');
+  }
+  for (const label of scrollLabels) {
+    const caption = elementIds.get(label.id);
+    assert.ok(caption?.tag === 'caption' && caption.tableToken !== null && caption.groupToken === label.groupToken, 'fragment: table scroll label must be its caption');
+  }
   return { html: output.join(''), ids, references };
 }

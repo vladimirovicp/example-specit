@@ -9,6 +9,7 @@ export const RUNTIME_PATHS = Object.freeze([
   'src/styles/main.scss', 'src/styles/_tokens.scss', 'src/styles/_layout.scss',
   'src/styles/_fonts.scss', 'src/styles/_base.scss',
   'src/styles/components/_news.scss', 'src/styles/components/_navigation.scss', 'src/styles/components/_documents.scss',
+  'src/styles/components/_tables.scss',
   'src/scripts/main.js', 'src/scripts/navigation.js',
   ...['Regular', 'SemiBold', 'Bold'].flatMap((weight) => ['woff2', 'ttf'].map((format) => `src/assets/fonts/golos-text/GolosText-${weight}.${format}`)),
 ]);

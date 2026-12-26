@@ -1,0 +1,64 @@
+@use '../tokens' as t;
+
+// Таблицы данных остаются таблицами. Переполнение локально, не на всей странице.
+.table-help {
+  margin-block: t.$space-5 t.$space-3;
+  color: t.$color-muted;
+  font-size: 1rem;
+}
+
+.table-scroll {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  margin-block-end: t.$space-6;
+  overflow-x: auto;
+  padding: t.$space-1;
+
+  // Общий :focus-visible даёт контрастную рамку без нового обработчика клавиш.
+  &:focus-visible { outline-offset: 0; }
+}
+
+.content-table {
+  inline-size: 100%;
+  min-inline-size: 44rem;
+  border-collapse: collapse;
+  font-size: inherit;
+  line-height: t.$line-height-body;
+  text-align: start;
+
+  &--wide { min-inline-size: 64rem; }
+
+  caption {
+    padding-block: 0 t.$space-4;
+    color: t.$color-text;
+    font-weight: 600;
+    text-align: start;
+  }
+
+  th,
+  td {
+    padding: t.$space-3;
+    border: 1px solid t.$color-border;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+
+  thead th,
+  th[scope='rowgroup'] {
+    background-color: t.$color-page;
+    font-weight: 600;
+  }
+
+  th[scope='row'] { font-weight: 400; white-space: nowrap; }
+  // Старые H4 внутри ячеек не становятся крупными заголовками всей страницы.
+  :is(h2, h3, h4, h5, h6) {
+    margin-block-end: t.$space-3;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  &:not(.content-table--wide) tr > :first-child:not([colspan]) { inline-size: 4rem; }
+  &:not(.content-table--wide) tr > :nth-child(2):not([colspan]) { inline-size: 16rem; }
+  &--wide thead th[rowspan] { min-inline-size: 12rem; }
+  p:last-child { margin-block-end: 0; }
+}
