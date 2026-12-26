@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { selectTextMaterial } from './review-material.mjs';
+import { selectTableMaterial, tableCellProjection } from './review-table.mjs';
 
 const norm = value => value.replace(/\s+/gu, ' ').trim();
 const sha = value => createHash('sha256').update(value).digest('hex');
@@ -8,15 +9,17 @@ const attrs = node => Object.fromEntries((node.attrs ?? []).map(a => [a.name, a.
 const element = (tag, children = [], values = {}) => ({ type: 'element', tag, children,
   attrs: Object.entries(values).map(([name, value]) => ({ name, value })) });
 const text = value => ({ type: 'text', value });
-const BLOCKS = new Set('div p h1 h2 h3 h4 h5 h6 li dt dd blockquote pre'.split(' '));
+const BLOCKS = new Set('div p h1 h2 h3 h4 h5 h6 li dt dd blockquote pre table tr td th'.split(' '));
 
 // Узкий офлайн-рецепт: известные ссылки становятся ТЕКСТОМ, не новым URL-allowlist.
 // Каждое исключение привязано к пути и SHA256 инертного узла. Это только draft.
-export function selectReferenceMaterial(parsed, { id, title, sourceUrl, inertLinks, omissions, unnamedLinks = [] }) {
+export function selectReferenceMaterial(parsed, { id, title, sourceUrl, inertLinks, omissions, unnamedLinks = [], tables, layoutFlows = [] }) {
   assert.ok(parsed?.activeBodyNodes === 0 && Array.isArray(parsed.issues) && !parsed.issues.length &&
     parsed.root?.tag === 'td' && attrs(parsed.root).id === 'Main_Text', 'reference review: inert source boundary');
   assert.match(id ?? '', /^[A-Za-z][A-Za-z0-9_-]*$/, 'reference review: ID');
-  assert.ok(Array.isArray(inertLinks) && Array.isArray(omissions) && Array.isArray(unnamedLinks), 'reference review: explicit policies');
+  assert.ok(Array.isArray(inertLinks) && Array.isArray(omissions) && Array.isArray(unnamedLinks) && Array.isArray(layoutFlows), 'reference review: explicit policies');
+  if (tables !== undefined) assert.ok(Array.isArray(tables), 'reference review: explicit table policies');
+  assert.ok(!layoutFlows.length || tables !== undefined, 'reference review: layout flow needs explicit table mode');
   const ids = new Set(); let nodes = 0;
   function inspect(node, depth = 0) {
     assert.ok(node && ++nodes <= 10000 && depth <= 80, 'reference review: tree limit');
@@ -29,7 +32,7 @@ export function selectReferenceMaterial(parsed, { id, title, sourceUrl, inertLin
   }
   inspect(parsed.root);
   const policies = new Map(), omitted = new Set();
-  for (const [kind, entries] of [['link', inertLinks], ['omit', omissions], ['name', unnamedLinks]]) for (const entry of entries) {
+  for (const [kind, entries] of [['link', inertLinks], ['omit', omissions], ['name', unnamedLinks], ['flow', layoutFlows]]) for (const entry of entries) {
     assert.ok(Array.isArray(entry.path) && entry.path.length > 0 && entry.path.length <= 80 &&
       entry.path.every(i => Number.isInteger(i) && i >= 0), 'reference review: explicit node path');
     let node = parsed.root;
@@ -41,7 +44,7 @@ export function selectReferenceMaterial(parsed, { id, title, sourceUrl, inertLin
     if (kind === 'omit') { assert.ok(['form', 'decorative-layout'].includes(entry.kind), 'reference review: omission kind'); omitted.add(key); }
     policies.set(key, { ...entry, operation: kind });
   }
-  const interfaceIds = new Set(), references = [], omissionAudit = [], namedLinks = []; let generated = 0;
+  const interfaceIds = new Set(), references = [], omissionAudit = [], namedLinks = [], flowAudit = []; let generated = 0;
   const reserve = prefix => {
     const value = `${prefix}-${id}-${++generated}`;
     assert.ok(!ids.has(value), 'reference review: generated ID collision'); ids.add(value); interfaceIds.add(value); return value;
@@ -69,6 +72,37 @@ export function selectReferenceMaterial(parsed, { id, title, sourceUrl, inertLin
   }
   function transform(node, path = []) {
     const policy = policies.get(path.join('.'));
+    if (policy?.operation === 'flow') {
+      assert.equal(node.tag, 'table', 'reference review: layout flow boundary');
+      assert.equal(policy.rows, 1, 'reference review: only a reviewed single-row layout');
+      assert.equal(policy.columns, 2, 'reference review: only a reviewed two-cell layout');
+      const projection = tableCellProjection(node); assert.equal(projection.length, 1);
+      assert.equal(projection[0].length, 1, 'reference review: layout row count');
+      assert.equal(projection[0][0].length, 2, 'reference review: layout cell count');
+      assert.ok(projection[0][0].every(c => c.text && c.colspan === 1 && c.rowspan === 1), 'reference review: layout flow cannot discard spans/empty cells');
+      const cells = [], cellContentIds = [];
+      function flow(n) {
+        if (n.type === 'text') return structuredClone(n);
+        if (!['table', 'tbody', 'tr', 'td'].includes(n.tag)) {
+          assert.ok(!['th', 'thead', 'tfoot', 'caption', 'col', 'colgroup'].includes(n.tag), 'reference review: data header is not a layout');
+          return { ...structuredClone(n), children: n.children.map(flow) };
+        }
+        const values = attrs(n);
+        for (const name of Object.keys(values)) assert.ok(['id', 'title', 'lang', 'dir', 'align', 'valign', 'width', 'border', 'cellspacing', 'cellpadding', 'colspan', 'rowspan'].includes(name), 'reference review: layout attributes');
+        for (const name of ['colspan', 'rowspan']) if (values[name]) assert.equal(values[name], '1', 'reference review: layout span');
+        const result = element('div', n.children.map(flow), Object.fromEntries(n.attrs.filter(a => ['id', 'title', 'lang', 'dir'].includes(a.name)).map(a => [a.name, a.value])));
+        if (n.tag === 'table' || n.tag === 'td') {
+          let contentId = attrs(result).id;
+          if (!contentId) { contentId = reserve(n.tag === 'table' ? 'layout-flow' : 'layout-cell'); interfaceIds.delete(contentId); result.attrs.push({ name: 'id', value: contentId }); }
+          if (n.tag === 'td') { assert.equal(norm(readable(result)), norm(readable(n)), 'reference review: layout cell text'); cells.push(sha(norm(readable(n)))); cellContentIds.push(contentId); }
+        }
+        return result;
+      }
+      const result = flow(node);
+      assert.equal(cells.length, 2); assert.equal(norm(readable(result)), norm(readable(node)), 'reference review: layout reading order');
+      flowAudit.push({ sourcePath: [...path], sourceNodeSha256: policy.sha256, contentId: attrs(result).id, rows: 1, cells: 2, cellContentIds, cellTextSha256: cells, textAndOrderPreserved: true });
+      return result;
+    }
     if (policy?.operation === 'omit') {
       if (policy.kind === 'form') assert.equal(node.tag, 'form', 'reference review: exact form boundary');
       else decorative(node);
@@ -132,7 +166,12 @@ export function selectReferenceMaterial(parsed, { id, title, sourceUrl, inertLin
   if (references.some(r => r.kind === 'mail')) introduction.push('Адреса электронной почты показаны текстом для копирования; почтовая программа из прототипа не открывается.');
   if (references.some(r => r.kind === 'http')) introduction.push('HTTP-ссылки показаны текстом и не активированы; их протокол не заменён на HTTPS.');
   if (introduction.length) root.children.unshift(element('p', [note(introduction.join(' '))]));
-  const selected = selectTextMaterial({ ...parsed, root }, { id, title, sourceUrl });
+  if (tables !== undefined) {
+    const dataSource = (node, path = []) => policies.get(path.join('.'))?.operation === 'flow' ? text('') : node.type === 'text' ? structuredClone(node) : { ...structuredClone(node), children: node.children.map((n, i) => dataSource(n, [...path, i])) };
+    assert.deepEqual(tableCellProjection(root), tableCellProjection(dataSource(parsed.root)), 'reference review: source data cells changed during reference projection');
+  }
+  const selected = tables === undefined ? selectTextMaterial({ ...parsed, root }, { id, title, sourceUrl }) :
+    selectTableMaterial({ ...parsed, root }, { id, title, sourceUrl, tables });
   return { ...selected, proposedExtent: 'excerpt', reviewed: false, inertReferences: references, namedLinks,
     audit: { ...selected.audit,
       omittedImages: omissionAudit.reduce((sum, o) => sum + (o.sourceTagCounts.img ?? 0), 0),
@@ -141,5 +180,6 @@ export function selectReferenceMaterial(parsed, { id, title, sourceUrl, inertLin
       retainedSourceTextSha256: sha(before), retainedSourceTextCharacters: before.length,
       retainedSourceTextPreserved: true, inertMailReferences: references.filter(r => r.kind === 'mail').length,
       inertHttpReferences: references.filter(r => r.kind === 'http').length, omissions: omissionAudit,
-      interfaceIds: [...interfaceIds], interfaceNamedLinks: namedLinks.length, protocolAllowlistExpanded: false } };
+      interfaceIds: [...interfaceIds], interfaceNamedLinks: namedLinks.length, layoutFlows: flowAudit,
+      protocolAllowlistExpanded: false } };
 }

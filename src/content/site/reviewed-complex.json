@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-26",
+  "reviewEvidenceRef": "docs/validation/002-complex-materials.md",
+  "sourceRequests": 0,
+  "scientificAccuracyVerified": false,
+  "materials": [
+    {
+      "id": "detail-institute-collection",
+      "title": "Государственная коллекция патогенных бактерий",
+      "recipe": "mixed",
+      "sourceUrl": "https://www.microbe.ru/gos_kol/",
+      "captureId": "legacy-batch-01-04",
+      "retrievedAt": "2026-12-24T16:50:49.724Z",
+      "contentExtent": "excerpt",
+      "sourceTreeSha256": "611afe4f2fe1753c67fe846e23f9bd78b16f7fb3424741d8ba59557da8bd2317",
+      "bodySha256": "f42f383761f4baadcbc55f203f9d969931952221503c040cbbb465b2a601c2e5",
+      "uses": 1,
+      "audit": {
+        "sourceTables": 0,
+        "sourceRows": 0,
+        "inertMailReferences": 2,
+        "inertHttpReferences": 0,
+        "interfaceIds": [
+          "reference-note-detail-institute-collection-6"
+        ],
+        "omissions": [],
+        "layoutFlows": [
+          {
+            "sourcePath": [
+              11
+            ],
+            "sourceNodeSha256": "cad1fd4d4d40dacff890a03a66a2bcadd1aea6afa3bb77034db21a279f00c021",
+            "contentId": "layout-flow-detail-institute-collection-4",
+            "rows": 1,
+            "cells": 2,
+            "cellContentIds": [
+              "layout-cell-detail-institute-collection-2",
+              "layout-cell-detail-institute-collection-3"
+            ],
+            "cellTextSha256": [
+              "36f0dda8398b8bc2d3e8b9d7de64fe5ce62b90ec8a9b634afff36b7342a672c1",
+              "94290384997bb7aa2197cee1fc882e554acf99cd5db2736a29e0db8147c18b09"
+            ],
+            "textAndOrderPreserved": true
+          }
+        ],
+        "interfaceNamedLinks": 0,
+        "retainedSourceTextPreserved": true,
+        "retainedSourceTextSha256": "991117d6f67390300c7a898c031f168b5c1a8b3a703102c61f26137398369342",
+        "retainedSourceTextCharacters": 6491,
+        "tables": [],
+        "textPreserved": true,
+        "sourceTextSha256": "c1c1bdc4f427cfedd276a64f0e4c4e84514db68324d5c6955bf675d68c9419c7",
+        "normalizedTextCharacters": 6598,
+        "cellProjectionPreserved": true,
+        "sourceCellProjectionSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "addedInterfaceColumnLabels": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "omittedForms": 0,
+        "protocolAllowlistExpanded": false
+      },
+      "inertReferences": [
+        {
+          "contentId": "source-reference-detail-institute-collection-1",
+          "kind": "mail",
+          "sourcePath": [
+            9,
+            20
+          ],
+          "sourceNodeSha256": "0d89589baf99cc551b56a720bc829ab796f750794f0284d466975cefd2ee678a",
+          "targetSha256": "9cdc6e9cb8c2501ba1499f900c948f8450f114bcb78361cfdb02fd0964ea582f",
+          "renderedTextSha256": "9cdc6e9cb8c2501ba1499f900c948f8450f114bcb78361cfdb02fd0964ea582f",
+          "targetVisible": true,
+          "activated": false
+        },
+        {
+          "contentId": "source-reference-detail-institute-collection-5",
+          "kind": "mail",
+          "sourcePath": [
+            19,
+            9
+          ],
+          "sourceNodeSha256": "0d89589baf99cc551b56a720bc829ab796f750794f0284d466975cefd2ee678a",
+          "targetSha256": "9cdc6e9cb8c2501ba1499f900c948f8450f114bcb78361cfdb02fd0964ea582f",
+          "renderedTextSha256": "9cdc6e9cb8c2501ba1499f900c948f8450f114bcb78361cfdb02fd0964ea582f",
+          "targetVisible": true,
+          "activated": false
+        }
+      ],
+      "namedLinks": [],
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "detail-education-aspirant",
+      "title": "Аспирантура",
+      "recipe": "mixed",
+      "sourceUrl": "https://www.microbe.ru/abitur/aspirant/",
+      "captureId": "legacy-batch-02-05",
+      "retrievedAt": "2026-12-24T17:04:23.494Z",
+      "contentExtent": "excerpt",
+      "sourceTreeSha256": "8ec0f39907d2bac6163932ac373a2e8534df69a4bd22c7c304d1aab639be3881",
+      "bodySha256": "842b1db4a6629832eae9bdc4954d01885ba40d691b139393deff533aeddb1b60",
+      "uses": 71,
+      "audit": {
+        "sourceTables": 3,
+        "sourceRows": 11,
+        "inertMailReferences": 2,
+        "inertHttpReferences": 1,
+        "interfaceIds": [
+          "reference-note-detail-education-aspirant-3",
+          "reference-note-detail-education-aspirant-5",
+          "reference-note-detail-education-aspirant-7",
+          "reference-note-detail-education-aspirant-9"
+        ],
+        "omissions": [],
+        "layoutFlows": [],
+        "interfaceNamedLinks": 2,
+        "retainedSourceTextPreserved": true,
+        "retainedSourceTextSha256": "ac52069be676cd83acc88899b0e648e67c3122c4ca13c573756414428e7512dc",
+        "retainedSourceTextCharacters": 14964,
+        "tables": [
+          {
+            "rows": 4,
+            "columns": 8,
+            "headerRows": 2,
+            "groupRows": [],
+            "addedColumnLabels": 0
+          },
+          {
+            "rows": 3,
+            "columns": 3,
+            "headerRows": 1,
+            "groupRows": [],
+            "addedColumnLabels": 0
+          },
+          {
+            "rows": 4,
+            "columns": 8,
+            "headerRows": 2,
+            "groupRows": [],
+            "addedColumnLabels": 0
+          }
+        ],
+        "textPreserved": true,
+        "sourceTextSha256": "1f9d08d0f7511dd888e6ac973bf051bdc3b4c4cc18cdfd65252b625df1df3fc9",
+        "normalizedTextCharacters": 15491,
+        "cellProjectionPreserved": true,
+        "sourceCellProjectionSha256": "bd42c708e909aee70b370c906a5c56f82a9965317709ae78b979d6f88746989c",
+        "addedInterfaceColumnLabels": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "omittedForms": 0,
+        "protocolAllowlistExpanded": false
+      },
+      "inertReferences": [
+        {
+          "contentId": "source-reference-detail-education-aspirant-1",
+          "kind": "mail",
+          "sourcePath": [
+            13,
+            7
+          ],
+          "sourceNodeSha256": "91bc19e513d73f8cc28df41a393e8c1247621070bcebe732975b77a607bc07d7",
+          "targetSha256": "c52705c04eac59214c8d282e05d892ec9f20f99eb7df3ce778aaa56f834ce9ca",
+          "renderedTextSha256": "c52705c04eac59214c8d282e05d892ec9f20f99eb7df3ce778aaa56f834ce9ca",
+          "targetVisible": true,
+          "activated": false
+        },
+        {
+          "contentId": "source-reference-detail-education-aspirant-4",
+          "kind": "http",
+          "sourcePath": [
+            27,
+            170
+          ],
+          "sourceNodeSha256": "3e49bb4c4bc6744a2c18cd8e060826912752fb4951f69319306030a21f6ad378",
+          "targetSha256": "8552683b92c2a295762f5b5082e61e6892cc99733ea77962d5b4bedae9410295",
+          "renderedTextSha256": "3aefa9dbdf2689276fdefddfcab56abded32ea0258d88a95cde38e6b2f6b2114",
+          "targetVisible": true,
+          "activated": false
+        },
+        {
+          "contentId": "source-reference-detail-education-aspirant-8",
+          "kind": "mail",
+          "sourcePath": [
+            101,
+            1
+          ],
+          "sourceNodeSha256": "0d89589baf99cc551b56a720bc829ab796f750794f0284d466975cefd2ee678a",
+          "targetSha256": "9cdc6e9cb8c2501ba1499f900c948f8450f114bcb78361cfdb02fd0964ea582f",
+          "renderedTextSha256": "9cdc6e9cb8c2501ba1499f900c948f8450f114bcb78361cfdb02fd0964ea582f",
+          "targetVisible": true,
+          "activated": false
+        }
+      ],
+      "namedLinks": [
+        {
+          "contentId": "source-unnamed-link-detail-education-aspirant-2",
+          "sourcePath": [
+            27,
+            66
+          ],
+          "sourceNodeSha256": "ebcf99476cc3a4d0fc0e08fa68649cd4f616c0a0059ba4bdaae518671d726663",
+          "targetSha256": "305a20830852cce84f3165c0622bd88daac9b1b5871e0049d5cfaa73cf125987"
+        },
+        {
+          "contentId": "source-unnamed-link-detail-education-aspirant-6",
+          "sourcePath": [
+            93,
+            20
+          ],
+          "sourceNodeSha256": "4ec216ca898e16dace88cc27e26b434463435f85804572c7079e5f534965fe5d",
+          "targetSha256": "27ddeab18a5dff9115652efdf938fdc36206c88c1e6a98ac52f6f7cee2eba33a"
+        }
+      ],
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "detail-products-description",
+      "title": "Описание препаратов",
+      "recipe": "text",
+      "sourceUrl": "https://www.microbe.ru/npd/opisnie_",
+      "captureId": "legacy-batch-02-17",
+      "retrievedAt": "2026-12-24T17:05:00.776Z",
+      "contentExtent": "excerpt",
+      "sourceTreeSha256": "fe45ff293b55aa79f85037628be0eb2b7d2c2e3d3cf69f8bdb5ebefda7c4f3ea",
+      "bodySha256": "e89e6e67948ebb556dd7c176fee15cda221b9c5c692d38275e5eb938792c9429",
+      "uses": 34,
+      "audit": {
+        "sourceTables": 0,
+        "sourceRows": 0,
+        "inertMailReferences": 0,
+        "inertHttpReferences": 0,
+        "interfaceIds": [],
+        "omissions": [],
+        "layoutFlows": [],
+        "interfaceNamedLinks": 0,
+        "retainedSourceTextPreserved": true,
+        "retainedSourceTextSha256": "d8281ecf3a03e8d6271142d3ac7ec1dcbd0f91d7f6a6ec372a759576db2b8492",
+        "retainedSourceTextCharacters": 28610,
+        "textPreserved": true,
+        "sourceTextSha256": "d8281ecf3a03e8d6271142d3ac7ec1dcbd0f91d7f6a6ec372a759576db2b8492",
+        "normalizedTextCharacters": 28610,
+        "webLinks": 34,
+        "emptyDuplicateLinksRemoved": 0,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "inertReferences": [],
+      "namedLinks": [],
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    }
+  ],
+  "aliases": [
+    {
+      "addressId": "ADDR-043",
+      "sourceUrl": "https://www.microbe.ru/npd/opisnie_/",
+      "materialId": "detail-products-description",
+      "method": "identical-snapshot-and-resolved-material-references",
+      "snapshotSha256": "d4b75d777d522b0bc37fbb78c13c517347d8824a2077f2623da7d8fa7e0ece57",
+      "resolvedReferencesSha256": "3f554cde94e9d4f2916518f694fdfb76f06a92b0ef6f2f6188786ef33072bc49",
+      "resolvedReferenceCount": 34,
+      "canonicalCaptureId": "legacy-batch-02-17",
+      "aliasCaptureId": "legacy-batch-02-18",
+      "reviewEvidenceRef": "docs/validation/002-complex-materials.md"
+    },
+    {
+      "addressId": "ADDR-025",
+      "sourceUrl": "https://www.microbe.ru/main/npd/opisnie_/",
+      "materialId": "detail-products-description",
+      "method": "identical-snapshot-and-resolved-material-references",
+      "snapshotSha256": "d4b75d777d522b0bc37fbb78c13c517347d8824a2077f2623da7d8fa7e0ece57",
+      "resolvedReferencesSha256": "3f554cde94e9d4f2916518f694fdfb76f06a92b0ef6f2f6188786ef33072bc49",
+      "resolvedReferenceCount": 34,
+      "canonicalCaptureId": "legacy-batch-02-17",
+      "aliasCaptureId": "legacy-batch-02-30",
+      "reviewEvidenceRef": "docs/validation/002-complex-materials.md"
+    }
+  ]
+}

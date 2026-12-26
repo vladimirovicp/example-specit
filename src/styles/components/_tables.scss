@@ -27,6 +27,9 @@
   text-align: start;
 
   &--wide { min-inline-size: 64rem; }
+  // Восьмиколоночная шапка не сжимает последние четыре колонки в узкие полосы.
+  &--wide:has(tbody tr > :nth-child(8)) { min-inline-size: 96rem; }
+  &--wide:has(tbody tr > :nth-child(8)) thead th[scope='col'] { min-inline-size: 12rem; }
 
   caption {
     padding-block: 0 t.$space-4;

@@ -10,7 +10,8 @@ const receipt=JSON.parse(read('src/content/site/reviewed-directions.json'));
 const tableRevision=JSON.parse(read('src/content/site/reviewed-tables.json'));
 
 test('real navigation: observed source scope, four genuine direction landings and ready-only local hrefs',()=>{
-  const graph=validateSections(registry);assert.equal(graph.roots.length,4);assert.equal(graph.sections.size,61);
+  const graph=validateSections(registry);assert.equal(graph.roots.length,4);assert.equal(graph.sections.size,62);
+  assert.deepEqual(graph.children.get('institute-npd').map(s=>s.id),['institute-products-description']);
   assert.ok(graph.roots.every(s=>registry.materials.some(m=>m.id===s.landingMaterialId&&m.contentState==='reviewed')));
   assert.equal(graph.children.get('institute').length,27);
   assert.equal(graph.children.get('education').length,14);

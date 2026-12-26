@@ -15,6 +15,9 @@ test('real navigation preview: all ready routes, directions, keyboard, native di
   const built=await buildSite({mode:'preview'}),files=readOutput(built.buildRoot),registry=JSON.parse(readFileSync(join(PROJECT_ROOT,'src/content/site/registry.json')));
   const tableReceipt=JSON.parse(readFileSync(join(PROJECT_ROOT,'src/content/site/reviewed-tables.json')));
   const referenceReceipt=JSON.parse(readFileSync(join(PROJECT_ROOT,'src/content/site/reviewed-references.json')));
+  const complexReceipt=JSON.parse(readFileSync(join(PROJECT_ROOT,'src/content/site/reviewed-complex.json')));
+  const tableProofs=[...tableReceipt.materials,...complexReceipt.materials.filter(p=>p.audit.sourceTables>0)];
+  const referenceProofs=[...referenceReceipt.materials,...complexReceipt.materials];
   const run=mkdtempSync(join(ensureDirectory(PROJECT_ROOT,'.migration/reviews'),'navigation-ui-'));
   const prefix='/demo/navigation/',sockets=new Set(),missing=[],foreign=[],measurements=[],referenceChecks=[];
   const mime={html:'text/html; charset=utf-8',css:'text/css; charset=utf-8',js:'text/javascript; charset=utf-8',woff2:'font/woff2',ttf:'font/ttf'};
@@ -65,8 +68,9 @@ test('real navigation preview: all ready routes, directions, keyboard, native di
     const brokenHeaders=[...document.querySelectorAll('th[headers],td[headers]')].filter(cell=>cell.getAttribute('headers').split(/\s+/).some(id=>{const h=document.getElementById(id);return h?.localName!=='th'||h.closest('table')!==cell.closest('table');})).length;
     const oversizedCellHeadings=[...document.querySelectorAll('.content-table :is(h2,h3,h4,h5,h6)')].filter(h=>parseFloat(getComputedStyle(h).fontSize)>parseFloat(getComputedStyle(h.closest('table')).fontSize)).length;
     const wrappingRowKeys=[...document.querySelectorAll('.content-table th[scope="row"]')].filter(h=>getComputedStyle(h).whiteSpace!=='nowrap').length;
+    const eightColumnHeaders=[...document.querySelectorAll('.content-table')].filter(table=>[...table.querySelectorAll('tbody tr')].some(row=>row.children.length>=8)).map(table=>({height:table.querySelector('thead').getBoundingClientRect().height,minimumWidth:parseFloat(getComputedStyle(table).minInlineSize)}));
     return{width:innerWidth,scrollWidth:document.documentElement.scrollWidth,h1:document.querySelectorAll('h1').length,main:document.querySelectorAll('main').length,geometry,
-      tableProjection,tableRegions,brokenHeaders,oversizedCellHeadings,wrappingRowKeys,
+      tableProjection,tableRegions,brokenHeaders,oversizedCellHeadings,wrappingRowKeys,eightColumnHeaders,
       directions:[...document.querySelectorAll('.section-directory__direction h2 a')].map(a=>new URL(a.href).pathname),pending:document.querySelectorAll('.section-directory__pending').length,
       pendingAnchors:document.querySelectorAll('.section-directory__pending a').length,fonts:document.fonts.check('16px "Golos Text"'),
       clipped:[...document.querySelectorAll('a,summary,h1,h2,h3,th,td,caption')].filter(n=>n.getClientRects().length&&(getComputedStyle(n).textOverflow==='ellipsis'||getComputedStyle(n).overflow==='hidden')).length,
@@ -75,12 +79,12 @@ test('real navigation preview: all ready routes, directions, keyboard, native di
   }
   function inspectReferences(proof){
     const root=document.querySelector('.page-body #Main_Text'),notes=new Set(proof.audit.interfaceIds);
-    const blocks=new Set('div p h1 h2 h3 h4 h5 h6 li dt dd blockquote pre'.split(' '));
+    const blocks=new Set('div p h1 h2 h3 h4 h5 h6 li dt dd blockquote pre table tr td th'.split(' '));
     const norm=value=>value.replace(/\s+/gu,' ').trim();
     function readable(node){
       // Пробел прямо перед external-note добавлен нашим render, не источником.
       if(node.nodeType===3)return node.data===' '&&node.nextSibling?.classList?.contains('external-note')&&node.previousSibling?.localName==='a'?'':node.data;
-      if(notes.has(node.id)||node.classList.contains('external-note'))return '';
+      if(notes.has(node.id)||node.localName==='caption'||['external-note','table-help','table-added-headings'].some(c=>node.classList.contains(c)))return '';
       if(node.localName==='br')return '\n';
       const value=[...node.childNodes].map(readable).join('');return blocks.has(node.localName)?'\n'+value+'\n':value;
     }
@@ -92,7 +96,13 @@ test('real navigation preview: all ready routes, directions, keyboard, native di
         plain:node.localName==='span'&&node.tabIndex===-1&&!node.closest('a,button,[role="button"],[role="link"]'),
         visible:node.getClientRects().length>0&&getComputedStyle(node).visibility==='visible'&&getComputedStyle(node).userSelect!=='none'};
     });
-    return {text:norm(readable(root)),references,forbidden:root.querySelectorAll('form,input,textarea,button,iframe,img,video,a[href^="mailto:"],a[href^="http:"]').length,
+    const flows=(proof.audit.layoutFlows??[]).map(flow=>{
+      const container=document.getElementById(flow.contentId);
+      return {id:flow.contentId,plain:container.localName==='div'&&!container.querySelector('table'),
+        order:[...container.querySelectorAll('[id]')].filter(n=>flow.cellContentIds.includes(n.id)).map(n=>n.id),
+        cellTexts:flow.cellContentIds.map(id=>norm(readable(document.getElementById(id))))};
+    });
+    return {text:norm(readable(root)),references,flows,forbidden:root.querySelectorAll('form,input,textarea,button,iframe,img,video,a[href^="mailto:"],a[href^="http:"]').length,
       interfaceNodes:proof.audit.interfaceIds.every(id=>document.getElementById(id)?.getClientRects().length>0),
       namedLinks:proof.namedLinks.every(ref=>document.getElementById(ref.contentId)?.localName==='a'&&document.getElementById(ref.contentId).textContent.includes('Документ без подписи в источнике:'))};
   }
@@ -104,7 +114,12 @@ test('real navigation preview: all ready routes, directions, keyboard, native di
       assert.ok(ref.plain&&ref.visible&&ref.selectedSame,'visible/selectable text, no false contact action');
       assert.equal(createHash('sha256').update(ref.text).digest('hex'),proof.inertReferences[index].renderedTextSha256);
     }
-    return {textSha256,plainReferences:result.references.length,visibleAndSelectable:true,forbidden:result.forbidden};
+    assert.equal(result.flows.length,(proof.audit.layoutFlows??[]).length);
+    for(const [index,flow]of result.flows.entries()){
+      const expected=proof.audit.layoutFlows[index];assert.ok(flow.plain);assert.deepEqual(flow.order,expected.cellContentIds);
+      assert.deepEqual(flow.cellTexts.map(v=>createHash('sha256').update(v).digest('hex')),expected.cellTextSha256);
+    }
+    return {textSha256,plainReferences:result.references.length,retainedLayoutCells:result.flows.reduce((sum,f)=>sum+f.cellTexts.length,0),visibleAndSelectable:true,forbidden:result.forbidden};
   }
   try{
     cdp=await host.start();({browserContextId:contextId}=await cdp.send('Target.createBrowserContext',{disposeOnDetach:true}));
@@ -123,9 +138,10 @@ test('real navigation preview: all ready routes, directions, keyboard, native di
         assert.deepEqual(value.directions,expectedDirections);assert.equal(value.pendingAnchors,0);assert.ok(value.pending>0);
         assert.ok(value.minimumContrast>=4.5&&value.unknownContrast===0);assert.ok(value.textCharacters>0);
         if(width===1440&&page.id!=='home'&&value.geometry){assert.equal(value.geometry.columns,2,'no implicit grid columns inherited from pilot');assert.ok(value.geometry.bodyLeft>value.geometry.contextRight&&Math.abs(value.geometry.bodyTop-value.geometry.contextTop)<2,'desktop branch beside main body');}
-        const tableProof=tableReceipt.materials.find(p=>p.id===page.id);
+        const tableProof=tableProofs.find(p=>p.id===page.id);
         if(tableProof){assert.equal(value.tableCellProjectionSha256,tableProof.audit.sourceCellProjectionSha256,'all source cells/spans in real DOM');assert.equal(value.tableRegions.length,tableProof.audit.sourceTables);assert.equal(value.brokenHeaders,0);assert.equal(value.oversizedCellHeadings,0);assert.equal(value.wrappingRowKeys,0);assert.ok(value.tableRegions.every(r=>r.named&&r.tabindex===0&&r.role==='group'&&r.tableDisplay==='table'&&(width!==360||r.scrollWidth>r.clientWidth)),'native named table scroll groups');}
-        const referenceProof=referenceReceipt.materials.find(p=>p.id===page.id);
+        if(page.id==='detail-education-aspirant'){assert.equal(value.eightColumnHeaders.length,2);assert.ok(value.eightColumnHeaders.every(h=>h.height<360&&h.minimumWidth>=1536),'readable eight-column headers, not 600px bands of narrow columns');}
+        const referenceProof=referenceProofs.find(p=>p.id===page.id);
         if(referenceProof){
           const result=await evaluate(`(${inspectReferences.toString()})(${JSON.stringify(referenceProof)})`);
           referenceChecks.push({id:page.id,width,noJs:false,...verifyReferences(referenceProof,result)});
@@ -135,19 +151,34 @@ test('real navigation preview: all ready routes, directions, keyboard, native di
         const screenshot=await send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
         writeFileSync(join(run,`${page.id.replace(/[^\w-]/g,'_')}-${width}.png`),Buffer.from(screenshot.data,'base64'),{flag:'wx'});
         if(['text-education-sveden-document','text-institute-nid','text-institute-konkurs','archive-news-2','archive-updates-0','news-kyrgyzstan'].includes(page.id)){
-          await evaluate(`document.querySelector('.section-directory details').open=false;const c=document.querySelector('.section-context details');if(c)c.open=false;scrollTo(0,document.querySelector('main').getBoundingClientRect().top+scrollY)`);
+          await evaluate(`(()=>{document.querySelector('.section-directory details').open=false;const c=document.querySelector('.section-context details');if(c)c.open=false;scrollTo(0,document.querySelector('main').getBoundingClientRect().top+scrollY)})()`);
           const content=await send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
           writeFileSync(join(run,`body-${page.id.replace(/[^\w-]/g,'_')}-${width}.png`),Buffer.from(content.data,'base64'),{flag:'wx'});
         }
         if(tableProof){
-          await evaluate(`document.querySelector('.section-directory details').open=false;const c=document.querySelector('.section-context details');if(c)c.open=false;document.querySelector('.table-scroll').scrollIntoView({block:'start'});scrollBy(0,-80)`);
+          await evaluate(`(()=>{document.querySelector('.section-directory details').open=false;const c=document.querySelector('.section-context details');if(c)c.open=false;document.querySelector('.table-scroll').scrollIntoView({block:'start'});scrollBy(0,-80)})()`);
           const content=await send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
           writeFileSync(join(run,`table-${page.id.replace(/[^\w-]/g,'_')}-${width}.png`),Buffer.from(content.data,'base64'),{flag:'wx'});
+          if(tableProof.audit.tables.some(t=>t.columns>=8)){
+            await evaluate(`document.querySelector('.table-scroll').scrollLeft=document.querySelector('.table-scroll').scrollWidth`);
+            const end=await send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
+            writeFileSync(join(run,`table-end-${page.id.replace(/[^\w-]/g,'_')}-${width}.png`),Buffer.from(end.data,'base64'),{flag:'wx'});
+          }
         }
         if(referenceProof){
-          await evaluate(`document.querySelector('.section-directory details').open=false;const c=document.querySelector('.section-context details');if(c)c.open=false;document.querySelector('.page-body #Main_Text').scrollIntoView({block:'start'});scrollBy(0,-16)`);
+          await evaluate(`(()=>{document.querySelector('.section-directory details').open=false;const c=document.querySelector('.section-context details');if(c)c.open=false;document.querySelector('.page-body #Main_Text').scrollIntoView({block:'start'});scrollBy(0,-16)})()`);
           const content=await send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
           writeFileSync(join(run,`reference-${page.id.replace(/[^\w-]/g,'_')}-${width}.png`),Buffer.from(content.data,'base64'),{flag:'wx'});
+          for(const [flowIndex,flow]of (referenceProof.audit.layoutFlows??[]).entries())for(const [cellIndex,contentId]of flow.cellContentIds.entries()){
+            await evaluate(`document.getElementById(${JSON.stringify(contentId)}).scrollIntoView({block:'start'});scrollBy(0,-16)`);
+            const cell=await send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
+            writeFileSync(join(run,`flow-${page.id}-${flowIndex+1}-${cellIndex+1}-${width}.png`),Buffer.from(cell.data,'base64'),{flag:'wx'});
+          }
+          if(referenceProof.audit.retainedSourceTextCharacters>20000){
+            await evaluate(`[...document.querySelectorAll('.page-body #Main_Text p')].reverse().find(p=>p.textContent.trim()).scrollIntoView({block:'end'})`);
+            const end=await send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
+            writeFileSync(join(run,`reference-end-${page.id}-${width}.png`),Buffer.from(end.data,'base64'),{flag:'wx'});
+          }
           if(referenceProof.audit.omittedForms){
             await evaluate(`document.querySelector('.page-body #Main_Text').lastElementChild.scrollIntoView({block:'center'})`);
             const end=await send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
@@ -187,7 +218,8 @@ test('real navigation preview: all ready routes, directions, keyboard, native di
       assert.equal(await evaluate('location.pathname'),prefix+'news/index.html');
     });
     const transitions=[['education','text-education-sveden-document'],['text-institute-service','education'],['archive-news-2','archive-news-11'],['archive-updates-0','archive-updates-2'],
-      ['education','reference-education-common'],['education','reference-education-education'],['text-institute-service','reference-institute-rid'],['text-admissions','reference-education-celevoe']];
+      ['education','reference-education-common'],['education','reference-education-education'],['text-institute-service','reference-institute-rid'],['text-admissions','reference-education-celevoe'],
+      ['text-admissions','detail-education-aspirant'],['text-institute-npd','detail-products-description']];
     for(const[from,to]of transitions){
       const source=registry.materials.find(m=>m.id===from),target=registry.materials.find(m=>m.id===to);if(!source&&!target)continue;
       await subtest('real local content link '+from+' -> '+to,async()=>{
@@ -202,7 +234,14 @@ test('real navigation preview: all ready routes, directions, keyboard, native di
       const use=registry.uses.find(u=>u.materialId==='archive-news-1'&&u.targetKind==='material'&&u.targetId==='news-kyrgyzstan');assert.ok(use);
       await activate(`document.getElementById(${JSON.stringify(use.contentId)})`);assert.equal(await evaluate('location.pathname'),prefix+'news/kyrgyzstan-courses/index.html');
     });
-    for(const proof of tableReceipt.materials){
+    await subtest('product description -> real production parent -> exact source content link round trip',async()=>{
+      const product=registry.materials.find(m=>m.id==='detail-products-description'),parent=registry.materials.find(m=>m.id==='text-institute-npd');
+      await navigate(product.targetPath);assert.equal(await evaluate(`new URL(document.querySelector('.section-parent a').href).pathname`),prefix+parent.targetPath);
+      await activate(`document.querySelector('.section-parent a')`);assert.equal(await evaluate('location.pathname'),prefix+parent.targetPath);
+      const use=registry.uses.find(u=>u.materialId===parent.id&&u.targetKind==='material'&&u.targetId===product.id);assert.ok(use);
+      await activate(`document.getElementById(${JSON.stringify(use.contentId)})`);assert.equal(await evaluate('location.pathname'),prefix+product.targetPath);
+    });
+    for(const proof of tableProofs){
       const m=registry.materials.find(m=>m.id===proof.id);
       await subtest('table native keyboard scroll and Tab exit '+proof.id,async()=>{
         await navigate(m.targetPath);const before=await evaluate('location.href');
@@ -221,7 +260,7 @@ test('real navigation preview: all ready routes, directions, keyboard, native di
         await evaluate(`document.documentElement.style.fontSize=''`);
       });
     }
-    for(const proof of referenceReceipt.materials)await subtest('reference CSS type scale 200% smoke, not native text-only '+proof.id,async()=>{
+    for(const proof of referenceProofs)await subtest('reference CSS type scale 200% smoke, not native text-only '+proof.id,async()=>{
       const m=registry.materials.find(m=>m.id===proof.id);await navigate(m.targetPath);await evaluate(`document.documentElement.style.fontSize='200%'`);
       assert.equal(await evaluate(`document.documentElement.scrollWidth<=innerWidth`),true);
       assert.ok(await evaluate(`parseFloat(getComputedStyle(document.querySelector('.page-body p')).fontSize)>=32`));
@@ -238,7 +277,7 @@ test('real navigation preview: all ready routes, directions, keyboard, native di
         assert.equal(await evaluate(`document.querySelector('.section-directory__branch').open`),true);
         const result=await evaluate(`({enhanced:document.querySelector('.site-navigation').hasAttribute('data-enhanced'),links:[...document.querySelectorAll('.site-navigation__link')].every(a=>a.getClientRects().length>0),scroll:document.documentElement.scrollWidth,text:document.querySelector('.page-body').textContent.replace(/\\s+/gu,' ').trim().length})`);
          assert.ok(!result.enhanced&&result.links&&result.scroll<=width);assert.equal(result.text,measurements.find(m=>m.id===page.id&&m.width===width).textCharacters);
-         const proof=referenceReceipt.materials.find(p=>p.id===page.id);
+         const proof=referenceProofs.find(p=>p.id===page.id);
          if(proof)referenceChecks.push({id:page.id,width,noJs:true,...verifyReferences(proof,await evaluate(`(${inspectReferences.toString()})(${JSON.stringify(proof)})`))});
         assert.equal(await evaluate('location.href'),url);
       });
