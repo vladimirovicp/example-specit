@@ -26,7 +26,7 @@ for (const proof of receipt.materials) test(`reviewed baseline: canonical ${proo
 
 test('reviewed baseline: five source bindings, explicit day precision, four excerpts, open full-release work', () => {
   assert.equal(receipt.materials.length,5);assert.equal(receipt.sourceRequests,0);assert.equal(receipt.scientificAccuracyVerified,false);
-  assert.equal(registry.materials.filter(m=>m.contentExtent==='full').length,1);
+  assert.equal(registry.materials.filter(m=>receipt.materials.some(p=>p.id===m.id)&&m.contentExtent==='full').length,1);
   const home=registry.captures.find(c=>c.addressId===registry.materials.find(m=>m.id==='home').primaryAddressId);
   assert.equal(home.representation,'browser-decoded-utf8');assert.equal(home.batchId,null);
   assert.equal(home.retrievedAtPrecision,'day');assert.equal(home.retrievedAt,'2026-12-24');

@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { PROJECT_ROOT, readProjectFile, assertRuntime } from './prepare.mjs';
 import { assertPagePath } from './render.mjs';
 import { validateSections } from './sections.mjs';
+import { validateArchives } from './archives.mjs';
 
 const COLLECTIONS = ['sections', 'materials', 'addresses', 'captures', 'assets', 'archives', 'archivePages', 'archiveEntries', 'uses', 'issues', 'batches'];
 const OBJECTS = { section: 'sections', material: 'materials', address: 'addresses', capture: 'captures', asset: 'assets',
@@ -96,6 +97,7 @@ export function validateRegistry(data, { mode = 'release', readEvidence = null }
     }
   }
   validateSections(data);
+  validateArchives(data);
   function evidence(value, label) {
     const path = evidencePath(value, label);
     if (readEvidence) assert.doesNotThrow(() => readEvidence(path), `${label}: unavailable evidence`);
@@ -234,6 +236,24 @@ export function validateRegistry(data, { mode = 'release', readEvidence = null }
   }
   for (const address of data.addresses) for (const id of address.discoveredOnCaptureIds) {
     assert.ok(maps.captures.get(id).discoveredAddressIds.includes(address.id), 'Address.discoveredOnCaptureIds: asymmetric discovered reference');
+  }
+  for (const address of data.addresses.filter(a => a.relation === 'alias')) {
+    const proof = address.aliasEvidence, material = maps.materials.get(address.materialId);
+    record(proof, 'Address.aliasEvidence');
+    assert.equal(proof.method, 'identical-snapshot-and-resolved-material-references', 'Address.aliasEvidence: unsupported proof method');
+    const primary = maps.captures.get(proof.canonicalCaptureId), alias = maps.captures.get(proof.aliasCaptureId);
+    assert.ok(primary && alias && primary.id !== alias.id && primary.addressId === material.primaryAddressId && alias.addressId === address.id,
+      'Address.aliasEvidence: two exact source captures required');
+    assert.ok(material.sourceAddressIds.includes(address.id) && material.captureIds.includes(primary.id) && material.captureIds.includes(alias.id),
+      'Address.aliasEvidence: sources must belong to material');
+    assert.ok([primary, alias].every(c => c.transportState === 'received' && c.httpStatus === 200 && c.decodeState === 'decoded' && c.representation === 'http-decoded-bytes'),
+      'Address.aliasEvidence: successful original byte snapshots required');
+    assert.ok(proof.snapshotSha256 === primary.evidenceSha256 && proof.snapshotSha256 === alias.evidenceSha256 && primary.evidenceSize === alias.evidenceSize,
+      'Address.aliasEvidence: snapshot bytes/hash must agree');
+    assert.match(proof.resolvedReferencesSha256 ?? '', /^[a-f0-9]{64}$/, 'Address.aliasEvidence: resolved references proof required');
+    assert.ok(Number.isSafeInteger(proof.resolvedReferenceCount) && proof.resolvedReferenceCount >= 0, 'Address.aliasEvidence: resolved reference count');
+    evidence(proof.reviewEvidenceRef, 'Address.aliasEvidence: review evidence');
+    if (readEvidence) assert.ok(verified.has(primary.id) && verified.has(alias.id), 'Address.aliasEvidence: both saved byte snapshots must be available');
   }
   for (const use of data.uses) {
     choice(use.targetKind, ['material', 'asset', 'external'], 'Use.targetKind');

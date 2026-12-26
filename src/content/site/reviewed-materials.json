@@ -1,0 +1,736 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-26",
+  "reviewEvidenceRef": "docs/validation/002-materials.md",
+  "scientificAccuracyVerified": false,
+  "sourceRequests": 0,
+  "materials": [
+    {
+      "id": "text-institute-nid",
+      "title": "Научно-исследовательская деятельность",
+      "sourceUrl": "https://www.microbe.ru/nid/",
+      "captureId": "legacy-batch-01-02",
+      "retrievedAt": "2026-12-24T16:50:43.510Z",
+      "bodySha256": "511c1dff40d769fc4ceebbda32cd8d27b154e4aef24a582f76ab0788483bac6f",
+      "contentExtent": "full",
+      "uses": 0,
+      "audit": {
+        "textPreserved": true,
+        "sourceTextSha256": "43139f27abcc9163decfe6bac7196ad55bd53887771fe11feee86cd344729555",
+        "normalizedTextCharacters": 4685,
+        "webLinks": 0,
+        "emptyDuplicateLinksRemoved": 0,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "text-institute-pro_epid",
+      "title": "Противоэпидемическая деятельность",
+      "sourceUrl": "https://www.microbe.ru/pro_epid/",
+      "captureId": "legacy-batch-01-05",
+      "retrievedAt": "2026-12-24T16:50:52.829Z",
+      "bodySha256": "3c08c56c9c6ea357a3424816c2ff0b62fac44fb143f5e741ed99ae51bf34550b",
+      "contentExtent": "full",
+      "uses": 0,
+      "audit": {
+        "textPreserved": true,
+        "sourceTextSha256": "be732a593f13c2118d4f6d75cddd02d8c8b571e579d67978023cae4b2d338178",
+        "normalizedTextCharacters": 9617,
+        "webLinks": 0,
+        "emptyDuplicateLinksRemoved": 0,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "text-institute-diag_cent",
+      "title": "Диагностические центры",
+      "sourceUrl": "https://www.microbe.ru/diag_cent/",
+      "captureId": "legacy-batch-01-06",
+      "retrievedAt": "2026-12-24T16:50:55.929Z",
+      "bodySha256": "9118d66c8e7dd976c6a7c19964f3a4b1fa6d14d7bfa3aa8feaba1551413717a4",
+      "contentExtent": "full",
+      "uses": 0,
+      "audit": {
+        "textPreserved": true,
+        "sourceTextSha256": "2486aec8377e85287563122e60ecc33c9b01d82bf17be92de4c80fd94094933d",
+        "normalizedTextCharacters": 693,
+        "webLinks": 0,
+        "emptyDuplicateLinksRemoved": 0,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "text-institute-npd",
+      "title": "Научно-производственная деятельность",
+      "sourceUrl": "https://www.microbe.ru/npd/",
+      "captureId": "legacy-batch-01-07",
+      "retrievedAt": "2026-12-24T16:50:59.033Z",
+      "bodySha256": "11e1988c0b164692618bcefdd0bcda5e6db28a097386bf93792f7625797cc298",
+      "contentExtent": "excerpt",
+      "uses": 4,
+      "audit": {
+        "textPreserved": true,
+        "sourceTextSha256": "bf209d36626a2c9db8b8cc9b6fd935e8041a6f67d09e76676327fd655bd7b325",
+        "normalizedTextCharacters": 2712,
+        "webLinks": 4,
+        "emptyDuplicateLinksRemoved": 0,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "text-institute-service",
+      "title": "Услуги",
+      "sourceUrl": "https://www.microbe.ru/service/",
+      "captureId": "legacy-batch-01-10",
+      "retrievedAt": "2026-12-24T16:51:08.355Z",
+      "bodySha256": "a260c69fc78946cc668ef0c1a5e9320802f9c9c6b63fb88bb9a7ee5f9d15d5e8",
+      "contentExtent": "excerpt",
+      "uses": 4,
+      "audit": {
+        "textPreserved": true,
+        "sourceTextSha256": "a9308bfcb18b917b6b997ecf1122d87fb7ab1aa80772a318d0819f218024f4ee",
+        "normalizedTextCharacters": 469,
+        "webLinks": 4,
+        "emptyDuplicateLinksRemoved": 0,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "text-institute-sovet_mol",
+      "title": "Совет молодых ученых",
+      "sourceUrl": "https://www.microbe.ru/sovet_mol/",
+      "captureId": "legacy-batch-01-11",
+      "retrievedAt": "2026-12-24T16:51:11.467Z",
+      "bodySha256": "40202c009341fae16d5083a725ec6b76821c1aa40e284868f6054885b3d64ccf",
+      "contentExtent": "full",
+      "uses": 0,
+      "audit": {
+        "textPreserved": true,
+        "sourceTextSha256": "546529ae529ccffb7763494fa5e7e57cc54c97552ffaf90afc1abbd914c77997",
+        "normalizedTextCharacters": 1400,
+        "webLinks": 0,
+        "emptyDuplicateLinksRemoved": 0,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "text-institute-deponir",
+      "title": "Базы данных и депонированные работы",
+      "sourceUrl": "https://www.microbe.ru/deponir/",
+      "captureId": "legacy-batch-01-12",
+      "retrievedAt": "2026-12-24T16:51:14.566Z",
+      "bodySha256": "ed6bbfc558acde5b96a7be977285905827612ea7858a2cc322a40fea6da99351",
+      "contentExtent": "excerpt",
+      "uses": 11,
+      "audit": {
+        "textPreserved": true,
+        "sourceTextSha256": "4f6522ed6b37f880c2893e4615058bbcc822a0feb2ac5f6905005b9c25194daa",
+        "normalizedTextCharacters": 1884,
+        "webLinks": 11,
+        "emptyDuplicateLinksRemoved": 0,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "text-institute-sout",
+      "title": "Специальная оценка условий труда",
+      "sourceUrl": "https://www.microbe.ru/sout/",
+      "captureId": "legacy-batch-01-13",
+      "retrievedAt": "2026-12-24T16:51:17.679Z",
+      "bodySha256": "9ffa5faffba928fde770d3f10cf45fa4f5055a5def78fbc0120ee096a2d0d7f2",
+      "contentExtent": "excerpt",
+      "uses": 11,
+      "audit": {
+        "textPreserved": true,
+        "sourceTextSha256": "2ee5799da2ff980a9393667a6f09d2f2d3c135d8bb1725740ccfa6b46f4afc3b",
+        "normalizedTextCharacters": 12219,
+        "webLinks": 11,
+        "emptyDuplicateLinksRemoved": 0,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "text-institute-mezdunar",
+      "title": "Международное сотрудничество",
+      "sourceUrl": "https://www.microbe.ru/mezdunar/",
+      "captureId": "legacy-batch-01-14",
+      "retrievedAt": "2026-12-24T16:51:20.784Z",
+      "bodySha256": "fa46d87f031f71b9891214f3ff2000b3e9d6cf6011bc7e554019f39f4db1eaa4",
+      "contentExtent": "excerpt",
+      "uses": 1,
+      "audit": {
+        "textPreserved": true,
+        "sourceTextSha256": "c29c7f8827945670968389bcc3d88b06376007fc4b477edbb2c1e094f6667621",
+        "normalizedTextCharacters": 26,
+        "webLinks": 1,
+        "emptyDuplicateLinksRemoved": 0,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "text-institute-attestat",
+      "title": "Аттестация",
+      "sourceUrl": "https://www.microbe.ru/attestat/",
+      "captureId": "legacy-batch-01-15",
+      "retrievedAt": "2026-12-24T16:51:23.886Z",
+      "bodySha256": "54019249ac4fb725a7608f8efcb2633012b42d1681582b661d719548e12f4a49",
+      "contentExtent": "excerpt",
+      "uses": 1,
+      "audit": {
+        "textPreserved": true,
+        "sourceTextSha256": "0785491f2e17e3fa0f0d9b2cdf14ce1cfba50aa0170973991d380c690a99d772",
+        "normalizedTextCharacters": 283,
+        "webLinks": 1,
+        "emptyDuplicateLinksRemoved": 0,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "text-institute-konkurs",
+      "title": "Конкурсы",
+      "sourceUrl": "https://www.microbe.ru/konkurs/",
+      "captureId": "legacy-batch-01-16",
+      "retrievedAt": "2026-12-24T16:51:27.000Z",
+      "bodySha256": "a32fd0d949ba6294ad3c90b073386d8f6ee31c65d1b49e96afb53096865e6dae",
+      "contentExtent": "excerpt",
+      "uses": 63,
+      "audit": {
+        "textPreserved": true,
+        "sourceTextSha256": "6656bb95aa4c03d8c8aa5f14aab87095269c01f800813c700e3185f267ab4817",
+        "normalizedTextCharacters": 14114,
+        "webLinks": 63,
+        "emptyDuplicateLinksRemoved": 0,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "text-admissions",
+      "title": "Абитуриенту",
+      "sourceUrl": "https://www.microbe.ru/main/abitur/",
+      "captureId": "legacy-batch-01-27",
+      "retrievedAt": "2026-12-24T16:52:01.201Z",
+      "bodySha256": "bc219c3e2d9a0360dab050cf77dd8e919b8351c7cc2b440b76dddd5d0836fcf9",
+      "contentExtent": "excerpt",
+      "uses": 2,
+      "audit": {
+        "textPreserved": true,
+        "sourceTextSha256": "d9ed9d33c74204038f20cc6aaec87e8b22dcf2e4f9cdd1ba6563921690efb718",
+        "normalizedTextCharacters": 28,
+        "webLinks": 2,
+        "emptyDuplicateLinksRemoved": 0,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "text-medical",
+      "title": "Медицинская деятельность",
+      "sourceUrl": "https://www.microbe.ru/main/md/",
+      "captureId": "legacy-batch-01-28",
+      "retrievedAt": "2026-12-24T16:52:04.313Z",
+      "bodySha256": "70f167ff82df2d8e9e1cf32be0be9687f66cb06078552c6474b2b61c3d508cb0",
+      "contentExtent": "full",
+      "uses": 0,
+      "audit": {
+        "textPreserved": true,
+        "sourceTextSha256": "6511597e61c06c4eb00f2259aa9d3de0e2f7129fac5f4f5d14c7a8a9a88975f8",
+        "normalizedTextCharacters": 1885,
+        "webLinks": 0,
+        "emptyDuplicateLinksRemoved": 0,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "text-mobile-app",
+      "title": "Mobile Application / Мобильное приложение",
+      "sourceUrl": "https://www.microbe.ru/main/app/",
+      "captureId": "legacy-batch-01-29",
+      "retrievedAt": "2026-12-24T16:52:07.426Z",
+      "bodySha256": "d4850133c75fb9bf4bd6b20f399b9ba8f2dfd41c5b1c76da0633620fcb9c8fd5",
+      "contentExtent": "excerpt",
+      "uses": 2,
+      "audit": {
+        "textPreserved": true,
+        "sourceTextSha256": "8dca40896c0c47213ccef38968630d551b1162fd2a141261379c41237f346576",
+        "normalizedTextCharacters": 713,
+        "webLinks": 2,
+        "emptyDuplicateLinksRemoved": 0,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "text-education-sveden-struct",
+      "title": "Структура и органы управления",
+      "sourceUrl": "https://www.microbe.ru/sveden/struct/",
+      "captureId": "legacy-batch-02-02",
+      "retrievedAt": "2026-12-24T17:04:14.175Z",
+      "bodySha256": "05d7db635b5de5685f220d2d77c31712056854be63dfe1fd1dc9f86e8c619ea6",
+      "contentExtent": "excerpt",
+      "uses": 1,
+      "audit": {
+        "textPreserved": true,
+        "sourceTextSha256": "a69b030f8f81cc75f45d4af3947db2545a20b6d8d6f3581688a6fa22337ccf45",
+        "normalizedTextCharacters": 195,
+        "webLinks": 1,
+        "emptyDuplicateLinksRemoved": 0,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "text-education-sveden-document",
+      "title": "Документы",
+      "sourceUrl": "https://www.microbe.ru/sveden/document/",
+      "captureId": "legacy-batch-02-03",
+      "retrievedAt": "2026-12-24T17:04:17.281Z",
+      "bodySha256": "dc8092e951cb837140ba82c9163413119188711d55fb7894e6e0b29848c22fbc",
+      "contentExtent": "excerpt",
+      "uses": 17,
+      "audit": {
+        "textPreserved": true,
+        "sourceTextSha256": "be3c4c4eba92a3f74bbf09f514e27c7c553187289fcb1020981d82222b8069e6",
+        "normalizedTextCharacters": 1373,
+        "webLinks": 17,
+        "emptyDuplicateLinksRemoved": 1,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "text-education-sveden-eduStand",
+      "title": "Образовательные стандарты",
+      "sourceUrl": "https://www.microbe.ru/sveden/eduStand/",
+      "captureId": "legacy-batch-02-06",
+      "retrievedAt": "2026-12-24T17:04:26.601Z",
+      "bodySha256": "29bc75fa05e8d0547bad5eb328211a4c4de36abc54be4c083c2572f99cd8cb9a",
+      "contentExtent": "excerpt",
+      "uses": 8,
+      "audit": {
+        "textPreserved": true,
+        "sourceTextSha256": "afc3000650f25f7f316a0606dc8656578b651d12795dbabcffffdce0196e00c3",
+        "normalizedTextCharacters": 1055,
+        "webLinks": 8,
+        "emptyDuplicateLinksRemoved": 0,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "text-education-sveden-employees",
+      "title": "Руководство. Педагогический (научно-педагогический) состав",
+      "sourceUrl": "https://www.microbe.ru/sveden/employees/",
+      "captureId": "legacy-batch-02-07",
+      "retrievedAt": "2026-12-24T17:04:29.714Z",
+      "bodySha256": "3856f14eb03822617367b2ee5641e6fe3c4fcbe9b4fbaf90fe41e93a757e6718",
+      "contentExtent": "excerpt",
+      "uses": 2,
+      "audit": {
+        "textPreserved": true,
+        "sourceTextSha256": "fd95fe9ff05871eb6478147bb8b9ab6c45854dd3b5200bee015aedf02f63a067",
+        "normalizedTextCharacters": 119,
+        "webLinks": 2,
+        "emptyDuplicateLinksRemoved": 0,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "text-education-sveden-objects",
+      "title": "Материально-техническое обеспечение и оснащенность образовательного процесса",
+      "sourceUrl": "https://www.microbe.ru/sveden/objects/",
+      "captureId": "legacy-batch-02-08",
+      "retrievedAt": "2026-12-24T17:04:32.814Z",
+      "bodySha256": "30e7731050505bf37809a1389ef83e62057ddb7bbcbc9638f88cfbbc36840aa3",
+      "contentExtent": "excerpt",
+      "uses": 1,
+      "audit": {
+        "textPreserved": true,
+        "sourceTextSha256": "45decae2b24bfa360017995317729a5a9c105fd98cd225fa1f9b2ce012aa4b62",
+        "normalizedTextCharacters": 151,
+        "webLinks": 1,
+        "emptyDuplicateLinksRemoved": 0,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "text-education-sveden-grants",
+      "title": "Стипендии и иные виды материальной поддержки",
+      "sourceUrl": "https://www.microbe.ru/sveden/grants",
+      "captureId": "legacy-batch-02-09",
+      "retrievedAt": "2026-12-24T17:04:35.919Z",
+      "bodySha256": "b220d78b32a9cf6ff3ab629e218a02b11d7a60cc3bdc1c48ec36e69d10b4cba2",
+      "contentExtent": "full",
+      "uses": 0,
+      "audit": {
+        "textPreserved": true,
+        "sourceTextSha256": "1170c5e9caabdf66be57b35281659d591a42e1f4f5fefb040e6b10e39fa76bc9",
+        "normalizedTextCharacters": 311,
+        "webLinks": 0,
+        "emptyDuplicateLinksRemoved": 0,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "text-education-sveden-sveden-paid_edu",
+      "title": "Платные образовательные услуги",
+      "sourceUrl": "https://www.microbe.ru/sveden/sveden/paid_edu",
+      "captureId": "legacy-batch-02-10",
+      "retrievedAt": "2026-12-24T17:04:39.028Z",
+      "bodySha256": "1040ccb41656ee4b340454dc7564afd7e8065463106787d03737eff3287a00ca",
+      "contentExtent": "excerpt",
+      "uses": 3,
+      "audit": {
+        "textPreserved": true,
+        "sourceTextSha256": "987f0d0886ee45b4703b9c14e6bbdb6f8704cb5c0f5e828eec22164f2c097580",
+        "normalizedTextCharacters": 2012,
+        "webLinks": 3,
+        "emptyDuplicateLinksRemoved": 0,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "text-education-sveden-vacant",
+      "title": "Вакантные места для приема (перевода)",
+      "sourceUrl": "https://www.microbe.ru/sveden/vacant",
+      "captureId": "legacy-batch-02-12",
+      "retrievedAt": "2026-12-24T17:04:45.244Z",
+      "bodySha256": "9ec655fbf0ba2ad5e8beec30bea4f8aaab2d5a85de34c5d4976f7e2262bc8ee0",
+      "contentExtent": "full",
+      "uses": 0,
+      "audit": {
+        "textPreserved": true,
+        "sourceTextSha256": "f44ea0e80b3ea2472ee99fc6fa512729c1b59049876a3a57f47a81829a6966db",
+        "normalizedTextCharacters": 2287,
+        "webLinks": 0,
+        "emptyDuplicateLinksRemoved": 0,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "text-education-sveden-ovz",
+      "title": "Доступная среда",
+      "sourceUrl": "https://www.microbe.ru/sveden/ovz",
+      "captureId": "legacy-batch-02-13",
+      "retrievedAt": "2026-12-24T17:04:48.349Z",
+      "bodySha256": "202dd2d26998d7b3222b550e3ac31d6fc36aa906435558351bf8827937dd8427",
+      "contentExtent": "full",
+      "uses": 0,
+      "audit": {
+        "textPreserved": true,
+        "sourceTextSha256": "1c8388647bcd428d6c6151188525598a1ca06f6e0287fbcfd164dbd740ba4640",
+        "normalizedTextCharacters": 177,
+        "webLinks": 0,
+        "emptyDuplicateLinksRemoved": 0,
+        "omittedImages": 0,
+        "omittedTables": 0,
+        "sourceRequests": 0,
+        "scientificAccuracyVerified": false
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    }
+  ],
+  "aliases": [
+    {
+      "addressId": "ADDR-019",
+      "sourceUrl": "https://www.microbe.ru/main/about/",
+      "materialId": "about",
+      "method": "identical-snapshot-and-resolved-material-references",
+      "snapshotSha256": "529849c05c04a1f06339945d96f006cd4fc56cb5125bf6d9e3dcf4c838d3a982",
+      "resolvedReferencesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "resolvedReferenceCount": 0,
+      "canonicalCaptureId": "legacy-batch-01-01",
+      "aliasCaptureId": "legacy-batch-01-23",
+      "reviewEvidenceRef": "docs/validation/002-materials.md"
+    },
+    {
+      "addressId": "ADDR-024",
+      "sourceUrl": "https://www.microbe.ru/main/nid/",
+      "materialId": "text-institute-nid",
+      "method": "identical-snapshot-and-resolved-material-references",
+      "snapshotSha256": "f0fa040dc966213b0a09e5574d43136cf9d97d4e9571ed41a67702adbf6a1754",
+      "resolvedReferencesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "resolvedReferenceCount": 0,
+      "canonicalCaptureId": "legacy-batch-01-02",
+      "aliasCaptureId": "legacy-batch-01-24",
+      "reviewEvidenceRef": "docs/validation/002-materials.md"
+    },
+    {
+      "addressId": "ADDR-030",
+      "sourceUrl": "https://www.microbe.ru/main/sveden/paid_edu/",
+      "materialId": "text-education-sveden-sveden-paid_edu",
+      "method": "identical-snapshot-and-resolved-material-references",
+      "snapshotSha256": "019705f734be9e6cadc57c1bdf8566b38ed9b831e9bcec1e60e5b78dc2730df7",
+      "resolvedReferencesSha256": "dc1b31f66164f7527b8137c1302136c41252bdc63874f062eb78b09d448b1053",
+      "resolvedReferenceCount": 3,
+      "canonicalCaptureId": "legacy-batch-02-10",
+      "aliasCaptureId": "legacy-batch-02-25",
+      "reviewEvidenceRef": "docs/validation/002-materials.md"
+    },
+    {
+      "addressId": "ADDR-028",
+      "sourceUrl": "https://www.microbe.ru/main/sveden/grants/",
+      "materialId": "text-education-sveden-grants",
+      "method": "identical-snapshot-and-resolved-material-references",
+      "snapshotSha256": "f7168eb03eaffda3306d8e94b67a0d0c36cbc86de67f2b423ef26c36448d21fa",
+      "resolvedReferencesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "resolvedReferenceCount": 0,
+      "canonicalCaptureId": "legacy-batch-02-09",
+      "aliasCaptureId": "legacy-batch-02-26",
+      "reviewEvidenceRef": "docs/validation/002-materials.md"
+    },
+    {
+      "addressId": "ADDR-031",
+      "sourceUrl": "https://www.microbe.ru/main/sveden/vacant/",
+      "materialId": "text-education-sveden-vacant",
+      "method": "identical-snapshot-and-resolved-material-references",
+      "snapshotSha256": "afa2f343c1bb954aa8447d05260f617f7f2c8902ad230c5682b8b929290ef5b0",
+      "resolvedReferencesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "resolvedReferenceCount": 0,
+      "canonicalCaptureId": "legacy-batch-02-12",
+      "aliasCaptureId": "legacy-batch-02-28",
+      "reviewEvidenceRef": "docs/validation/002-materials.md"
+    },
+    {
+      "addressId": "ADDR-029",
+      "sourceUrl": "https://www.microbe.ru/main/sveden/ovz/",
+      "materialId": "text-education-sveden-ovz",
+      "method": "identical-snapshot-and-resolved-material-references",
+      "snapshotSha256": "632d4776dadd1d5f4ae46ff1d327f529d5e73b67c001096bd32e6fa411052fea",
+      "resolvedReferencesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "resolvedReferenceCount": 0,
+      "canonicalCaptureId": "legacy-batch-02-13",
+      "aliasCaptureId": "legacy-batch-02-29",
+      "reviewEvidenceRef": "docs/validation/002-materials.md"
+    }
+  ],
+  "unmergedVariants": [
+    {
+      "sourceUrl": "https://www.microbe.ru/main/sveden/",
+      "canonicalUrl": "https://www.microbe.ru/sveden/",
+      "issueId": "variant-ADDR-026",
+      "merged": false,
+      "comparisonFailure": "variant: resolved material references differ"
+    }
+  ]
+}

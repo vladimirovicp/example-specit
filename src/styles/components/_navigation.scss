@@ -149,6 +149,8 @@
 }
 
 .registry-page-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: t.$space-6; }
+// Внутри новой сетки не наследуем span 8 от 12-колоночного пилота.
+.registry-page-layout > .page-body { grid-column: auto; min-inline-size: 0; }
 .section-context { min-inline-size: 0; align-self: start; padding: 0 t.$space-4; background-color: t.$color-page; }
 
 @media (min-width: t.$navigation-breakpoint) {

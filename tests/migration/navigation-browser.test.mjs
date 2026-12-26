@@ -39,6 +39,11 @@ test('real navigation preview: all ready routes, directions, keyboard, native di
     await send('Input.dispatchKeyEvent',{type:text?'keyDown':'rawKeyDown',key,code,windowsVirtualKeyCode:vk,nativeVirtualKeyCode:vk,modifiers,...(text?{text,unmodifiedText:text}:{})});
     await send('Input.dispatchKeyEvent',{type:'keyUp',key,code,windowsVirtualKeyCode:vk,nativeVirtualKeyCode:vk,modifiers});
   }
+  async function activate(expression){
+    let timer,off;const loaded=new Promise((resolve,reject)=>{off=cdp.subscribe(m=>{if(m.sessionId===sessionId&&m.method==='Page.loadEventFired')resolve();});timer=setTimeout(()=>reject(Error('own link load timeout')),5000);});loaded.catch(()=>{});
+    try{assert.equal(await evaluate(`(()=>{const a=${expression};if(!a)return false;a.focus();return true;})()`),true);await key('Enter','Enter',13);await loaded;}
+    finally{clearTimeout(timer);off?.();}
+  }
   async function subtest(name,body){await t.test(name,async()=>{await body();passed++;});}
   function inspect(){
     const pairs=new Map();const rgb=v=>v.match(/[\d.]+/g)?.map(Number);const lum=c=>c.slice(0,3).map(v=>{v/=255;return v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4;}).reduce((s,v,i)=>s+v*[0.2126,0.7152,0.0722][i],0);
@@ -48,7 +53,9 @@ test('real navigation preview: all ready routes, directions, keyboard, native di
       while(el){const c=rgb(getComputedStyle(el).backgroundColor);if(c&&(c.length===3||c[3]===1)){bg=c;break;}if(c&&c[3]!==0){unknown++;break;}el=el.parentElement;}
       bg??=[255,255,255];if(!fg||fg.length>3&&fg[3]!==1){unknown++;continue;}const a=lum(fg),b=lum(bg);pairs.set(fg.slice(0,3).join(',')+'/'+bg.slice(0,3).join(','),(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05));
     }
-    return{width:innerWidth,scrollWidth:document.documentElement.scrollWidth,h1:document.querySelectorAll('h1').length,main:document.querySelectorAll('main').length,
+    const layout=document.querySelector('.registry-page-layout'),context=layout?.querySelector('.section-context'),body=layout?.querySelector('.page-body');
+    const geometry=context&&body?{columns:getComputedStyle(layout).gridTemplateColumns.split(/\s+/).length,contextRight:context.getBoundingClientRect().right,bodyLeft:body.getBoundingClientRect().left,contextTop:context.getBoundingClientRect().top,bodyTop:body.getBoundingClientRect().top}:null;
+    return{width:innerWidth,scrollWidth:document.documentElement.scrollWidth,h1:document.querySelectorAll('h1').length,main:document.querySelectorAll('main').length,geometry,
       directions:[...document.querySelectorAll('.section-directory__direction h2 a')].map(a=>new URL(a.href).pathname),pending:document.querySelectorAll('.section-directory__pending').length,
       pendingAnchors:document.querySelectorAll('.section-directory__pending a').length,fonts:document.fonts.check('16px "Golos Text"'),
       clipped:[...document.querySelectorAll('a,summary,h1,h2,h3')].filter(n=>n.getClientRects().length&&(getComputedStyle(n).textOverflow==='ellipsis'||getComputedStyle(n).overflow==='hidden')).length,
@@ -70,9 +77,15 @@ test('real navigation preview: all ready routes, directions, keyboard, native di
         assert.ok(value.scrollWidth<=width&&value.h1===1&&value.main===1&&value.fonts&&value.clipped===0);
         assert.deepEqual(value.directions,expectedDirections);assert.equal(value.pendingAnchors,0);assert.ok(value.pending>0);
         assert.ok(value.minimumContrast>=4.5&&value.unknownContrast===0);assert.ok(value.textCharacters>0);
+        if(width===1440&&page.id!=='home'&&value.geometry){assert.equal(value.geometry.columns,2,'no implicit grid columns inherited from pilot');assert.ok(value.geometry.bodyLeft>value.geometry.contextRight&&Math.abs(value.geometry.bodyTop-value.geometry.contextTop)<2,'desktop branch beside main body');}
         await evaluate(`for(const item of document.querySelectorAll('.section-directory__branch'))item.open=false;scrollTo(0,document.querySelector('.section-directory').getBoundingClientRect().top+scrollY-16)`);
         const screenshot=await send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
         writeFileSync(join(run,`${page.id.replace(/[^\w-]/g,'_')}-${width}.png`),Buffer.from(screenshot.data,'base64'),{flag:'wx'});
+        if(['text-education-sveden-document','text-institute-nid','text-institute-konkurs','archive-news-2','archive-updates-0','news-kyrgyzstan'].includes(page.id)){
+          await evaluate(`document.querySelector('.section-directory details').open=false;const c=document.querySelector('.section-context details');if(c)c.open=false;scrollTo(0,document.querySelector('main').getBoundingClientRect().top+scrollY)`);
+          const content=await send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
+          writeFileSync(join(run,`body-${page.id.replace(/[^\w-]/g,'_')}-${width}.png`),Buffer.from(content.data,'base64'),{flag:'wx'});
+        }
       });
     }
     await send('Emulation.setDeviceMetricsOverride',{width:360,height:900,deviceScaleFactor:1,mobile:false});
@@ -104,6 +117,21 @@ test('real navigation preview: all ready routes, directions, keyboard, native di
       assert.equal(await evaluate(`document.querySelectorAll('.site-navigation [aria-current="page"]').length`),0);
       await evaluate(`document.querySelector('.section-parent a').focus()`);await key('Enter','Enter',13);
       assert.equal(await evaluate('location.pathname'),prefix+'news/index.html');
+    });
+    const transitions=[['education','text-education-sveden-document'],['text-institute-service','education'],['archive-news-2','archive-news-11'],['archive-updates-0','archive-updates-2']];
+    for(const[from,to]of transitions){
+      const source=registry.materials.find(m=>m.id===from),target=registry.materials.find(m=>m.id===to);if(!source&&!target)continue;
+      await subtest('real local content link '+from+' -> '+to,async()=>{
+        assert.ok(source&&target);const use=registry.uses.find(u=>u.materialId===from&&u.targetKind==='material'&&u.targetId===to);assert.ok(use,'verified exact source binding');
+        await navigate(source.targetPath);await activate(`document.getElementById(${JSON.stringify(use.contentId)})`);assert.equal(await evaluate('location.pathname'),prefix+target.targetPath);
+      });
+    }
+    if(registry.archivePages.length)await subtest('article -> exact page1 -> article round trip and both source lists visible',async()=>{
+      await navigate('news/kyrgyzstan-courses/index.html');const expected=[prefix+'news/index.html',prefix+'news/page1/index.html'];
+      assert.deepEqual(await evaluate(`[...document.querySelectorAll('.article-return a')].map(a=>new URL(a.href).pathname)`),expected);
+      await activate(`[...document.querySelectorAll('.article-return a')].find(a=>a.pathname.endsWith('/news/page1/index.html'))`);assert.equal(await evaluate('location.pathname'),prefix+'news/page1/index.html');
+      const use=registry.uses.find(u=>u.materialId==='archive-news-1'&&u.targetKind==='material'&&u.targetId==='news-kyrgyzstan');assert.ok(use);
+      await activate(`document.getElementById(${JSON.stringify(use.contentId)})`);assert.equal(await evaluate('location.pathname'),prefix+'news/kyrgyzstan-courses/index.html');
     });
     await send('Emulation.setScriptExecutionDisabled',{value:true});
     for(const width of [360,1440]){

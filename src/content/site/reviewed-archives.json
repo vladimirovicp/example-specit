@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-26",
+  "reviewEvidenceRef": "docs/validation/002-archives.md",
+  "sourceRequests": 0,
+  "materials": [
+    {
+      "id": "news",
+      "sourceUrl": "https://www.microbe.ru/news/",
+      "captureId": "legacy-batch-01-21",
+      "retrievedAt": "2026-12-24T16:51:42.535Z",
+      "bodySha256": "d6dfb589be7d25dd35839f5150b5faab248df843e78f98c73cf0563cf75076e7",
+      "contentExtent": "excerpt",
+      "entries": 20,
+      "audit": {
+        "textPreserved": true,
+        "normalizedTextCharacters": 2419,
+        "selectedTextSha256": "3629c7c99491f27db4fb6a3479c8be9dcfb86fc82f22dc64c6221b1abdbd0fa4",
+        "omittedImages": 0,
+        "sourceImagesNotIncluded": 0,
+        "sourceTablesNotIncluded": 0,
+        "newsEntries": 20,
+        "layoutTablesConverted": 20,
+        "excludesLegacyChrome": true,
+        "scientificAccuracyVerified": false,
+        "newSourceRequests": 0
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "archive-news-1",
+      "sourceUrl": "https://www.microbe.ru/news/page1/",
+      "captureId": "legacy-batch-02-19",
+      "retrievedAt": "2026-12-24T17:05:06.987Z",
+      "bodySha256": "5f713d52dfda8be359d491bb49257be96dbbca0fe74db4981e99331a2ee58870",
+      "contentExtent": "excerpt",
+      "entries": 20,
+      "audit": {
+        "textPreserved": true,
+        "normalizedTextCharacters": 2419,
+        "selectedTextSha256": "3629c7c99491f27db4fb6a3479c8be9dcfb86fc82f22dc64c6221b1abdbd0fa4",
+        "omittedImages": 0,
+        "sourceImagesNotIncluded": 0,
+        "sourceTablesNotIncluded": 0,
+        "newsEntries": 20,
+        "layoutTablesConverted": 20,
+        "excludesLegacyChrome": true,
+        "scientificAccuracyVerified": false,
+        "newSourceRequests": 0
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "archive-news-2",
+      "sourceUrl": "https://www.microbe.ru/news/page2/",
+      "captureId": "legacy-batch-02-20",
+      "retrievedAt": "2026-12-24T17:05:10.096Z",
+      "bodySha256": "046b938ed06320569867eaac380b478605d07513e8c9527e40cbbbfd89d885be",
+      "contentExtent": "excerpt",
+      "entries": 20,
+      "audit": {
+        "textPreserved": true,
+        "normalizedTextCharacters": 3133,
+        "selectedTextSha256": "f6aa367f8a490468131cb4fef4b3874793859591453f9541ad064b51661b9e54",
+        "omittedImages": 0,
+        "sourceImagesNotIncluded": 0,
+        "sourceTablesNotIncluded": 0,
+        "newsEntries": 20,
+        "layoutTablesConverted": 20,
+        "excludesLegacyChrome": true,
+        "scientificAccuracyVerified": false,
+        "newSourceRequests": 0
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "archive-news-11",
+      "sourceUrl": "https://www.microbe.ru/news/page11/",
+      "captureId": "legacy-batch-02-21",
+      "retrievedAt": "2026-12-24T17:05:13.205Z",
+      "bodySha256": "da532f52749789e3a8ff9b0964b98629bcfb2b7a1415dd2dd6e88edd8bcfba25",
+      "contentExtent": "excerpt",
+      "entries": 20,
+      "audit": {
+        "textPreserved": true,
+        "normalizedTextCharacters": 2377,
+        "selectedTextSha256": "462451ee98e3ab79d0b55cf8961d9b44a8b0329653c39ca21621426b804c430d",
+        "omittedImages": 0,
+        "sourceImagesNotIncluded": 0,
+        "sourceTablesNotIncluded": 0,
+        "newsEntries": 20,
+        "layoutTablesConverted": 20,
+        "excludesLegacyChrome": true,
+        "scientificAccuracyVerified": false,
+        "newSourceRequests": 0
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "archive-updates-0",
+      "sourceUrl": "https://www.microbe.ru/update/",
+      "captureId": "legacy-batch-01-22",
+      "retrievedAt": "2026-12-24T16:51:45.645Z",
+      "bodySha256": "f80b533ef52897bcf491ee238b187b3e7d57be62cd89e726e506783cb6e347b0",
+      "contentExtent": "excerpt",
+      "entries": 20,
+      "audit": {
+        "textPreserved": true,
+        "normalizedTextCharacters": 1496,
+        "selectedTextSha256": "a97695f54bb71f212d43d8de09f2c062f888b97d4a578da21a187a4ffc6e0e29",
+        "omittedImages": 0,
+        "sourceImagesNotIncluded": 0,
+        "sourceTablesNotIncluded": 0,
+        "newsEntries": 20,
+        "layoutTablesConverted": 20,
+        "excludesLegacyChrome": true,
+        "scientificAccuracyVerified": false,
+        "newSourceRequests": 0
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "archive-updates-1",
+      "sourceUrl": "https://www.microbe.ru/update/page1/",
+      "captureId": "legacy-batch-02-22",
+      "retrievedAt": "2026-12-24T17:05:16.309Z",
+      "bodySha256": "5a49f96778168efe35ee6cdcc2156d1a25318703448ec2d283e5fe95d0252a3a",
+      "contentExtent": "excerpt",
+      "entries": 20,
+      "audit": {
+        "textPreserved": true,
+        "normalizedTextCharacters": 1496,
+        "selectedTextSha256": "a97695f54bb71f212d43d8de09f2c062f888b97d4a578da21a187a4ffc6e0e29",
+        "omittedImages": 0,
+        "sourceImagesNotIncluded": 0,
+        "sourceTablesNotIncluded": 0,
+        "newsEntries": 20,
+        "layoutTablesConverted": 20,
+        "excludesLegacyChrome": true,
+        "scientificAccuracyVerified": false,
+        "newSourceRequests": 0
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "archive-updates-2",
+      "sourceUrl": "https://www.microbe.ru/update/page2/",
+      "captureId": "legacy-batch-02-23",
+      "retrievedAt": "2026-12-24T17:05:19.417Z",
+      "bodySha256": "e299f423fdccee5cdbc518037d48b199f4cedbb802add50d45c11ec9c56b5eac",
+      "contentExtent": "excerpt",
+      "entries": 20,
+      "audit": {
+        "textPreserved": true,
+        "normalizedTextCharacters": 1496,
+        "selectedTextSha256": "0a73b06df3f0863796f85b0eb5623030a4fea6e5ded89485ce5177460f20907f",
+        "omittedImages": 0,
+        "sourceImagesNotIncluded": 0,
+        "sourceTablesNotIncluded": 0,
+        "newsEntries": 20,
+        "layoutTablesConverted": 20,
+        "excludesLegacyChrome": true,
+        "scientificAccuracyVerified": false,
+        "newSourceRequests": 0
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    },
+    {
+      "id": "archive-updates-11",
+      "sourceUrl": "https://www.microbe.ru/update/page11/",
+      "captureId": "legacy-batch-02-24",
+      "retrievedAt": "2026-12-24T17:05:22.529Z",
+      "bodySha256": "e951fce38f789487b1fcdd571cd07b8e0064b98026b67b5a0889f91f1a593fef",
+      "contentExtent": "excerpt",
+      "entries": 20,
+      "audit": {
+        "textPreserved": true,
+        "normalizedTextCharacters": 1499,
+        "selectedTextSha256": "da0f07d1e979d6f91c914ddd25ffe8e839121fb25778a130933cb0eb5ed3238b",
+        "omittedImages": 0,
+        "sourceImagesNotIncluded": 0,
+        "sourceTablesNotIncluded": 0,
+        "newsEntries": 20,
+        "layoutTablesConverted": 20,
+        "excludesLegacyChrome": true,
+        "scientificAccuracyVerified": false,
+        "newSourceRequests": 0
+      },
+      "fidelity": {
+        "normalizedTextEqual": true,
+        "tableSemanticsEqual": true,
+        "headingsEqual": true,
+        "idsEqual": true,
+        "webLinksEqual": true
+      }
+    }
+  ],
+  "entryObservations": 160,
+  "archiveBoundariesClosed": false
+}
